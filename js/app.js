@@ -12,30 +12,44 @@
   /* ---------- UI dictionary ---------- */
   var UI = {
     en: {
-      m_profile: 'Profile', m_projects: 'Projects', m_talks: 'Talks', m_contact: 'Contact', back: 'Back',
-      h_profile: 'Who I am, what I work with', h_projects: 'Remote sensing, seismology, GIS & outreach', h_talks: 'Posters, talks and workshops', h_contact: 'Say hello',
+      m_profile: 'Profile', m_projects: 'Projects', m_talks: 'Talks', m_contact: 'Contact',
+      h_profile: 'Who I am, what I work with', h_projects: 'Remote sensing, seismology, GIS & outreach', h_talks: 'Posters, talks and workshops — tap one to open it', h_contact: 'Say hello',
       k_nav: 'Navigate', k_ok: 'Select', k_back: 'Back',
       layers: 'Layers', l_contours: 'Contour lines', l_grid: 'Graticule', l_swath: 'Satellite swath', basemap: 'Basemap',
       p_topo: 'Topographic', p_thermal: 'Thermal', p_night: 'Night',
       toolkit: 'Toolkit', all: 'All', more: 'Read more', less: 'Show less',
       s_projects: 'Projects', s_talks: 'Events', s_lead: 'SINERGIA presidency', s_lead_v: '2023–24',
-      c_big1: 'Let’s', c_big2: 'connect', c_cv: 'Current CV',
+      c_big1: 'Let’s', c_big2: 'connect',
       c_lead: 'I’m always open to discussing new projects, collaborations, and research opportunities in GIS, AI, and Geosciences.',
-      poster: 'Poster', talk: 'Talk', workshop: 'Workshop', open: 'Open post',
-      skip: 'Skip to content'
+      poster: 'Poster', talk: 'Talk', workshop: 'Workshop', open: 'View post',
+      skip: 'Skip to content',
+      launch: 'Launch live', live: 'live demo', open_tab: 'Open in new tab', loading: 'Loading… if nothing appears, open it in a new tab.',
+      sec_path: 'Path', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
+      sec_target: 'Career target', keywords: 'Keywords', sec_skills: 'Skills map',
+      sk_know: 'Knowledge', sk_tech: 'Technical skills', sk_trans: 'Transversal skills', cv_dl: 'Download CV',
+      f_title: 'Send me a message', f_name: 'Name', f_email: 'Email', f_msg: 'Message', f_send: 'Send message', f_sending: 'Sending…',
+      f_ok: 'Message sent — thank you! I’ll reply soon.', f_err: 'Couldn’t send it from here. You can write to me directly at ',
+      portrait_alt: 'Portrait of Johan Ibarra', talk_photo: 'Photo from '
     },
     es: {
-      m_profile: 'Perfil', m_projects: 'Proyectos', m_talks: 'Charlas', m_contact: 'Contacto', back: 'Volver',
-      h_profile: 'Quién soy y con qué trabajo', h_projects: 'Percepción remota, sismología, SIG y divulgación', h_talks: 'Pósters, charlas y talleres', h_contact: 'Escríbeme',
+      m_profile: 'Perfil', m_projects: 'Proyectos', m_talks: 'Charlas', m_contact: 'Contacto',
+      h_profile: 'Quién soy y con qué trabajo', h_projects: 'Percepción remota, sismología, SIG y divulgación', h_talks: 'Pósters, charlas y talleres — toca una para abrirla', h_contact: 'Escríbeme',
       k_nav: 'Navegar', k_ok: 'Seleccionar', k_back: 'Volver',
       layers: 'Capas', l_contours: 'Curvas de nivel', l_grid: 'Retícula', l_swath: 'Franja satelital', basemap: 'Mapa base',
       p_topo: 'Topográfico', p_thermal: 'Térmico', p_night: 'Nocturno',
       toolkit: 'Herramientas', all: 'Todos', more: 'Leer más', less: 'Ver menos',
       s_projects: 'Proyectos', s_talks: 'Eventos', s_lead: 'Presidencia SINERGIA', s_lead_v: '2023–24',
-      c_big1: 'Conectemos', c_big2: '', c_cv: 'CV actual',
+      c_big1: 'Conectemos', c_big2: '',
       c_lead: 'Siempre estoy abierto a conversar sobre nuevos proyectos, colaboraciones y oportunidades de investigación en SIG, IA y Geociencias.',
       poster: 'Póster', talk: 'Charla', workshop: 'Taller', open: 'Ver publicación',
-      skip: 'Ir al contenido'
+      skip: 'Ir al contenido',
+      launch: 'Ver en vivo', live: 'demo en vivo', open_tab: 'Abrir en pestaña nueva', loading: 'Cargando… si no aparece nada, ábrelo en una pestaña nueva.',
+      sec_path: 'Trayectoria', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
+      sec_target: 'Objetivo profesional', keywords: 'Palabras clave', sec_skills: 'Mapa de habilidades',
+      sk_know: 'Conocimientos', sk_tech: 'Habilidades técnicas', sk_trans: 'Habilidades transversales', cv_dl: 'Descargar CV',
+      f_title: 'Envíame un mensaje', f_name: 'Nombre', f_email: 'Correo', f_msg: 'Mensaje', f_send: 'Enviar mensaje', f_sending: 'Enviando…',
+      f_ok: '¡Mensaje enviado, gracias! Te respondo pronto.', f_err: 'No pude enviarlo desde aquí. Puedes escribirme directamente a ',
+      portrait_alt: 'Retrato de Johan Ibarra', talk_photo: 'Foto de '
     }
   };
 
@@ -44,27 +58,51 @@
     return (navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en';
   })();
   var T = function (k) { return UI[lang][k] || k; };
-  var L = function (o) { return o ? (o[lang] || o.en) : ''; };
+  var L = function (o) { return typeof o === 'string' ? o : (o ? (o[lang] || o.en || '') : ''); };
 
   var ROUTES = ['profile', 'projects', 'talks', 'contact'];
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+  var PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var palName = function () { return body.getAttribute('data-palette'); };
 
   /* ---------- terrain ---------- */
   var terrain = Terrain.init(document.getElementById('terrain'), { seed: 21, palette: 'topo' });
-  var thumbs = [];
+  var thumbs = [];      // card thumbnails (rebuilt on re-render)
+  var persist = [];     // portrait / talk-photo fallbacks (kept)
 
   /* ---------- rendering ---------- */
+  var skillTab = 'know';
+  var currentFilter = 'all';
+
   function renderStatic() {
     $$('[data-i18n]').forEach(function (el) { el.textContent = T(el.getAttribute('data-i18n')); });
     document.documentElement.lang = lang;
     $('.skip').textContent = T('skip');
+    $('#portrait-img').alt = T('portrait_alt');
 
     $('#tagline').innerHTML = D.tagline[lang].map(esc).join('<span class="sep" aria-hidden="true"></span>');
 
     $('#about').innerHTML = D.about[lang].map(function (p, i) { return '<p' + (i === 0 ? ' class="lead"' : '') + '>' + esc(p) + '</p>'; }).join('');
+    $('#hero-actions').innerHTML = D.cvFile ? '<a class="btn" href="' + esc(D.cvFile) + '" download><span>' + esc(T('cv_dl')) + '</span>' + ARROW + '</a>' : '';
     $('#dossier').innerHTML = D.dossier.map(function (r) { return '<div><dt>' + esc(L(r.k)) + '</dt><dd>' + esc(L(r.v)) + '</dd></div>'; }).join('');
+
+    // path (CV merged into profile)
+    var cols = [['path_exp', 'experience'], ['path_edu', 'education'], ['path_lead', 'leadership']];
+    $('#path').innerHTML = cols.map(function (c) {
+      return '<div class="path-col"><h4>' + esc(T(c[0])) + '</h4><ol>' + D.path[c[1]].map(function (it) {
+        var txt = L(it.text);
+        return '<li class="path-item"><span class="when">' + esc(L(it.when)) + '</span><h5>' + esc(L(it.title)) + '</h5><p class="org">' + esc(L(it.org)) + '</p>' + (txt ? '<p>' + esc(txt) + '</p>' : '') + '</li>';
+      }).join('') + '</ol></div>';
+    }).join('');
+
+    // career target (from the Occupational Profile)
+    $('#target-title').textContent = L(D.target.title);
+    $('#steps').innerHTML = D.target.steps.map(function (s) { return '<li><b>' + esc(L(s.label)) + '</b><span>' + esc(L(s.meta)) + '</span></li>'; }).join('');
+    $('#keywords').innerHTML = D.target.keywords.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('');
+
+    renderSkills();
     $('#toolkit').innerHTML = D.toolkit.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
 
     $('#stats').innerHTML =
@@ -72,10 +110,9 @@
       stat(D.talks.length, T('s_talks')) +
       '<div class="stat"><b class="num">' + esc(T('s_lead_v')) + '</b><span class="label">' + esc(T('s_lead')) + '</span></div>';
 
-    // contact
     var mail = $('#mail'); mail.href = 'mailto:' + D.email; mail.textContent = D.email;
-    $('#linkedin').href = D.linkedin; $('#cv').href = D.cv;
-    var big = $('.contact-big'); if (lang === 'es') big.classList.add('single'); else big.classList.remove('single');
+    $('#linkedin').href = D.linkedin;
+    $('.contact-big').classList.toggle('single', lang === 'es');
 
     renderProjects(currentFilter);
     renderTalks();
@@ -84,7 +121,16 @@
 
   function stat(n, label) { return '<div class="stat"><b class="num" data-count="' + n + '">' + n + '</b><span class="label">' + esc(label) + '</span></div>'; }
 
-  var currentFilter = 'all';
+  function renderSkills() {
+    var tabs = [['know', 'sk_know'], ['tech', 'sk_tech'], ['trans', 'sk_trans']];
+    $('#skill-tabs').innerHTML = tabs.map(function (t) {
+      return '<button type="button" role="tab" data-skilltab="' + t[0] + '" aria-selected="' + (t[0] === skillTab) + '">' + esc(T(t[1])) + '</button>';
+    }).join('');
+    $('#clusters').innerHTML = D.skills[skillTab].map(function (c) {
+      return '<div class="cluster"><h4>' + esc(L(c.t)) + '</h4><ul>' + c.items.map(function (i) { return '<li>' + esc(L(i)) + '</li>'; }).join('') + '</ul></div>';
+    }).join('');
+  }
+
   function renderProjects(filter) {
     currentFilter = filter;
     var tags = ['all'].concat(Object.keys(D.tags));
@@ -95,22 +141,23 @@
     thumbs.forEach(function (t) { t.stop(); }); thumbs = [];
     var list = D.projects.filter(function (p) { return filter === 'all' || p.tag === filter; });
     $('#cards').innerHTML = list.map(function (p, i) {
-      var link = p.link ? '<a class="btn btn-sm" href="' + esc(p.link.url) + '" target="_blank" rel="noopener"><span>' + esc(L(p.link.label)) + '</span>' + ARROW + '</a>' : '';
+      var pi = D.projects.indexOf(p);
+      var live = p.embed ? '<button type="button" class="btn btn-sm" data-embed="' + pi + '"><span>' + esc(T('launch')) + '</span>' + ARROW + '</button>' : '';
+      var link = p.link ? '<a class="btn btn-sm btn-ghost" href="' + esc(p.link.url) + '" target="_blank" rel="noopener"><span>' + esc(L(p.link.label)) + '</span>' + ARROW + '</a>' : '';
       return '<article class="card' + (p.featured && filter === 'all' ? ' featured' : '') + '" data-tag="' + p.tag + '">' +
-        '<div class="card-media"><canvas aria-hidden="true"></canvas><span class="tag label">' + esc(L(D.tags[p.tag])) + (p.year ? ' · ' + p.year : '') + '</span></div>' +
+        '<div class="card-media"><canvas aria-hidden="true"></canvas><span class="tag label">' + esc(L(D.tags[p.tag])) + (p.year ? ' · ' + p.year : '') + '</span>' + (p.embed ? '<span class="live-dot">' + esc(T('live')) + '</span>' : '') + '</div>' +
         '<div class="card-body">' +
           '<p class="venue label">' + esc(L(p.venue)) + '</p>' +
           '<h3>' + esc(L(p.title)) + '</h3>' +
           '<p class="blurb" id="b' + i + '">' + esc(L(p.blurb)) + '</p>' +
           '<div class="card-actions">' +
-            '<button type="button" class="more" aria-expanded="false" aria-controls="b' + i + '">' + esc(T('more')) + '</button>' + link +
+            '<button type="button" class="more" aria-expanded="false" aria-controls="b' + i + '">' + esc(T('more')) + '</button>' + link + live +
           '</div>' +
         '</div></article>';
     }).join('');
 
     $$('#cards .card').forEach(function (card, i) {
-      var seed = D.projects.indexOf(list[i]) + 3;
-      var th = Terrain.thumb($('canvas', card), seed, function () { return body.getAttribute('data-palette'); });
+      var th = Terrain.thumb($('canvas', card), D.projects.indexOf(list[i]) + 3, palName);
       thumbs.push(th);
       card.addEventListener('mouseenter', th.start); card.addEventListener('mouseleave', th.stop);
       card.addEventListener('focusin', th.start); card.addEventListener('focusout', th.stop);
@@ -119,17 +166,45 @@
   }
 
   function renderTalks() {
-    var KIND = { poster: 'poster', talk: 'talk', workshop: 'workshop' };
     $('#talks-list').innerHTML = D.talks.map(function (t, i) {
+      var kinds = [], seen = {};
+      t.items.forEach(function (it) { if (!seen[it.kind]) { seen[it.kind] = 1; kinds.push(T(it.kind)); } });
       var items = t.items.map(function (it) {
-        return '<li><span class="kind kind-' + it.kind + '">' + esc(T(KIND[it.kind])) + '</span><span class="ttl">' + esc(L(it.title)) + '</span></li>';
+        return '<li><span class="kind kind-' + it.kind + '">' + esc(T(it.kind)) + '</span><span class="ttl">' + esc(L(it.title)) + '</span></li>';
       }).join('');
-      return '<li class="talk"><span class="talk-no" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<div class="talk-main"><h3>' + esc(L(t.event)) + '</h3><ul>' + items + '</ul></div>' +
-        (t.link ? '<a class="round" href="' + esc(t.link) + '" target="_blank" rel="noopener" aria-label="' + esc(T('open') + ': ' + L(t.event)) + '">' + ARROW + '</a>' : '') +
-        '</li>';
+      var link = t.link ? '<li class="talk-link"><a class="btn btn-sm btn-ghost" href="' + esc(t.link) + '" target="_blank" rel="noopener"><span>' + esc(T('open')) + '</span>' + ARROW + '</a></li>' : '';
+      return '<li class="talk" data-i="' + i + '">' +
+        '<h3><button type="button" class="talk-head" aria-expanded="false" aria-controls="tp' + i + '">' +
+          '<span><span class="talk-title">' + esc(L(t.event)) + '</span><span class="talk-kinds">' + esc(kinds.join(' · ')) + '</span></span>' +
+          '<span class="chev" aria-hidden="true">' + PLUS + '</span></button></h3>' +
+        '<div class="talk-panel" id="tp' + i + '" role="region" aria-label="' + esc(L(t.event)) + '" inert><div class="talk-inner"><div class="talk-content">' +
+          '<div class="talk-photo"><canvas aria-hidden="true"></canvas></div>' +
+          '<ul class="talk-items">' + items + link + '</ul>' +
+        '</div></div></div></li>';
     }).join('');
   }
+
+  function initTalkPhoto(li) {
+    if (li.getAttribute('data-ready')) return;
+    li.setAttribute('data-ready', '1');
+    var i = +li.getAttribute('data-i'), t = D.talks[i];
+    var box = $('.talk-photo', li), cv = $('canvas', box);
+    var th = Terrain.thumb(cv, 40 + i, palName); persist.push(th);
+    requestAnimationFrame(function () { th.redraw(); });
+    var img = new Image();
+    img.alt = T('talk_photo') + L(t.event); img.decoding = 'async';
+    img.onload = function () { box.appendChild(img); cv.style.display = 'none'; };
+    img.src = t.photo || ('assets/talks/' + t.id + '.jpg');   // missing file => contour tile stays
+  }
+
+  /* ---------- portrait ---------- */
+  (function () {
+    var fig = $('#portrait'), img = $('#portrait-img'), cv = $('canvas', fig);
+    var th = Terrain.thumb(cv, 11, palName); persist.push(th);
+    requestAnimationFrame(function () { th.redraw(); });
+    img.addEventListener('load', function () { img.hidden = false; fig.classList.add('has-photo'); });
+    if (D.portrait) img.src = D.portrait;
+  })();
 
   /* ---------- router + PES-style menu ---------- */
   var items = $$('.menu-item');
@@ -150,11 +225,12 @@
     body.setAttribute('data-screen', name);
     $$('.screen').forEach(function (s) { s.setAttribute('aria-hidden', s.id === name ? 'false' : 'true'); if (s.id !== name) s.setAttribute('inert', ''); else s.removeAttribute('inert'); });
     $('#home').toggleAttribute('inert', name !== 'home');
+    $$('.ribbon a').forEach(function (a) { if (a.getAttribute('data-route') === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.title = (name === 'home' ? 'Johan Ibarra' : T('m_' + name) + ' — Johan Ibarra') + ' — Geoscientist · GIS · Remote Sensing';
     if (name === 'home') {
       if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.screen')) setActive(active, true);
     } else {
-      var idx = ROUTES.indexOf(name); setActive(idx, false);
+      setActive(ROUTES.indexOf(name), false);
       var el = document.getElementById(name);
       setTimeout(function () { el.focus({ preventScroll: true }); countUp(el); $('.screen-body', el).scrollTop = 0; }, 60);
     }
@@ -166,12 +242,14 @@
     el.addEventListener('focus', function () { setActive(i, false); });
   });
 
+  var dlg = $('#embed');
   document.addEventListener('keydown', function (e) {
+    if (dlg.open) return;                                         // native Esc closes the dialog
     var screen = body.getAttribute('data-screen');
     if (e.target.closest && e.target.closest('input, textarea')) return;
     if (e.key === 'Escape') {
       if (!$('#layers').hidden) { toggleLayers(false); return; }
-      if (screen !== 'home') { location.hash = '#/'; }
+      if (screen !== 'home') location.hash = '#/';
       return;
     }
     if (screen !== 'home') return;
@@ -180,7 +258,6 @@
     else if (e.key === 'Enter' && document.activeElement === document.body) { items[active].click(); }
   });
 
-  /* count-up for the stats when the profile opens */
   function countUp(scope) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     $$('[data-count]', scope).forEach(function (el) {
@@ -193,14 +270,42 @@
     });
   }
 
+  /* ---------- live embeds ---------- */
+  var frame = $('#embed-frame');
+  function openEmbed(p) {
+    $('#embed-title').textContent = L(p.title);
+    $('#embed-open').href = p.embed.url;
+    frame.title = p.embed.title || L(p.title);
+    frame.src = p.embed.url;
+    dlg.showModal();
+  }
+  dlg.addEventListener('close', function () { frame.src = 'about:blank'; });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  $('#embed-close').addEventListener('click', function () { dlg.close(); });
+
   /* ---------- delegated UI events ---------- */
   document.addEventListener('click', function (e) {
     var f = e.target.closest('[data-filter]');
     if (f) { renderProjects(f.getAttribute('data-filter')); return; }
+
     var m = e.target.closest('.more');
     if (m) {
       var card = m.closest('.card'), open = card.classList.toggle('open');
       m.setAttribute('aria-expanded', open); m.textContent = open ? T('less') : T('more');
+      return;
+    }
+    var em = e.target.closest('[data-embed]');
+    if (em) { openEmbed(D.projects[+em.getAttribute('data-embed')]); return; }
+
+    var st = e.target.closest('[data-skilltab]');
+    if (st) { skillTab = st.getAttribute('data-skilltab'); renderSkills(); return; }
+
+    var th = e.target.closest('.talk-head');
+    if (th) {
+      var li = th.closest('.talk'), isOpen = li.classList.toggle('open');
+      th.setAttribute('aria-expanded', isOpen);
+      var panel = $('.talk-panel', li);
+      if (isOpen) { panel.removeAttribute('inert'); initTalkPhoto(li); } else panel.setAttribute('inert', '');
     }
   });
 
@@ -231,10 +336,8 @@
       var name = b.getAttribute('data-palette');
       body.setAttribute('data-palette', name); terrain.setPalette(name);
       $$('[data-palette]', $('#layers')).forEach(function (x) { x.setAttribute('aria-checked', x === b); });
-      var pal = Terrain.palettes[name];
-      document.documentElement.style.setProperty('--bg', pal.bg);
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', pal.bg);
-      thumbs.forEach(function (t) { t.redraw(); });
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', Terrain.palettes[name].bg);
+      thumbs.concat(persist).forEach(function (t) { t.redraw(); });
       try { localStorage.setItem('palette', name); } catch (e) {}
     });
   });
@@ -242,6 +345,30 @@
     var sp = localStorage.getItem('palette');
     if (sp && Terrain.palettes[sp]) { var btn = $('[data-palette="' + sp + '"]', $('#layers')); if (btn) btn.click(); }
   } catch (e) {}
+
+  /* ---------- contact form ---------- */
+  var form = $('#form'), status = $('#form-status'), sendBtn = $('#send');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (form.elements._honey.value) return;                       // bot
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var data = {
+      name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), message: form.elements.message.value.trim(),
+      _subject: 'ePortfolio — message from ' + form.elements.name.value.trim(), _template: 'table', _captcha: 'false'
+    };
+    sendBtn.disabled = true; status.className = 'form-status'; status.textContent = T('f_sending');
+    fetch(D.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && String(j.success) === 'true' }; }, function () { return { ok: false }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error('send failed');
+        status.className = 'form-status ok'; status.textContent = T('f_ok'); form.reset();
+      })
+      .catch(function () {
+        status.className = 'form-status err';
+        status.innerHTML = esc(T('f_err')) + '<a href="mailto:' + esc(D.email) + '">' + esc(D.email) + '</a>';
+      })
+      .then(function () { sendBtn.disabled = false; });
+  });
 
   /* ---------- coordinate readout + scale bar (ArcGIS-style) ---------- */
   var CENTER = { lat: 4.711, lon: -74.0721 }, DEG_PER_PX = 0.012;
@@ -260,13 +387,12 @@
   }
   function updateScale() {
     var z = terrain.state.zoom;
-    var metersPerPx = DEG_PER_PX * 111320 / z / 1000;   // km per px
-    var target = 110 * metersPerPx;                       // km under ~110 px
+    var kmPerPx = DEG_PER_PX * 111320 / z / 1000;
+    var target = 110 * kmPerPx;
     var pow = Math.pow(10, Math.floor(Math.log10(target)));
     var n = [1, 2, 5, 10].map(function (m) { return m * pow; }).filter(function (v) { return v <= target; }).pop() || pow;
     var txt = n >= 1 ? Math.round(n) + ' km' : Math.round(n * 1000) + ' m';
-    var wpx = Math.round(n / metersPerPx);
-    var key = txt + wpx;
+    var wpx = Math.round(n / kmPerPx), key = txt + wpx;
     if (key !== lastScale) { scaleBar.style.width = wpx + 'px'; scaleTxt.textContent = txt; lastScale = key; }
   }
   window.addEventListener('pointermove', function (e) {

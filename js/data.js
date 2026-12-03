@@ -1,37 +1,100 @@
 /* ------------------------------------------------------------------
    data.js — all portfolio content lives here. Edit this file to
    add projects / talks; the site renders itself from it.
-   Every text field is { en, es }. Leave `link` out to hide a button.
+   Every text field is { en, es }. Leave `link` / `embed` out to hide
+   the matching button.
+   Photos: drop  assets/johan.jpg  (portrait) and  assets/talks/<id>.jpg
+   (one per talk, ids below). Missing photos fall back to a contour tile.
 ------------------------------------------------------------------- */
-window.PORTFOLIO = {
-  email: 'johanibarra100@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/johan-alejandro-ibarra-cuellar-5105481a8',
-  cv: 'https://geoapps.esri.co/portal/apps/sites/#/johan-ibarra/pages/curriculumvitae',
+(function () {
+  var b = function (en, es) { return { en: en, es: es }; };
 
-  tagline: {
-    en: ['Geoscientist', 'GIS', 'Remote Sensing', 'Machine Learning', 'Artificial Intelligence', 'Spatial Analysis'],
-    es: ['Geocientífico', 'SIG', 'Percepción Remota', 'Machine Learning', 'Inteligencia Artificial', 'Análisis Espacial']
-  },
+  window.PORTFOLIO = {
+    email: 'johanibarra100@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/johan-alejandro-ibarra-cuellar-5105481a8',
+    cvFile: '',            // e.g. 'assets/Johan-Ibarra-CV.pdf' -> shows a "Download CV" button
+    portrait: 'assets/johan.jpg',
+    // Contact form (FormSubmit, no account needed; first message triggers a one-time activation email)
+    formEndpoint: 'https://formsubmit.co/ajax/johanibarra100@gmail.com',
 
-  about: {
-    en: [
-      'I’m a Support Analyst at ESRI Colombia and a Geoscientist graduated from Universidad de los Andes, with expertise in Remote Sensing, Spatial Analysis, and Machine Learning. I have a strong command of the ArcGIS suite (ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise) and complementary tools such as QGIS, Python, SEISAN, Seismic Unix, and Oasis Montaj.',
-      'My experience includes leadership roles such as student representative for the Geosciences department and president of the SINERGIA student chapter (EAGE–ACGGP–SEG) during 2023–2024. My technical knowledge and leadership skills have enabled me to consistently contribute to interdisciplinary projects and the implementation of advanced geospatial solutions.'
+    tagline: {
+      en: ['Geoscientist', 'GIS', 'Remote Sensing', 'Machine Learning', 'Artificial Intelligence', 'Spatial Analysis'],
+      es: ['Geocientífico', 'SIG', 'Percepción Remota', 'Machine Learning', 'Inteligencia Artificial', 'Análisis Espacial']
+    },
+
+    about: {
+      en: [
+        'I’m a geoscientist from Universidad de los Andes and a Master’s student in the Erasmus Mundus Copernicus Master in Digital Earth (GeoData Science track) at the University of Salzburg. I work at the crossroads of Remote Sensing, Spatial Analysis, Machine Learning and AI, and I’m aiming for roles such as Geospatial Data Scientist or GeoAI Data Scientist.',
+        'Before the Master’s I worked as Customer Support Specialist at HappyRobot (May–October) and, previously, as Support Analyst at ESRI Colombia, where I supported the ArcGIS suite (Pro, Online, Enterprise) alongside QGIS, Python, SEISAN, Seismic Unix and Oasis Montaj. I led the SINERGIA student chapter (EAGE–ACGGP–SEG) in 2023–2024 and was the Geosciences student representative.'
+      ],
+      es: [
+        'Soy geocientífico de la Universidad de los Andes y estudiante del Erasmus Mundus Copernicus Master in Digital Earth (especialidad GeoData Science) en la Universidad de Salzburgo. Trabajo en la intersección de Percepción Remota, Análisis Espacial, Machine Learning e IA, y aspiro a roles como Geospatial Data Scientist o GeoAI Data Scientist.',
+        'Antes del máster trabajé como Customer Support Specialist en HappyRobot (mayo–octubre) y, previamente, como Analista de Soporte en ESRI Colombia, donde di soporte sobre la suite ArcGIS (Pro, Online, Enterprise) junto con QGIS, Python, SEISAN, Seismic Unix y Oasis Montaj. Lideré el capítulo estudiantil SINERGIA (EAGE–ACGGP–SEG) en 2023–2024 y fui representante estudiantil de Geociencias.'
+      ]
+    },
+
+    dossier: [
+      { k: b('Studying', 'Estudiando'), v: b('Copernicus Master in Digital Earth — GeoData Science track, University of Salzburg', 'Copernicus Master in Digital Earth — especialidad GeoData Science, Universidad de Salzburgo') },
+      { k: b('Previously', 'Antes'), v: b('Customer Support Specialist, HappyRobot · Support Analyst, ESRI Colombia', 'Customer Support Specialist, HappyRobot · Analista de Soporte, ESRI Colombia') },
+      { k: b('Education', 'Formación'), v: b('BSc Geosciences, Universidad de los Andes (EQF 6)', 'Geociencias (BSc), Universidad de los Andes (EQF 6)') },
+      { k: b('Aiming for', 'Objetivo'), v: b('Geospatial Data Scientist · GeoAI', 'Geospatial Data Scientist · GeoAI') },
+      { k: b('Languages', 'Idiomas'), v: b('Spanish · English', 'Español · Inglés') }
     ],
-    es: [
-      'Soy Analista de Soporte en ESRI Colombia y Geocientífico egresado de la Universidad de los Andes, con experiencia en Percepción Remota, Análisis Espacial y Machine Learning. Tengo un sólido dominio de la suite ArcGIS (ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise) y de herramientas complementarias como QGIS, Python, SEISAN, Seismic Unix y Oasis Montaj.',
-      'Mi trayectoria incluye roles de liderazgo como representante estudiantil del departamento de Geociencias y presidente del capítulo estudiantil SINERGIA (EAGE–ACGGP–SEG) durante 2023–2024. Mis conocimientos técnicos y de liderazgo me han permitido contribuir de forma constante a proyectos interdisciplinarios y a la implementación de soluciones geoespaciales avanzadas.'
-    ]
-  },
 
-  dossier: [
-    { k: { en: 'Role', es: 'Cargo' }, v: { en: 'Support Analyst — ESRI Colombia', es: 'Analista de Soporte — ESRI Colombia' } },
-    { k: { en: 'Education', es: 'Formación' }, v: { en: 'Geoscientist — Universidad de los Andes', es: 'Geocientífico — Universidad de los Andes' } },
-    { k: { en: 'Leadership', es: 'Liderazgo' }, v: { en: 'President, SINERGIA chapter (EAGE–ACGGP–SEG), 2023–2024', es: 'Presidente, capítulo SINERGIA (EAGE–ACGGP–SEG), 2023–2024' } },
-    { k: { en: 'Also', es: 'Además' }, v: { en: 'Student representative, Geosciences department', es: 'Representante estudiantil, departamento de Geociencias' } }
-  ],
+    /* Experience / education / leadership — the old CV tab, merged into Profile */
+    path: {
+      experience: [
+        { when: b('May – Oct', 'May – Oct'), title: b('Customer Support Specialist', 'Customer Support Specialist'), org: 'HappyRobot',
+          text: b('Customer support on HappyRobot’s AI-agent platform, working with voice and text automation workflows.', 'Soporte al cliente en la plataforma de agentes de IA de HappyRobot, con flujos de automatización de voz y texto.') },
+        { when: b('Previously', 'Antes'), title: b('Support Analyst', 'Analista de Soporte'), org: 'ESRI Colombia',
+          text: b('Support on the ArcGIS suite (Pro, Online, Enterprise); talks and workshops at Planeta Esri and CUE.', 'Soporte sobre la suite ArcGIS (Pro, Online, Enterprise); charlas y talleres en Planeta Esri y CUE.') }
+      ],
+      education: [
+        { when: b('Now', 'Ahora'), title: b('Copernicus Master in Digital Earth — GeoData Science track', 'Copernicus Master in Digital Earth — especialidad GeoData Science'), org: b('University of Salzburg · Erasmus Mundus', 'Universidad de Salzburgo · Erasmus Mundus'),
+          text: b('Geoinformatics, Earth observation and data science with an AI focus.', 'Geoinformática, observación de la Tierra y ciencia de datos con enfoque en IA.') },
+        { when: b('BSc', 'BSc'), title: b('Geosciences', 'Geociencias'), org: 'Universidad de los Andes',
+          text: b('Thesis on remote sensing and machine learning for soil organic carbon; minor in Scientific Narrative.', 'Tesis sobre percepción remota y machine learning para carbono orgánico del suelo; minor en Narrativa Científica.') }
+      ],
+      leadership: [
+        { when: b('2023–24', '2023–24'), title: b('President, SINERGIA student chapter', 'Presidente, capítulo estudiantil SINERGIA'), org: 'EAGE · ACGGP · SEG',
+          text: b('Led the chapter and its seismology initiatives (SINERGIA SEISMOS).', 'Lideré el capítulo y sus iniciativas de sismología (SINERGIA SEISMOS).') },
+        { when: b('Uniandes', 'Uniandes'), title: b('Student representative', 'Representante estudiantil'), org: b('Department of Geosciences', 'Departamento de Geociencias'), text: b('', '') }
+      ]
+    },
 
-  toolkit: ['ArcGIS Pro', 'ArcGIS Online', 'ArcGIS Enterprise', 'QGIS', 'Python', 'SEISAN', 'Seismic Unix', 'Oasis Montaj'],
+    /* From the Occupational Profile assignment */
+    target: {
+      title: b('Geospatial Data Scientist (GeoAI)', 'Geospatial Data Scientist (GeoAI)'),
+      steps: [
+        { label: b('Geosciences (BSc)', 'Geociencias (BSc)'), meta: b('ESCO 2124.2 Geophysicist · UNESCO 0532 Earth sciences', 'ESCO 2124.2 Geofísico · UNESCO 0532 Ciencias de la Tierra') },
+        { label: b('GIS work', 'Trabajo en SIG'), meta: b('ESCO 2165.3 GIS specialist · UNESCO 0532 (GIS)', 'ESCO 2165.3 Especialista en SIG · UNESCO 0532 (SIG)') },
+        { label: b('GeoAI / Data science', 'GeoAI / Ciencia de datos'), meta: b('ESCO 2511.4 Data scientist · UNESCO 0532 / 0619 ICT (AI)', 'ESCO 2511.4 Científico de datos · UNESCO 0532 / 0619 TIC (IA)') }
+      ],
+      keywords: ['GIS', 'AI4EO', 'Data Science', 'Earth Observation', 'Remote Sensing', 'Database Management', 'Machine Learning', 'Geovisualization', 'Automation', 'Geosciences']
+    },
+
+    skills: {
+      know: [
+        { t: b('Geospatial', 'Geoespacial'), items: [b('GIS', 'SIG'), b('Cartography', 'Cartografía'), b('Surveying methods', 'Métodos de topografía'), b('Spatial planning', 'Ordenamiento territorial'), b('Data models', 'Modelos de datos')] },
+        { t: b('Earth sciences', 'Ciencias de la Tierra'), items: [b('Geology', 'Geología'), b('Geological mapping', 'Mapeo geológico')] },
+        { t: b('Data & AI', 'Datos e IA'), items: [b('Data science', 'Ciencia de datos'), b('Statistics', 'Estadística'), b('Image recognition', 'Reconocimiento de imágenes'), b('Information extraction', 'Extracción de información'), b('Computer simulation', 'Simulación computacional'), b('Scientific computing', 'Computación científica'), b('Query languages', 'Lenguajes de consulta')] },
+        { t: b('Communication & research', 'Comunicación e investigación'), items: [b('Data visualization software', 'Software de visualización de datos'), b('Visual presentation techniques', 'Técnicas de presentación visual'), b('Multidisciplinary research', 'Investigación multidisciplinaria')] }
+      ],
+      tech: [
+        { t: b('GIS & mapping', 'SIG y cartografía'), items: [b('Use GIS', 'Uso de SIG'), b('Compile GIS data', 'Compilación de datos SIG'), b('GIS reports', 'Informes SIG'), b('Digital & thematic mapping', 'Mapeo digital y temático'), b('GPS data collection', 'Recolección de datos con GPS')] },
+        { t: b('Data', 'Datos'), items: [b('Use databases', 'Uso de bases de datos'), b('Design database schemas', 'Diseño de esquemas de bases de datos'), b('Data processing', 'Procesamiento de datos'), b('Manage research data', 'Gestión de datos de investigación'), b('Store digital data and systems', 'Almacenamiento de datos y sistemas digitales')] },
+        { t: b('Analysis', 'Análisis'), items: [b('Statistical analysis', 'Análisis estadístico'), b('Mathematical calculations', 'Cálculos matemáticos'), b('Interpret geophysical data', 'Interpretación de datos geofísicos'), b('Data-driven decisions', 'Decisiones basadas en datos')] },
+        { t: b('Communication', 'Comunicación'), items: [b('Visual data presentation', 'Presentación visual de datos'), b('Prepare visual data', 'Preparación de datos visuales'), b('Communicate with non-scientific audiences', 'Comunicación con públicos no científicos')] }
+      ],
+      trans: [
+        { t: b('Thinking', 'Pensamiento'), items: [b('Analytical', 'Analítico'), b('Critical', 'Crítico'), b('Creative', 'Creativo'), b('Problem solving', 'Resolución de problemas'), b('Attention to detail', 'Atención al detalle'), b('Quality management', 'Gestión de calidad')] },
+        { t: b('Attitude', 'Actitud'), items: [b('Initiative', 'Iniciativa'), b('Adaptability', 'Adaptabilidad'), b('Curiosity', 'Curiosidad'), b('Willingness to learn', 'Ganas de aprender'), b('Positive approach', 'Enfoque positivo')] },
+        { t: b('Social', 'Social'), items: [b('Teamwork', 'Trabajo en equipo'), b('Networking', 'Networking'), b('Empathy', 'Empatía'), b('Intercultural competence', 'Competencia intercultural'), b('Advising others', 'Asesorar a otros')] },
+        { t: b('Digital & language', 'Digital e idiomas'), items: [b('Basic programming', 'Programación básica'), b('Digital content', 'Contenido digital'), b('Spanish', 'Español'), b('English', 'Inglés')] }
+      ]
+    },
+
+    toolkit: ['ArcGIS Pro', 'ArcGIS Online', 'ArcGIS Enterprise', 'QGIS', 'Python', 'SEISAN', 'Seismic Unix', 'Oasis Montaj'],
 
   tags: {
     rs:   { en: 'Remote Sensing', es: 'Percepción Remota' },
@@ -49,7 +112,8 @@ window.PORTFOLIO = {
         en: 'Identifies areas with potential for hydrogen accumulation in the Ginebra Ophiolitic Complex by integrating ultramafic-rock processes (radiolysis, serpentinization, martitization) with remote sensing. DEM and hillshade maps defined structural boundaries and tectonic lineaments; field measurements confirming hydrogen in hornblende gabbro were combined with Sentinel-2 analysis (10 vegetation indices such as NDVI, GNDVI, SAVI, OSAVI and RDVI) to flag disturbed soils and degraded vegetation. Three priority areas were selected for future exploration.',
         es: 'Identifica zonas con potencial de acumulación de hidrógeno en el Complejo Ofiolítico de Ginebra integrando procesos de rocas ultramáficas (radiólisis, serpentinización, martitización) con percepción remota. Mapas DEM y de sombreado definieron límites estructurales y lineamientos tectónicos; las mediciones de campo que confirman hidrógeno en gabro hornbléndico se combinaron con análisis Sentinel-2 (10 índices de vegetación como NDVI, GNDVI, SAVI, OSAVI y RDVI) para señalar suelos alterados y vegetación degradada. Se seleccionaron tres áreas prioritarias para exploración futura.'
       },
-      featured: true
+      featured: true,
+      embed: { url: 'https://geoapps.esri.co/portal/apps/storymaps/stories/a8d1235af2ce41c7a073a6324b96a4cf', title: 'White hydrogen story map' }
     },
     {
       tag: 'rs', year: '2024',
@@ -83,6 +147,7 @@ window.PORTFOLIO = {
       tag: 'gis', year: '',
       title: { en: 'ArcGIS Experience Builder for Developers: Creating AI Widgets', es: 'ArcGIS Experience Builder for Developers: Creating AI Widgets' },
       venue: { en: 'CUE Esri Colombia', es: 'CUE Esri Colombia' },
+      embed: { url: 'https://geoapps.esri.co/GeminiAI/', title: 'AI widget' },
       blurb: {
         en: 'With my team, we designed an AI-powered widget in ArcGIS Experience Builder to filter and manage layers using natural language — showing how geospatial applications can integrate artificial intelligence for richer interactivity.',
         es: 'Junto a mi equipo diseñamos un widget con IA en ArcGIS Experience Builder para filtrar y gestionar capas con lenguaje natural, mostrando cómo las aplicaciones geoespaciales pueden integrar inteligencia artificial para mejorar la interactividad.'
@@ -96,7 +161,8 @@ window.PORTFOLIO = {
         en: 'At the data analysis center I worked mainly on the spatial analysis of Colombian National Police data to understand the dynamics of the armed conflict in terms of homicides and other high-impact crimes.',
         es: 'En el centro de análisis de datos trabajé principalmente en el análisis espacial de datos de la Policía Nacional de Colombia para entender la dinámica del conflicto armado en términos de homicidios y otros delitos de alto impacto.'
       },
-      link: { url: 'https://www.uexternado.edu.co/wp-content/uploads/2024/12/El-BOOM-de-la-delincuencia-organizada-y-de-los-grupos-armados-tras-de-las-economi%CC%81as-ili%CC%81citas-ha-mantenido-niveles-extremos-de-violencia-y-de-violacion-de-derechos-humanos-en-el-2024.-2.pdf', label: { en: 'View 2024 report', es: 'Ver informe 2024' } }
+      link: { url: 'https://www.uexternado.edu.co/wp-content/uploads/2024/12/El-BOOM-de-la-delincuencia-organizada-y-de-los-grupos-armados-tras-de-las-economi%CC%81as-ili%CC%81citas-ha-mantenido-niveles-extremos-de-violencia-y-de-violacion-de-derechos-humanos-en-el-2024.-2.pdf', label: { en: 'View 2024 report', es: 'Ver informe 2024' } },
+      embed: { url: 'https://uecinvestigacion.maps.arcgis.com/apps/dashboards/390bbab0018540ea9b5e485e3fc4c541', title: 'Delfos dashboard' }
     },
     {
       tag: 'gis', year: '',
@@ -122,6 +188,7 @@ window.PORTFOLIO = {
   /* kind: poster | talk | workshop */
   talks: [
     {
+      id: 'xix-congreso-geologia',
       event: { en: 'XIX Congreso Colombiano de Geología', es: 'XIX Congreso Colombiano de Geología' },
       items: [
         { kind: 'poster', title: { en: 'The River Hidden Beneath Bogotá: Physical and Social Recognition of the San Francisco River Environment', es: 'El río oculto bajo Bogotá: reconocimiento físico y social del entorno del río San Francisco' } },
@@ -130,6 +197,7 @@ window.PORTFOLIO = {
       link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_un-poco-de-mi-participaci%C3%B3n-en-el-xix-congreso-activity-7101659249117646848-dqkQ'
     },
     {
+      id: 'planeta-esri-barranquilla',
       event: { en: 'Planeta Esri Barranquilla', es: 'Planeta Esri Barranquilla' },
       items: [
         { kind: 'talk', title: { en: 'ArcGIS for Climate Change: Enhancing Carbon Sequestration', es: 'ArcGIS para el cambio climático: potenciando la captura de carbono' } },
@@ -138,6 +206,7 @@ window.PORTFOLIO = {
       link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_planetaesri-arcgis-cambioclimatico-activity-7184978977688555521-M1En'
     },
     {
+      id: 'xvi-semana-tecnica',
       event: { en: 'XVI Semana Técnica de Geología, Geociencias e Ingeniería Geológica', es: 'XVI Semana Técnica de Geología, Geociencias e Ingeniería Geológica' },
       items: [
         { kind: 'poster', title: { en: 'Estimation of Crustal Thickness and Anisotropy in the Colombian Andes using Receiver Function', es: 'Estimación de espesor cortical y anisotropía en los Andes colombianos mediante funciones del receptor' } }
@@ -145,6 +214,7 @@ window.PORTFOLIO = {
       link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_un-poco-de-mi-participaci%C3%B3n-en-la-xvi-semana-activity-7233830444079722497-VcXc'
     },
     {
+      id: 'planeta-esri-bogota',
       event: { en: 'Planeta Esri Bogotá', es: 'Planeta Esri Bogotá' },
       items: [
         { kind: 'talk', title: { en: 'Mapping the Invisible: Crustal Thickness Estimation and 3D Mapping with ArcGIS', es: 'Mapeando lo invisible: estimación del espesor cortical y mapeo 3D con ArcGIS' } }
@@ -152,6 +222,7 @@ window.PORTFOLIO = {
       link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_planetaesri-activity-7249990887424819200-6a60'
     },
     {
+      id: 'cue-esri-colombia',
       event: { en: 'CUE Esri Colombia', es: 'CUE Esri Colombia' },
       items: [
         { kind: 'talk', title: { en: 'ArcGIS Experience Builder for Developers – Creating AI Widgets', es: 'ArcGIS Experience Builder for Developers – Creación de widgets con IA' } }
@@ -159,6 +230,7 @@ window.PORTFOLIO = {
       link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_esricue-activity-7250490369107267585-qWFt'
     },
     {
+      id: 'eage-get-2024',
       event: { en: 'EAGE GET (Global Energy Transition) Conference & Exhibition 2024', es: 'EAGE GET (Global Energy Transition) Conference & Exhibition 2024' },
       items: [
         { kind: 'poster', title: { en: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex', es: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex' } }
@@ -166,6 +238,7 @@ window.PORTFOLIO = {
       link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_get2024-remotesensing-whitehydrogen-activity-7260960870325710848-Ybob'
     },
     {
+      id: 'energetic-transition-week',
       event: { en: 'Energetic Transition Week', es: 'Semana de la Transición Energética' },
       items: [
         { kind: 'talk', title: { en: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex', es: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex' } }
@@ -173,4 +246,5 @@ window.PORTFOLIO = {
       link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_get2024-remotesensing-whitehydrogen-activity-7260960870325710848-Ybob'
     }
   ]
-};
+  };
+})();

@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-screen="home" data-palette="topo">
@@ -17,7 +18,7 @@
   <canvas id="terrain" aria-hidden="true"></canvas>
   <div class="vignette" aria-hidden="true"></div>
 
-  <!-- ============ top bar (ArcGIS-style app header) ============ -->
+  <!-- ============ top bar + ribbon ============ -->
   <header class="topbar">
     <a class="brand" href="#/" aria-label="Home">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
@@ -26,11 +27,17 @@
       <span class="brand-name">JOHAN IBARRA</span>
       <span class="brand-sub">ePortfolio</span>
     </a>
-    <div class="topbar-right">
-      <div class="seg" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="es" aria-pressed="false">ES</button>
-      </div>
+
+    <nav class="ribbon" aria-label="Sections">
+      <a href="#/profile"  data-route="profile"><span data-i18n="m_profile">Profile</span></a>
+      <a href="#/projects" data-route="projects"><span data-i18n="m_projects">Projects</span></a>
+      <a href="#/talks"    data-route="talks"><span data-i18n="m_talks">Talks</span></a>
+      <a href="#/contact"  data-route="contact"><span data-i18n="m_contact">Contact</span></a>
+    </nav>
+
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
     </div>
   </header>
 
@@ -73,10 +80,10 @@
       </div>
 
       <nav class="menu" aria-label="Main menu">
-        <a class="menu-item" href="#/profile"  data-i="0"><span class="mi"><b>01</b><em data-i18n="m_profile">Profile</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg></span></a>
-        <a class="menu-item" href="#/projects" data-i="1"><span class="mi"><b>02</b><em data-i18n="m_projects">Projects</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg></span></a>
-        <a class="menu-item" href="#/talks"    data-i="2"><span class="mi"><b>03</b><em data-i18n="m_talks">Talks</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg></span></a>
-        <a class="menu-item" href="#/contact"  data-i="3"><span class="mi"><b>04</b><em data-i18n="m_contact">Contact</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg></span></a>
+        <a class="menu-item" href="#/profile"  data-i="0"><span class="mi"><b class="pip"></b><em data-i18n="m_profile">Profile</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg></span></a>
+        <a class="menu-item" href="#/projects" data-i="1"><span class="mi"><b class="pip"></b><em data-i18n="m_projects">Projects</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg></span></a>
+        <a class="menu-item" href="#/talks"    data-i="2"><span class="mi"><b class="pip"></b><em data-i18n="m_talks">Talks</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg></span></a>
+        <a class="menu-item" href="#/contact"  data-i="3"><span class="mi"><b class="pip"></b><em data-i18n="m_contact">Contact</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg></span></a>
         <p class="menu-hint label" id="menu-hint" aria-live="polite"></p>
       </nav>
     </section>
@@ -84,15 +91,39 @@
     <!-- ============ PROFILE ============ -->
     <section id="profile" class="screen" aria-labelledby="t-profile" tabindex="-1">
       <div class="screen-head">
-        <span class="screen-no">01</span>
         <h2 id="t-profile" class="screen-title" data-i18n="m_profile">Profile</h2>
-        <a class="back" href="#/"><span aria-hidden="true">&#9664;</span> <span data-i18n="back">Back</span></a>
+        <p class="screen-sub" data-i18n="h_profile">Who I am, what I work with</p>
       </div>
       <div class="screen-body">
-        <div class="profile-grid">
-          <div class="about" id="about"></div>
-          <dl class="dossier" id="dossier"></dl>
+
+        <div class="hero">
+          <figure class="portrait" id="portrait">
+            <canvas aria-hidden="true"></canvas>
+            <span class="portrait-ph" aria-hidden="true">JI</span>
+            <img id="portrait-img" alt="Portrait of Johan Ibarra" hidden>
+          </figure>
+          <div class="hero-copy">
+            <div class="about" id="about"></div>
+            <div class="btn-row" id="hero-actions"></div>
+          </div>
         </div>
+        <dl class="dossier" id="dossier"></dl>
+
+        <h3 class="sec" data-i18n="sec_path">Path</h3>
+        <div class="path" id="path"></div>
+
+        <h3 class="sec" data-i18n="sec_target">Career target</h3>
+        <div class="target">
+          <p class="target-title" id="target-title"></p>
+          <ol class="steps" id="steps"></ol>
+          <p class="label" data-i18n="keywords">Keywords</p>
+          <ul class="chips" id="keywords"></ul>
+        </div>
+
+        <h3 class="sec" data-i18n="sec_skills">Skills map</h3>
+        <div class="tabs" id="skill-tabs" role="tablist" aria-label="Skills map"></div>
+        <div class="clusters" id="clusters" role="tabpanel"></div>
+
         <div class="stats" id="stats"></div>
         <p class="label" data-i18n="toolkit">Toolkit</p>
         <ul class="chips" id="toolkit"></ul>
@@ -102,9 +133,8 @@
     <!-- ============ PROJECTS ============ -->
     <section id="projects" class="screen" aria-labelledby="t-projects" tabindex="-1">
       <div class="screen-head">
-        <span class="screen-no">02</span>
         <h2 id="t-projects" class="screen-title" data-i18n="m_projects">Projects</h2>
-        <a class="back" href="#/"><span aria-hidden="true">&#9664;</span> <span data-i18n="back">Back</span></a>
+        <p class="screen-sub" data-i18n="h_projects">Remote sensing, seismology, GIS &amp; outreach</p>
       </div>
       <div class="screen-body">
         <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
@@ -115,9 +145,8 @@
     <!-- ============ TALKS ============ -->
     <section id="talks" class="screen" aria-labelledby="t-talks" tabindex="-1">
       <div class="screen-head">
-        <span class="screen-no">03</span>
         <h2 id="t-talks" class="screen-title" data-i18n="m_talks">Talks</h2>
-        <a class="back" href="#/"><span aria-hidden="true">&#9664;</span> <span data-i18n="back">Back</span></a>
+        <p class="screen-sub" data-i18n="h_talks">Posters, talks and workshops</p>
       </div>
       <div class="screen-body">
         <ol class="talks" id="talks-list"></ol>
@@ -127,28 +156,53 @@
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="screen" aria-labelledby="t-contact" tabindex="-1">
       <div class="screen-head">
-        <span class="screen-no">04</span>
         <h2 id="t-contact" class="screen-title" data-i18n="m_contact">Contact</h2>
-        <a class="back" href="#/"><span aria-hidden="true">&#9664;</span> <span data-i18n="back">Back</span></a>
+        <p class="screen-sub" data-i18n="h_contact">Say hello</p>
       </div>
-      <div class="screen-body contact">
-        <p class="contact-big"><span data-i18n="c_big1">Let&rsquo;s</span> <span class="hl" data-i18n="c_big2">connect</span></p>
-        <p class="contact-lead" data-i18n="c_lead">I&rsquo;m always open to discussing new projects, collaborations, and research opportunities in GIS, AI, and Geosciences.</p>
-        <a class="mail" id="mail" href="#"></a>
-        <div class="btn-row">
-          <a class="btn" id="linkedin" href="#" target="_blank" rel="noopener"><span>LinkedIn</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-          <a class="btn btn-ghost" id="cv" href="#" target="_blank" rel="noopener"><span data-i18n="c_cv">CV</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <div class="screen-body">
+        <div class="contact">
+          <div class="contact-left">
+            <p class="contact-big"><span data-i18n="c_big1">Let&rsquo;s</span> <span class="hl" data-i18n="c_big2">connect</span></p>
+            <p class="contact-lead" data-i18n="c_lead">I&rsquo;m always open to discussing new projects, collaborations, and research opportunities in GIS, AI, and Geosciences.</p>
+            <a class="mail" id="mail" href="#"></a>
+            <div class="btn-row">
+              <a class="btn" id="linkedin" href="#" target="_blank" rel="noopener"><span>LinkedIn</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+
+          <form class="form" id="form" novalidate>
+            <h3 class="form-title" data-i18n="f_title">Send me a message</h3>
+            <label class="field"><span data-i18n="f_name">Name</span><input name="name" type="text" autocomplete="name" required maxlength="120"></label>
+            <label class="field"><span data-i18n="f_email">Email</span><input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+            <label class="field"><span data-i18n="f_msg">Message</span><textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+            <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit" id="send"><span data-i18n="f_send">Send message</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ============ bottom bar (coordinates, scale, key hints) ============ -->
+  <!-- ============ live embed (projects) ============ -->
+  <dialog class="embed" id="embed" aria-labelledby="embed-title">
+    <div class="embed-bar">
+      <p class="embed-title" id="embed-title"></p>
+      <a class="btn btn-sm btn-ghost" id="embed-open" href="#" target="_blank" rel="noopener"><span data-i18n="open_tab">Open in new tab</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <button class="embed-close" id="embed-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="embed-stage">
+      <p class="embed-loading" data-i18n="loading">Loading… if nothing appears, open it in a new tab.</p>
+      <iframe id="embed-frame" title="Live project" loading="lazy" allow="fullscreen; geolocation" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
+    </div>
+  </dialog>
+
+  <!-- ============ bottom bar ============ -->
   <footer class="status" aria-label="Map status">
     <div class="coords" aria-hidden="true">
-      <span><i>LON</i><b id="c-lon">74.0721° W</b></span>
-      <span><i>LAT</i><b id="c-lat">4.7110° N</b></span>
-      <span><i>ELEV</i><b id="c-elev">2,640 m</b></span>
+      <span><i>lon</i><b id="c-lon">74.0721° W</b></span>
+      <span><i>lat</i><b id="c-lat">4.7110° N</b></span>
+      <span><i>elev</i><b id="c-elev">2,640 m</b></span>
     </div>
     <div class="scale" aria-hidden="true"><div class="scale-bar" id="scale-bar"></div><span id="scale-txt">100 km</span></div>
     <div class="keys" aria-hidden="true">
