@@ -58,3 +58,6 @@ Los ítems de la trayectoria con `detail` abren un panel (`D.details` en `js/dat
 
 ## Galería de mapas
 Sube las imágenes a `assets/maps/<id>.jpg` (ids en `maps` de `js/data.js`) o define `src`. Sin imagen se muestra un mosaico de curvas de nivel. Agrega o quita mapas editando esa lista.
+
+## Idiomas (EN / ES / DE)
+El alemán vive en `js/de.js`: `DE` mapea cada texto en inglés de `js/data.js` a su traducción, y `DE_UI` trae la interfaz. Si añades un texto nuevo en `data.js`, agrega su traducción en `DE` (si falta, se muestra el inglés).

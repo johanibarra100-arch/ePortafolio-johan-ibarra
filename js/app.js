@@ -53,9 +53,19 @@
     }
   };
 
+  /* German: UI strings + a `de` field added to every {en, es} item from the DE map (js/de.js) */
+  UI.de = window.DE_UI;
+  (function addGerman(o) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.en === 'string') { o.de = (window.DE && window.DE[o.en]) || o.en; return; }
+    if (Array.isArray(o.en)) { o.de = o.en.map(function (s) { return (window.DE && window.DE[s]) || s; }); return; }
+    Object.keys(o).forEach(function (k) { addGerman(o[k]); });
+  })(window.PORTFOLIO);
+
   var lang = (function () {
-    try { var s = localStorage.getItem('lang'); if (s === 'en' || s === 'es') return s; } catch (e) {}
-    return (navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en';
+    try { var s = localStorage.getItem('lang'); if (s === 'en' || s === 'es' || s === 'de') return s; } catch (e) {}
+    var n = (navigator.language || 'en').slice(0, 2);
+    return n === 'es' ? 'es' : (n === 'de' ? 'de' : 'en');
   })();
   var T = function (k) { return UI[lang][k] || k; };
   var L = function (o) { return typeof o === 'string' ? o : (o ? (o[lang] || o.en || '') : ''); };
