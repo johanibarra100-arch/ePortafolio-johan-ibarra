@@ -1,0 +1,176 @@
+/* ------------------------------------------------------------------
+   data.js — all portfolio content lives here. Edit this file to
+   add projects / talks; the site renders itself from it.
+   Every text field is { en, es }. Leave `link` out to hide a button.
+------------------------------------------------------------------- */
+window.PORTFOLIO = {
+  email: 'johanibarra100@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/johan-alejandro-ibarra-cuellar-5105481a8',
+  cv: 'https://geoapps.esri.co/portal/apps/sites/#/johan-ibarra/pages/curriculumvitae',
+
+  tagline: {
+    en: ['Geoscientist', 'GIS', 'Remote Sensing', 'Machine Learning', 'Artificial Intelligence', 'Spatial Analysis'],
+    es: ['Geocientífico', 'SIG', 'Percepción Remota', 'Machine Learning', 'Inteligencia Artificial', 'Análisis Espacial']
+  },
+
+  about: {
+    en: [
+      'I’m a Support Analyst at ESRI Colombia and a Geoscientist graduated from Universidad de los Andes, with expertise in Remote Sensing, Spatial Analysis, and Machine Learning. I have a strong command of the ArcGIS suite (ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise) and complementary tools such as QGIS, Python, SEISAN, Seismic Unix, and Oasis Montaj.',
+      'My experience includes leadership roles such as student representative for the Geosciences department and president of the SINERGIA student chapter (EAGE–ACGGP–SEG) during 2023–2024. My technical knowledge and leadership skills have enabled me to consistently contribute to interdisciplinary projects and the implementation of advanced geospatial solutions.'
+    ],
+    es: [
+      'Soy Analista de Soporte en ESRI Colombia y Geocientífico egresado de la Universidad de los Andes, con experiencia en Percepción Remota, Análisis Espacial y Machine Learning. Tengo un sólido dominio de la suite ArcGIS (ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise) y de herramientas complementarias como QGIS, Python, SEISAN, Seismic Unix y Oasis Montaj.',
+      'Mi trayectoria incluye roles de liderazgo como representante estudiantil del departamento de Geociencias y presidente del capítulo estudiantil SINERGIA (EAGE–ACGGP–SEG) durante 2023–2024. Mis conocimientos técnicos y de liderazgo me han permitido contribuir de forma constante a proyectos interdisciplinarios y a la implementación de soluciones geoespaciales avanzadas.'
+    ]
+  },
+
+  dossier: [
+    { k: { en: 'Role', es: 'Cargo' }, v: { en: 'Support Analyst — ESRI Colombia', es: 'Analista de Soporte — ESRI Colombia' } },
+    { k: { en: 'Education', es: 'Formación' }, v: { en: 'Geoscientist — Universidad de los Andes', es: 'Geocientífico — Universidad de los Andes' } },
+    { k: { en: 'Leadership', es: 'Liderazgo' }, v: { en: 'President, SINERGIA chapter (EAGE–ACGGP–SEG), 2023–2024', es: 'Presidente, capítulo SINERGIA (EAGE–ACGGP–SEG), 2023–2024' } },
+    { k: { en: 'Also', es: 'Además' }, v: { en: 'Student representative, Geosciences department', es: 'Representante estudiantil, departamento de Geociencias' } }
+  ],
+
+  toolkit: ['ArcGIS Pro', 'ArcGIS Online', 'ArcGIS Enterprise', 'QGIS', 'Python', 'SEISAN', 'Seismic Unix', 'Oasis Montaj'],
+
+  tags: {
+    rs:   { en: 'Remote Sensing', es: 'Percepción Remota' },
+    seis: { en: 'Seismology', es: 'Sismología' },
+    gis:  { en: 'GIS & Data', es: 'SIG y Datos' },
+    out:  { en: 'Outreach', es: 'Divulgación' }
+  },
+
+  projects: [
+    {
+      tag: 'rs', year: '2024',
+      title: { en: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex', es: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex' },
+      venue: { en: 'UNAL Energetic Transition Week · EAGE GET 2024', es: 'Semana de la Transición Energética UNAL · EAGE GET 2024' },
+      blurb: {
+        en: 'Identifies areas with potential for hydrogen accumulation in the Ginebra Ophiolitic Complex by integrating ultramafic-rock processes (radiolysis, serpentinization, martitization) with remote sensing. DEM and hillshade maps defined structural boundaries and tectonic lineaments; field measurements confirming hydrogen in hornblende gabbro were combined with Sentinel-2 analysis (10 vegetation indices such as NDVI, GNDVI, SAVI, OSAVI and RDVI) to flag disturbed soils and degraded vegetation. Three priority areas were selected for future exploration.',
+        es: 'Identifica zonas con potencial de acumulación de hidrógeno en el Complejo Ofiolítico de Ginebra integrando procesos de rocas ultramáficas (radiólisis, serpentinización, martitización) con percepción remota. Mapas DEM y de sombreado definieron límites estructurales y lineamientos tectónicos; las mediciones de campo que confirman hidrógeno en gabro hornbléndico se combinaron con análisis Sentinel-2 (10 índices de vegetación como NDVI, GNDVI, SAVI, OSAVI y RDVI) para señalar suelos alterados y vegetación degradada. Se seleccionaron tres áreas prioritarias para exploración futura.'
+      },
+      featured: true
+    },
+    {
+      tag: 'rs', year: '2024',
+      title: { en: 'Evaluation of the Use of Remote Sensing and Machine Learning in the Estimation of Soil Organic Carbon in the Doña Juana Volcanic Complex', es: 'Evaluation of the Use of Remote Sensing and Machine Learning in the Estimation of Soil Organic Carbon in the Doña Juana Volcanic Complex' },
+      venue: { en: 'Geosciences undergraduate thesis · Universidad de los Andes', es: 'Tesis de pregrado en Geociencias · Universidad de los Andes' },
+      blurb: {
+        en: 'Establishes a baseline for the distribution of Soil Organic Carbon in the influence area of the Doña Juana Volcanic Complex (Nariño, Colombia) using machine learning on remote sensing imagery. Vegetation indices (NDVI, EVI, TVI, SAVI, SATVI) were integrated with a DEM as inputs for predictive modeling and spatial interpolation to reveal SOC spatial patterns across the volcanic landscape.',
+        es: 'Establece una línea base de la distribución del carbono orgánico del suelo en el área de influencia del Complejo Volcánico Doña Juana (Nariño, Colombia) con machine learning sobre imágenes de percepción remota. Índices de vegetación (NDVI, EVI, TVI, SAVI, SATVI) se integraron con un DEM como variables de entrada para modelado predictivo e interpolación espacial.'
+      },
+      link: { url: 'https://repositorio.uniandes.edu.co/entities/publication/55386fa2-6e2c-45a9-a184-c25669739efc', label: { en: 'Read the thesis', es: 'Leer la tesis' } }
+    },
+    {
+      tag: 'seis', year: '2023',
+      title: { en: 'Estimation of Crustal Thickness and Anisotropy in the Colombian Andes using Receiver Function', es: 'Estimation of Crustal Thickness and Anisotropy in the Colombian Andes using Receiver Function' },
+      venue: { en: 'SINERGIA SEISMOS · XVI Technical Week of Geology, Uniandes', es: 'SINERGIA SEISMOS · XVI Semana Técnica de Geología, Uniandes' },
+      blurb: {
+        en: 'Colombia sits where the Nazca, Caribbean and South American plates converge. Using teleseismic data from the Colombian Seismological Network (Servicio Geológico Colombiano), the receiver function technique updates crustal thickness values and estimates seismic anisotropy at stations across the country, adding data in previously unstudied areas.',
+        es: 'Colombia se ubica en la convergencia de las placas Nazca, Caribe y Suramericana. Con datos telesísmicos de la Red Sismológica Nacional (Servicio Geológico Colombiano), la técnica de funciones del receptor actualiza los espesores corticales y estima la anisotropía sísmica en estaciones del país, aportando datos en zonas antes no estudiadas.'
+      }
+    },
+    {
+      tag: 'seis', year: '2023',
+      title: { en: 'Exploration of the Crustal Structure in Colombia: Application of Passive Seismic Techniques in the Colombian Territory', es: 'Exploration of the Crustal Structure in Colombia: Application of Passive Seismic Techniques in the Colombian Territory' },
+      venue: { en: 'SINERGIA SEISMOS · XVI Technical Week of Geology, Uniandes', es: 'SINERGIA SEISMOS · XVI Semana Técnica de Geología, Uniandes' },
+      blurb: {
+        en: 'Autocorrelation and receiver functions both recover 1D crustal structure from a single station. Receiver functions have mapped the Moho in Colombia, but autocorrelation has barely been used here; this work runs autocorrelations across the national seismic network to compare both methods and refine crustal thickness.',
+        es: 'La autocorrelación y las funciones del receptor recuperan la estructura cortical 1D con una sola estación. Las funciones del receptor ya han cartografiado el Moho en Colombia, pero la autocorrelación casi no se ha usado; este trabajo la aplica a toda la red sísmica nacional para comparar ambos métodos y refinar el espesor cortical.'
+      }
+    },
+    {
+      tag: 'gis', year: '',
+      title: { en: 'ArcGIS Experience Builder for Developers: Creating AI Widgets', es: 'ArcGIS Experience Builder for Developers: Creating AI Widgets' },
+      venue: { en: 'CUE Esri Colombia', es: 'CUE Esri Colombia' },
+      blurb: {
+        en: 'With my team, we designed an AI-powered widget in ArcGIS Experience Builder to filter and manage layers using natural language — showing how geospatial applications can integrate artificial intelligence for richer interactivity.',
+        es: 'Junto a mi equipo diseñamos un widget con IA en ArcGIS Experience Builder para filtrar y gestionar capas con lenguaje natural, mostrando cómo las aplicaciones geoespaciales pueden integrar inteligencia artificial para mejorar la interactividad.'
+      }
+    },
+    {
+      tag: 'gis', year: '',
+      title: { en: 'Delfos – Data Analyst Center', es: 'Delfos – Centro de Análisis de Datos' },
+      venue: { en: 'Data analysis center \u00b7 Spatial analysis', es: 'Centro de an\u00e1lisis de datos \u00b7 An\u00e1lisis espacial' },
+      blurb: {
+        en: 'At the data analysis center I worked mainly on the spatial analysis of Colombian National Police data to understand the dynamics of the armed conflict in terms of homicides and other high-impact crimes.',
+        es: 'En el centro de análisis de datos trabajé principalmente en el análisis espacial de datos de la Policía Nacional de Colombia para entender la dinámica del conflicto armado en términos de homicidios y otros delitos de alto impacto.'
+      },
+      link: { url: 'https://www.uexternado.edu.co/wp-content/uploads/2024/12/El-BOOM-de-la-delincuencia-organizada-y-de-los-grupos-armados-tras-de-las-economi%CC%81as-ili%CC%81citas-ha-mantenido-niveles-extremos-de-violencia-y-de-violacion-de-derechos-humanos-en-el-2024.-2.pdf', label: { en: 'View 2024 report', es: 'Ver informe 2024' } }
+    },
+    {
+      tag: 'gis', year: '',
+      title: { en: 'Nara Fuentes – Historic Cartography', es: 'Nara Fuentes – Cartografía Histórica' },
+      venue: { en: 'Digital cartography · ArcGIS', es: 'Cartografía digital · ArcGIS' },
+      blurb: {
+        en: 'Transforming historical maps into digital cartography using only ArcGIS tools — preserving and georeferencing historic maps so they can feed new spatial analyses and interactive platforms. I also delivered a workshop on digitalizing and georeferencing historic maps and integrating them into modern spatial databases.',
+        es: 'Transformación de mapas históricos en cartografía digital usando únicamente herramientas de ArcGIS: preservar y georreferenciar mapas antiguos para alimentar nuevos análisis espaciales y plataformas interactivas. También dicté un taller sobre digitalización y georreferenciación de mapas históricos e integración en bases de datos espaciales modernas.'
+      }
+    },
+    {
+      tag: 'out', year: '2024',
+      title: { en: 'San Francisco River – Spotify Divulgation Project', es: 'Río San Francisco – Proyecto de divulgación en Spotify' },
+      venue: { en: 'Minor in Scientific Narrative · Universidad de los Andes', es: 'Minor en Narrativa Científica · Universidad de los Andes' },
+      blurb: {
+        en: 'Final project of my Academic Minor in Scientific Divulgation: a two-chapter podcast that communicates research findings. Chapter one features interviews with a local tourism guide near the river, with historical and environmental perspectives; chapter two focuses on natural river sounds and urban interactions within Bogotá.',
+        es: 'Proyecto final de mi Minor en Divulgación Científica: un podcast de dos capítulos para comunicar resultados de investigación. El primero reúne entrevistas con un guía turístico local cerca del río, con perspectivas históricas y ambientales; el segundo se centra en los sonidos naturales del río y las interacciones urbanas en Bogotá.'
+      },
+      link: { url: 'https://open.spotify.com/show/3N7Cjv4DAF8ht6m9iAs9BT?si=4c85d22de96840c4&nd=1&dlsi=9274c22c29d74245', label: { en: 'Listen on Spotify', es: 'Escuchar en Spotify' } }
+    }
+  ],
+
+  /* kind: poster | talk | workshop */
+  talks: [
+    {
+      event: { en: 'XIX Congreso Colombiano de Geología', es: 'XIX Congreso Colombiano de Geología' },
+      items: [
+        { kind: 'poster', title: { en: 'The River Hidden Beneath Bogotá: Physical and Social Recognition of the San Francisco River Environment', es: 'El río oculto bajo Bogotá: reconocimiento físico y social del entorno del río San Francisco' } },
+        { kind: 'workshop', title: { en: 'Art and Geodiversity', es: 'Arte y Geodiversidad' } }
+      ],
+      link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_un-poco-de-mi-participaci%C3%B3n-en-el-xix-congreso-activity-7101659249117646848-dqkQ'
+    },
+    {
+      event: { en: 'Planeta Esri Barranquilla', es: 'Planeta Esri Barranquilla' },
+      items: [
+        { kind: 'talk', title: { en: 'ArcGIS for Climate Change: Enhancing Carbon Sequestration', es: 'ArcGIS para el cambio climático: potenciando la captura de carbono' } },
+        { kind: 'workshop', title: { en: 'Introduction to ArcGIS Experience Builder', es: 'Introducción a ArcGIS Experience Builder' } }
+      ],
+      link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_planetaesri-arcgis-cambioclimatico-activity-7184978977688555521-M1En'
+    },
+    {
+      event: { en: 'XVI Semana Técnica de Geología, Geociencias e Ingeniería Geológica', es: 'XVI Semana Técnica de Geología, Geociencias e Ingeniería Geológica' },
+      items: [
+        { kind: 'poster', title: { en: 'Estimation of Crustal Thickness and Anisotropy in the Colombian Andes using Receiver Function', es: 'Estimación de espesor cortical y anisotropía en los Andes colombianos mediante funciones del receptor' } }
+      ],
+      link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_un-poco-de-mi-participaci%C3%B3n-en-la-xvi-semana-activity-7233830444079722497-VcXc'
+    },
+    {
+      event: { en: 'Planeta Esri Bogotá', es: 'Planeta Esri Bogotá' },
+      items: [
+        { kind: 'talk', title: { en: 'Mapping the Invisible: Crustal Thickness Estimation and 3D Mapping with ArcGIS', es: 'Mapeando lo invisible: estimación del espesor cortical y mapeo 3D con ArcGIS' } }
+      ],
+      link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_planetaesri-activity-7249990887424819200-6a60'
+    },
+    {
+      event: { en: 'CUE Esri Colombia', es: 'CUE Esri Colombia' },
+      items: [
+        { kind: 'talk', title: { en: 'ArcGIS Experience Builder for Developers – Creating AI Widgets', es: 'ArcGIS Experience Builder for Developers – Creación de widgets con IA' } }
+      ],
+      link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_esricue-activity-7250490369107267585-qWFt'
+    },
+    {
+      event: { en: 'EAGE GET (Global Energy Transition) Conference & Exhibition 2024', es: 'EAGE GET (Global Energy Transition) Conference & Exhibition 2024' },
+      items: [
+        { kind: 'poster', title: { en: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex', es: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex' } }
+      ],
+      link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_get2024-remotesensing-whitehydrogen-activity-7260960870325710848-Ybob'
+    },
+    {
+      event: { en: 'Energetic Transition Week', es: 'Semana de la Transición Energética' },
+      items: [
+        { kind: 'talk', title: { en: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex', es: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex' } }
+      ],
+      link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_get2024-remotesensing-whitehydrogen-activity-7260960870325710848-Ybob'
+    }
+  ]
+};
