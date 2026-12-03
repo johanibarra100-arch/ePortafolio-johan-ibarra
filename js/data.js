@@ -49,9 +49,9 @@
     /* Experience / education / leadership — the old CV tab, merged into Profile */
     path: {
       experience: [
-        { when: b('May – Oct', 'May – Oct'), title: b('Customer Support Specialist', 'Customer Support Specialist'), org: 'HappyRobot',
+        { when: b('May – Oct 2026', 'May – Oct 2026'), title: b('Customer Support Specialist', 'Customer Support Specialist'), org: 'HappyRobot',
           text: b('Customer support on HappyRobot’s AI-agent platform, working with voice and text automation workflows.', 'Soporte al cliente en la plataforma de agentes de IA de HappyRobot, con flujos de automatización de voz y texto.') },
-        { when: b('Dec 2024 –', 'Dic 2024 –'), title: b('GIS Support Analyst, Level I', 'Analista de Soporte SIG, Nivel I'), org: 'Esri Colombia',
+        { when: b('Dec 2024 – Jun 2026', 'Dic 2024 – Jun 2026'), title: b('GIS Support Analyst, Level I', 'Analista de Soporte SIG, Nivel I'), org: 'Esri Colombia',
           text: b('260+ support cases across ArcGIS Pro, Online and Enterprise: publishing spatial data, web maps, feature services and enterprise geodatabases, plus technical documentation and integrations. Customer satisfaction above 4.7/5.', 'Más de 260 casos de soporte en ArcGIS Pro, Online y Enterprise: publicación de datos espaciales, mapas web, servicios de entidades y geodatabases empresariales, además de documentación técnica e integraciones. Satisfacción del cliente superior a 4,7/5.') },
         { when: b('Jan – Nov 2024', 'Ene – Nov 2024'), title: b('GIS Professional, Junior', 'Profesional SIG, Junior'), org: 'Esri Colombia',
           text: b('Built ArcGIS-based apps for interactive and digital storytelling, presented at Planeta Esri and GISDay (ANH). One app was featured in the exhibition “CODAZZI: Cartographies of a Global Archive”, and I helped build platforms that combine historical cartography with project-management tools.', 'Desarrollé aplicaciones sobre ArcGIS para narrativa interactiva y digital, presentadas en Planeta Esri y GISDay (ANH). Una app fue parte de la exposición “CODAZZI: Cartografías de un archivo global” y apoyé plataformas que integran cartografía histórica con herramientas de gestión de proyectos.') },
