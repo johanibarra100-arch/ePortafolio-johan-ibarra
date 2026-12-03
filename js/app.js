@@ -124,7 +124,7 @@
     $('#reflect').innerHTML = D.reflection.paras.map(function (p) { return '<p>' + esc(L(p)) + '</p>'; }).join('') +
       '<dl class="goals"><div><dt>' + esc(T('g_short')) + '</dt><dd>' + esc(L(D.reflection.short)) + '</dd></div><div><dt>' + esc(T('g_long')) + '</dt><dd>' + esc(L(D.reflection.long)) + '</dd></div></dl>';
     $('#funding').innerHTML = '<p>' + esc(L(D.funding.text)) + ' <a href="' + esc(D.funding.url) + '" target="_blank" rel="noopener">www.master-cde.eu</a></p>' +
-      '<p class="label">' + esc(T('f_partners')) + '</p><ul>' + D.funding.partners.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
+      '<ul aria-label="' + esc(T('f_partners')) + '">' + D.funding.partners.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
       '<p class="credits">' + esc(L(D.funding.credits)) + '</p>';
     $('#cv-links').innerHTML = D.cvLinks.map(function (c) {
       return '<a class="btn btn-sm btn-ghost" href="' + esc(c.url) + '" target="_blank" rel="noopener"><span>' + esc(L(c.label)) + '</span>' + ARROW + '</a>';
