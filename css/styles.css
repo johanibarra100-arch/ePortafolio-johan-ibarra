@@ -101,7 +101,7 @@ body[data-screen="home"] .ribbon { opacity: 0; pointer-events: none; transform: 
 .tool:hover, .tool[aria-expanded="true"] { background: var(--a); color: var(--on-a); }
 
 .layers {
-  position: absolute; right: 52px; bottom: 0; width: 262px; padding: 18px;
+  position: absolute; right: 52px; top: 0; width: 262px; padding: 18px; max-height: calc(100vh - 110px); overflow-y: auto;
   background: var(--panel); backdrop-filter: blur(14px); border: 1px solid var(--line);
   display: flex; flex-direction: column; gap: 10px; animation: pop .25s var(--ease);
 }
