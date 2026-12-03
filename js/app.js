@@ -24,7 +24,7 @@
       poster: 'Poster', talk: 'Talk', workshop: 'Workshop', open: 'View post',
       skip: 'Skip to content',
       launch: 'Launch live', live: 'live demo', open_tab: 'Open in new tab', loading: 'Loading… if nothing appears, open it in a new tab.',
-      sec_path: 'Path', d_more: 'See details', d_miles: 'Milestones', d_events: 'Events held', m_open: 'Open the project', d_courses: 'courses', sec_honours: 'Honours & awards', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
+      sec_path: 'Path', d_more: 'See details', shelf_hint: '← → browse · ↑ ↓ change category · Enter launch', d_miles: 'Milestones', d_events: 'Events held', m_open: 'Open the project', d_courses: 'courses', sec_honours: 'Honours & awards', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
       sec_target: 'Career target', keywords: 'Keywords', sec_skills: 'Skills map',
       sk_know: 'Knowledge', sk_tech: 'Technical skills', sk_trans: 'Transversal skills', cv_dl: 'Download CV',
       f_title: 'Send me a message', f_name: 'Name', f_email: 'Email', f_msg: 'Message', f_send: 'Send message', f_sending: 'Sending…',
@@ -44,7 +44,7 @@
       poster: 'Póster', talk: 'Charla', workshop: 'Taller', open: 'Ver publicación',
       skip: 'Ir al contenido',
       launch: 'Ver en vivo', live: 'demo en vivo', open_tab: 'Abrir en pestaña nueva', loading: 'Cargando… si no aparece nada, ábrelo en una pestaña nueva.',
-      sec_path: 'Trayectoria', d_more: 'Ver detalle', d_miles: 'Hitos', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', d_courses: 'cursos', sec_honours: 'Reconocimientos', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
+      sec_path: 'Trayectoria', d_more: 'Ver detalle', shelf_hint: '← → explorar · ↑ ↓ cambiar categoría · Enter abrir', d_miles: 'Hitos', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', d_courses: 'cursos', sec_honours: 'Reconocimientos', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
       sec_target: 'Objetivo profesional', keywords: 'Palabras clave', sec_skills: 'Mapa de habilidades',
       sk_know: 'Conocimientos', sk_tech: 'Habilidades técnicas', sk_trans: 'Habilidades transversales', cv_dl: 'Descargar CV',
       f_title: 'Envíame un mensaje', f_name: 'Nombre', f_email: 'Correo', f_msg: 'Mensaje', f_send: 'Enviar mensaje', f_sending: 'Enviando…',
@@ -142,34 +142,52 @@
     currentFilter = filter;
     var tags = ['all'].concat(Object.keys(D.tags));
     $('#filters').innerHTML = tags.map(function (t) {
-      return '<button type="button" data-filter="' + t + '" aria-pressed="' + (t === filter) + '">' + esc(t === 'all' ? T('all') : L(D.tags[t])) + '</button>';
+      var n = t === 'all' ? D.projects.length : D.projects.filter(function (p) { return p.tag === t; }).length;
+      return '<button type="button" data-filter="' + t + '" aria-pressed="' + (t === filter) + '"><span>' + esc(t === 'all' ? T('all') : L(D.tags[t])) + '</span><i>' + n + '</i></button>';
     }).join('');
 
     thumbs.forEach(function (t) { t.stop(); }); thumbs = [];
-    var list = D.projects.filter(function (p) { return filter === 'all' || p.tag === filter; });
-    $('#cards').innerHTML = list.map(function (p, i) {
-      var pi = D.projects.indexOf(p);
-      var live = p.embed ? '<button type="button" class="btn btn-sm" data-embed="' + pi + '"><span>' + esc(T('launch')) + '</span>' + ARROW + '</button>' : '';
-      var link = p.link ? '<a class="btn btn-sm btn-ghost" href="' + esc(p.link.url) + '" target="_blank" rel="noopener"><span>' + esc(L(p.link.label)) + '</span>' + ARROW + '</a>' : '';
-      return '<article class="card' + (p.featured && filter === 'all' ? ' featured' : '') + '" data-tag="' + p.tag + '">' +
-        '<div class="card-media"><canvas aria-hidden="true"></canvas><span class="tag label">' + esc(L(D.tags[p.tag])) + (p.year ? ' · ' + p.year : '') + '</span>' + (p.dev ? '<span class="dev-badge">' + esc(L(D.tags.dev)) + '</span>' : '') + (p.embed ? '<span class="live-dot">' + esc(T('live')) + '</span>' : '') + '</div>' +
-        '<div class="card-body">' +
-          (L(p.venue) ? '<p class="venue label">' + esc(L(p.venue)) + '</p>' : '') +
-          '<h3>' + esc(L(p.title)) + '</h3>' +
-          '<p class="blurb" id="b' + i + '">' + esc(L(p.blurb)) + '</p>' +
-          '<div class="card-actions">' +
-            '<button type="button" class="more" aria-expanded="false" aria-controls="b' + i + '">' + esc(T('more')) + '</button>' + link + live +
-          '</div>' +
-        '</div></article>';
-    }).join('');
+    shelf = D.projects.filter(function (p) { return filter === 'all' || p.tag === filter; });
+    sel = 0;
+    $('#cards').innerHTML = '<div class="shelf" id="shelf" role="listbox" aria-label="' + esc(T('m_projects')) + '">' + shelf.map(function (p, i) {
+      return '<button type="button" class="cover" role="option" data-cover="' + i + '" data-tag="' + p.tag + '" aria-selected="false">' +
+        '<span class="cover-art"><canvas aria-hidden="true"></canvas></span>' +
+        '<span class="cover-top"><b>' + esc(L(D.tags[p.tag])) + '</b>' + (p.year ? '<i>' + p.year + '</i>' : '') + '</span>' +
+        (p.dev ? '<span class="cover-flag">' + esc(L(D.tags.dev)) + '</span>' : (p.embed ? '<span class="cover-flag live">' + esc(T('live')) + '</span>' : '')) +
+        '<span class="cover-title">' + esc(L(p.title)) + '</span></button>';
+    }).join('') + '</div><div class="sheet" id="sheet" aria-live="polite"></div><p class="shelf-hint label">' + esc(T('shelf_hint')) + '</p>';
 
-    $$('#cards .card').forEach(function (card, i) {
-      var th = Terrain.thumb($('canvas', card), D.projects.indexOf(list[i]) + 3, palName);
+    $$('#shelf .cover').forEach(function (c, i) {
+      var th = Terrain.thumb($('canvas', c), D.projects.indexOf(shelf[i]) + 3, palName);
       thumbs.push(th);
-      card.addEventListener('mouseenter', th.start); card.addEventListener('mouseleave', th.stop);
-      card.addEventListener('focusin', th.start); card.addEventListener('focusout', th.stop);
     });
     requestAnimationFrame(function () { thumbs.forEach(function (t) { t.redraw(); }); });
+    selectCover(0, false);
+  }
+
+  var shelf = [], sel = 0;
+  function selectCover(i, scroll) {
+    if (!shelf.length) { $('#sheet').innerHTML = ''; return; }
+    sel = (i + shelf.length) % shelf.length;
+    var covers = $$('#shelf .cover');
+    covers.forEach(function (c, k) {
+      var on = k === sel;
+      c.classList.toggle('is-sel', on); c.setAttribute('aria-selected', on);
+      if (on) thumbs[k].start(); else thumbs[k].stop();
+    });
+    if (scroll !== false) covers[sel].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    var p = shelf[sel], pi = D.projects.indexOf(p);
+    var play = p.embed ? '<button type="button" class="btn" data-embed="' + pi + '"><span>' + esc(T('launch')) + '</span>' + ARROW + '</button>' : '';
+    var link = p.link ? '<a class="btn btn-ghost" href="' + esc(p.link.url) + '" target="_blank" rel="noopener"><span>' + esc(L(p.link.label)) + '</span>' + ARROW + '</a>' : '';
+    var sheet = $('#sheet');
+    sheet.innerHTML = '<div class="sheet-main"><p class="sheet-plat label">' + esc(L(D.tags[p.tag])) + (p.year ? ' · ' + p.year : '') + (L(p.venue) ? ' · ' + esc(L(p.venue)) : '') + '</p>' +
+      '<h3>' + esc(L(p.title)) + '</h3><p class="blurb">' + esc(L(p.blurb)) + '</p></div>' +
+      '<div class="sheet-actions">' + play + link + '</div>';
+    sheet.classList.remove('swap'); void sheet.offsetWidth; sheet.classList.add('swap');
+  }
+  function launchSelected() {
+    var p = shelf[sel]; if (!p) return;
+    if (p.embed) openEmbed(p); else if (p.link) window.open(p.link.url, '_blank', 'noopener');
   }
 
   function renderMaps() {
@@ -282,6 +300,15 @@
       if (screen !== 'home') location.hash = '#/';
       return;
     }
+    if (screen === 'projects') {
+      var keys = ['all'].concat(Object.keys(D.tags)), fi = keys.indexOf(currentFilter);
+      if (e.key === 'ArrowRight') { e.preventDefault(); selectCover(sel + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); selectCover(sel - 1); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); renderProjects(keys[(fi + 1) % keys.length]); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); renderProjects(keys[(fi - 1 + keys.length) % keys.length]); }
+      else if (e.key === 'Enter' && document.activeElement === document.body) { launchSelected(); }
+      return;
+    }
     if (screen !== 'home') return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); setActive(active + 1, true); }
     else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); setActive(active - 1, true); }
@@ -359,6 +386,8 @@
       m.setAttribute('aria-expanded', open); m.textContent = open ? T('less') : T('more');
       return;
     }
+    var cv = e.target.closest('[data-cover]');
+    if (cv) { var ci = +cv.getAttribute('data-cover'); if (ci === sel) launchSelected(); else selectCover(ci); return; }
     var mp = e.target.closest('[data-map]');
     if (mp) { openMap(+mp.getAttribute('data-map')); return; }
     var dt = e.target.closest('[data-detail]');
