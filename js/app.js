@@ -13,7 +13,7 @@
   var UI = {
     en: {
       m_profile: 'Profile', m_projects: 'Projects', m_talks: 'Talks', m_maps: 'Map gallery', m_maps_s: 'Maps', m_contact: 'Contact',
-      h_profile: 'Who I am, what I work with', h_projects: 'Remote sensing, seismology, GIS & outreach', h_maps: 'Maps and visualizations — tap one to enlarge it', h_talks: 'Posters, talks and workshops — tap one to open it', h_contact: 'Say hello',
+      h_profile: 'Who I am, what I work with', h_projects: 'Remote sensing, seismology, GIS & outreach', h_maps: 'Maps and visualizations — ↑ ↓ to browse', h_talks: 'Posters, talks and workshops — tap one to open it', h_contact: 'Say hello',
       k_nav: 'Navigate', k_ok: 'Select', k_back: 'Back',
       layers: 'Layers', l_contours: 'Contour lines', l_grid: 'Graticule', l_swath: 'Satellite swath', basemap: 'Basemap',
       p_topo: 'Topographic', p_thermal: 'Thermal', p_night: 'Night', p_paper: 'Paper (light)',
@@ -24,7 +24,7 @@
       poster: 'Poster', talk: 'Talk', workshop: 'Workshop', open: 'View post',
       skip: 'Skip to content',
       launch: 'Launch live', live: 'live demo', open_tab: 'Open in new tab', loading: 'Loading… if nothing appears, open it in a new tab.',
-      sec_path: 'Path', d_more: 'See details', shelf_hint: '← → browse · ↑ ↓ change category · Enter launch', d_miles: 'Milestones', d_events: 'Events held', m_open: 'Open the project', d_courses: 'courses', sec_honours: 'Honours & awards', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
+      sec_path: 'Path', d_more: 'See details', shelf_hint: '← → browse · ↑ ↓ change category · Enter launch', d_miles: 'Milestones', d_events: 'Events held', m_open: 'Open the project', m_enlarge: 'Enlarge', d_courses: 'courses', sec_honours: 'Honours & awards', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
       sec_target: 'Career target', keywords: 'Keywords', sec_skills: 'Skills map',
       sk_know: 'Knowledge', sk_tech: 'Technical skills', sk_trans: 'Transversal skills', cv_dl: 'Download CV',
       f_title: 'Send me a message', f_name: 'Name', f_email: 'Email', f_msg: 'Message', f_send: 'Send message', f_sending: 'Sending…',
@@ -33,7 +33,7 @@
     },
     es: {
       m_profile: 'Perfil', m_projects: 'Proyectos', m_talks: 'Charlas', m_maps: 'Galería de mapas', m_maps_s: 'Mapas', m_contact: 'Contacto',
-      h_profile: 'Quién soy y con qué trabajo', h_projects: 'Percepción remota, sismología, SIG y divulgación', h_maps: 'Mapas y visualizaciones — toca uno para ampliarlo', h_talks: 'Pósters, charlas y talleres — toca una para abrirla', h_contact: 'Escríbeme',
+      h_profile: 'Quién soy y con qué trabajo', h_projects: 'Percepción remota, sismología, SIG y divulgación', h_maps: 'Mapas y visualizaciones — ↑ ↓ para explorar', h_talks: 'Pósters, charlas y talleres — toca una para abrirla', h_contact: 'Escríbeme',
       k_nav: 'Navegar', k_ok: 'Seleccionar', k_back: 'Volver',
       layers: 'Capas', l_contours: 'Curvas de nivel', l_grid: 'Retícula', l_swath: 'Franja satelital', basemap: 'Mapa base',
       p_topo: 'Topográfico', p_thermal: 'Térmico', p_night: 'Nocturno', p_paper: 'Papel (claro)',
@@ -44,7 +44,7 @@
       poster: 'Póster', talk: 'Charla', workshop: 'Taller', open: 'Ver publicación',
       skip: 'Ir al contenido',
       launch: 'Ver en vivo', live: 'demo en vivo', open_tab: 'Abrir en pestaña nueva', loading: 'Cargando… si no aparece nada, ábrelo en una pestaña nueva.',
-      sec_path: 'Trayectoria', d_more: 'Ver detalle', shelf_hint: '← → explorar · ↑ ↓ cambiar categoría · Enter abrir', d_miles: 'Hitos', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', d_courses: 'cursos', sec_honours: 'Reconocimientos', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
+      sec_path: 'Trayectoria', d_more: 'Ver detalle', shelf_hint: '← → explorar · ↑ ↓ cambiar categoría · Enter abrir', d_miles: 'Hitos', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', m_enlarge: 'Ampliar', d_courses: 'cursos', sec_honours: 'Reconocimientos', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
       sec_target: 'Objetivo profesional', keywords: 'Palabras clave', sec_skills: 'Mapa de habilidades',
       sk_know: 'Conocimientos', sk_tech: 'Habilidades técnicas', sk_trans: 'Habilidades transversales', cv_dl: 'Descargar CV',
       f_title: 'Envíame un mensaje', f_name: 'Nombre', f_email: 'Correo', f_msg: 'Mensaje', f_send: 'Enviar mensaje', f_sending: 'Enviando…',
@@ -103,7 +103,7 @@
     $('#path').innerHTML = cols.map(function (c) {
       return '<div class="path-col"><h4>' + esc(T(c[0])) + '</h4><ol>' + D.path[c[1]].map(function (it) {
         var txt = L(it.text);
-        return '<li class="path-item"><span class="when">' + esc(L(it.when)) + '</span><h5>' + esc(L(it.title)) + '</h5><p class="org">' + esc(L(it.org)) + '</p>' + (txt ? '<p>' + esc(txt) + '</p>' : '') +
+        return '<li class="path-item">' + logoFor(it.org) + '<span class="when">' + esc(L(it.when)) + '</span><h5>' + esc(L(it.title)) + '</h5><p class="org">' + esc(L(it.org)) + '</p>' + (txt ? '<p>' + esc(txt) + '</p>' : '') +
           (it.detail ? '<button type="button" class="more dbtn" data-detail="' + it.detail + '">' + esc(T('d_more')) + '</button>' : '') + '</li>';
       }).join('') + '</ol></div>';
     }).join('');
@@ -119,7 +119,7 @@
     }).join('');
     $('#honours').innerHTML = D.honours.map(function (it) {
       var txt = L(it.text);
-      return '<li class="path-item"><span class="when">' + esc(L(it.when)) + '</span><h5>' + esc(L(it.title)) + '</h5><p class="org">' + esc(L(it.org)) + '</p>' + (txt ? '<p>' + esc(txt) + '</p>' : '') + '</li>';
+      return '<li class="path-item">' + logoFor(it.org) + '<span class="when">' + esc(L(it.when)) + '</span><h5>' + esc(L(it.title)) + '</h5><p class="org">' + esc(L(it.org)) + '</p>' + (txt ? '<p>' + esc(txt) + '</p>' : '') + '</li>';
     }).join('');
     $('#cv-links').innerHTML = D.cvLinks.map(function (c) {
       return '<a class="btn btn-sm btn-ghost" href="' + esc(c.url) + '" target="_blank" rel="noopener"><span>' + esc(L(c.label)) + '</span>' + ARROW + '</a>';
@@ -200,22 +200,49 @@
     if (p.embed) openEmbed(p); else if (p.link) window.open(p.link.url, '_blank', 'noopener');
   }
 
+  /* institution logos: drop assets/logos/<key>.svg (or .png); items without a file simply show no logo */
+  var LOGOS = [[/happyrobot/i, 'happyrobot'], [/esri/i, 'esri'], [/andes/i, 'uniandes'], [/salzburg/i, 'salzburg'], [/toronto/i, 'toronto'], [/esap/i, 'esap'], [/eage/i, 'eage'], [/aapg/i, 'aapg'], [/alcald|mayor/i, 'bogota']];
+  function logoFor(org) {
+    var s = L(org) || '';
+    for (var i = 0; i < LOGOS.length; i++) if (LOGOS[i][0].test(s)) {
+      return '<img class="org-logo" src="assets/logos/' + LOGOS[i][1] + '.svg" alt="" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace(\'.svg\',\'.png\')}else{this.remove()}">';
+    }
+    return '';
+  }
+
+  var mSel = 0, mImg = [];
   function renderMaps() {
-    $('#map-grid').innerHTML = D.maps.map(function (m, i) {
-      return '<li><button type="button" class="mapcard" data-map="' + i + '"><span class="mapthumb"><canvas aria-hidden="true"></canvas></span>' +
-        '<span class="mapcap"><b>' + esc(L(m.title)) + '</b><i>' + esc(m.tool || '') + '</i></span></button></li>';
-    }).join('');
-    $$('#map-grid .mapcard').forEach(function (btn, i) {
-      var box = $('.mapthumb', btn), cv = $('canvas', box);
-      var th = Terrain.thumb(cv, 70 + i, palName); persist.push(th);
-      requestAnimationFrame(function () { th.redraw(); });
-      var m = D.maps[i], img = new Image(); img.alt = L(m.title); img.decoding = 'async';
-      img.onload = function () { box.appendChild(img); cv.style.display = 'none'; btn.setAttribute('data-has', '1'); };
+    $('#map-grid').innerHTML = '<ul class="atlas-list" id="atlas-list" role="listbox" aria-label="' + esc(T('m_maps')) + '">' + D.maps.map(function (m, i) {
+      return '<li><button type="button" role="option" data-map="' + i + '" aria-selected="false"><b>' + esc(L(m.title)) + '</b><i>' + esc(m.tool || '') + '</i></button></li>';
+    }).join('') + '</ul><div class="atlas-stage" id="atlas-stage"></div>';
+    mImg = [];
+    D.maps.forEach(function (m, i) {
+      var img = new Image(); img.alt = L(m.title); img.decoding = 'async';
+      img.onload = function () { mImg[i] = img; if (i === mSel) selectMap(mSel, false); };
       img.src = m.src || ('assets/maps/' + m.id + '.jpg');
     });
+    selectMap(Math.min(mSel, D.maps.length - 1), false);
+  }
+  var stageThumb = null;
+  function selectMap(i, scroll) {
+    var n = D.maps.length; if (!n) return;
+    mSel = (i + n) % n;
+    $$('#atlas-list button').forEach(function (b, k) { b.classList.toggle('is-sel', k === mSel); b.setAttribute('aria-selected', k === mSel); });
+    if (scroll !== false) { var cur = $('#atlas-list .is-sel'); if (cur) cur.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    var m = D.maps[mSel], st = $('#atlas-stage');
+    if (stageThumb) stageThumb.stop();
+    st.innerHTML = '<figure class="mapsheet"><button type="button" class="mapsheet-frame" data-mapopen="' + mSel + '" aria-label="' + esc(L(m.title)) + '"><canvas aria-hidden="true"></canvas>' +
+      '<i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>' +
+      '<svg class="north" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2l7 22-7-5-7 5z"/><text x="12" y="31" text-anchor="middle">N</text></svg></button>' +
+      '<figcaption class="mapsheet-block"><div><p class="label">' + esc(m.tool || '') + ' · ' + (mSel + 1) + '/' + n + '</p><h3>' + esc(L(m.title)) + '</h3><p>' + esc(L(m.text || {})) + '</p></div>' +
+      '<div class="sheet-actions">' + (mImg[mSel] ? '<button type="button" class="btn btn-ghost" data-mapopen="' + mSel + '"><span>' + esc(T('m_enlarge')) + '</span>' + ARROW + '</button>' : '') +
+      (m.link ? '<a class="btn" href="' + esc(m.link) + '" target="_blank" rel="noopener"><span>' + esc(T('m_open')) + '</span>' + ARROW + '</a>' : '') + '</div></figcaption></figure>';
+    var frame = $('.mapsheet-frame', st), cv = $('canvas', frame);
+    if (mImg[mSel]) { cv.remove(); var im = mImg[mSel].cloneNode(); frame.insertBefore(im, frame.firstChild); stageThumb = null; }
+    else { stageThumb = Terrain.thumb(cv, 70 + mSel, palName); requestAnimationFrame(function () { stageThumb.redraw(); stageThumb.start(); }); }
   }
   function openMap(i) {
-    var m = D.maps[i], btn = $('#map-grid [data-map="' + i + '"]'), img = $('.mapthumb img', btn);
+    var m = D.maps[i], img = mImg[i];
     $('#detail-title').textContent = L(m.title);
     var h = img ? '<figure class="map-big"><img src="' + esc(img.src) + '" alt="' + esc(L(m.title)) + '"></figure>' : '';
     h += '<p class="detail-intro">' + (m.tool ? '<b>' + esc(m.tool) + '</b> · ' : '') + esc(L(m.text || {})) + '</p>';
@@ -310,6 +337,12 @@
       if (screen !== 'home') location.hash = '#/';
       return;
     }
+    if (screen === 'maps') {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); selectMap(mSel + 1); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); selectMap(mSel - 1); }
+      else if (e.key === 'Enter' && document.activeElement === document.body && mImg[mSel]) { openMap(mSel); }
+      return;
+    }
     if (screen === 'projects') {
       var keys = ['all'].concat(Object.keys(D.tags)), fi = keys.indexOf(currentFilter);
       if (e.key === 'ArrowRight') { e.preventDefault(); selectCover(sel + 1); }
@@ -399,7 +432,9 @@
     var cv = e.target.closest('[data-cover]');
     if (cv) { var ci = +cv.getAttribute('data-cover'); if (ci === sel) launchSelected(); else selectCover(ci); return; }
     var mp = e.target.closest('[data-map]');
-    if (mp) { openMap(+mp.getAttribute('data-map')); return; }
+    if (mp) { selectMap(+mp.getAttribute('data-map')); return; }
+    var mo = e.target.closest('[data-mapopen]');
+    if (mo) { if (mImg[+mo.getAttribute('data-mapopen')]) openMap(+mo.getAttribute('data-mapopen')); return; }
     var dt = e.target.closest('[data-detail]');
     if (dt) { openDetail(dt.getAttribute('data-detail')); return; }
     var em = e.target.closest('[data-embed]');

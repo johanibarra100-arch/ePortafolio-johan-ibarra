@@ -61,3 +61,6 @@ Sube las imágenes a `assets/maps/<id>.jpg` (ids en `maps` de `js/data.js`) o de
 
 ## Idiomas (EN / ES / DE)
 El alemán vive en `js/de.js`: `DE` mapea cada texto en inglés de `js/data.js` a su traducción, y `DE_UI` trae la interfaz. Si añades un texto nuevo en `data.js`, agrega su traducción en `DE` (si falta, se muestra el inglés).
+
+## Logos de instituciones
+Guarda los logos en `assets/logos/` como `.svg` (o `.png`) con estos nombres: `esri`, `uniandes`, `happyrobot`, `salzburg`, `toronto`, `esap`, `eage`, `aapg`, `bogota`. Aparecen junto a cada experiencia/estudio/reconocimiento cuya institución coincide (ver `LOGOS` en `js/app.js`); sin archivo, no se muestra nada.

@@ -284,7 +284,7 @@ window.DE = {
 };
 window.DE_UI = {
       m_profile: 'Profil', m_projects: 'Projekte', m_talks: 'Vorträge', m_maps: 'Kartengalerie', m_maps_s: 'Karten', m_contact: 'Kontakt',
-      h_profile: 'Wer ich bin, womit ich arbeite', h_projects: 'Fernerkundung, Seismologie, GIS & Öffentlichkeitsarbeit', h_maps: 'Karten und Visualisierungen – zum Vergrößern antippen', h_talks: 'Poster, Vorträge und Workshops – zum Öffnen antippen', h_contact: 'Sag Hallo',
+      h_profile: 'Wer ich bin, womit ich arbeite', h_projects: 'Fernerkundung, Seismologie, GIS & Öffentlichkeitsarbeit', h_maps: 'Karten und Visualisierungen – ↑ ↓ zum Blättern', h_talks: 'Poster, Vorträge und Workshops – zum Öffnen antippen', h_contact: 'Sag Hallo',
       k_nav: 'Navigieren', k_ok: 'Auswählen', k_back: 'Zurück',
       layers: 'Ebenen', l_contours: 'Höhenlinien', l_grid: 'Gradnetz', l_swath: 'Satellitenstreifen', basemap: 'Basiskarte',
       p_topo: 'Topografisch', p_thermal: 'Thermisch', p_night: 'Nacht', p_paper: 'Papier (hell)',
@@ -295,7 +295,7 @@ window.DE_UI = {
       poster: 'Poster', talk: 'Vortrag', workshop: 'Workshop', open: 'Beitrag ansehen',
       skip: 'Zum Inhalt springen',
       launch: 'Live starten', live: 'Live-Demo', open_tab: 'In neuem Tab öffnen', loading: 'Lädt … Falls nichts erscheint, im neuen Tab öffnen.',
-      sec_path: 'Werdegang', d_more: 'Details ansehen', shelf_hint: '← → blättern · ↑ ↓ Kategorie wechseln · Enter starten', d_miles: 'Meilensteine', d_events: 'Durchgeführte Veranstaltungen', m_open: 'Projekt öffnen', d_courses: 'Kurse', sec_honours: 'Auszeichnungen', cv_links: 'Vollständiger Lebenslauf', path_exp: 'Erfahrung', path_edu: 'Ausbildung', path_lead: 'Engagement',
+      sec_path: 'Werdegang', d_more: 'Details ansehen', shelf_hint: '← → blättern · ↑ ↓ Kategorie wechseln · Enter starten', d_miles: 'Meilensteine', d_events: 'Durchgeführte Veranstaltungen', m_open: 'Projekt öffnen', m_enlarge: 'Vergrößern', d_courses: 'Kurse', sec_honours: 'Auszeichnungen', cv_links: 'Vollständiger Lebenslauf', path_exp: 'Erfahrung', path_edu: 'Ausbildung', path_lead: 'Engagement',
       sec_target: 'Berufsziel', keywords: 'Schlagwörter', sec_skills: 'Kompetenzkarte',
       sk_know: 'Wissen', sk_tech: 'Fachliche Fähigkeiten', sk_trans: 'Übergreifende Fähigkeiten', cv_dl: 'Lebenslauf herunterladen',
       f_title: 'Schreib mir eine Nachricht', f_name: 'Name', f_email: 'E-Mail', f_msg: 'Nachricht', f_send: 'Nachricht senden', f_sending: 'Wird gesendet …',
