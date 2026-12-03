@@ -71,7 +71,7 @@
         { when: b('2023', '2023'), title: b('Diploma in Public Policy for Earth Science Professionals', 'Diplomado en Política Pública para Profesionales de las Geociencias'), org: 'ESAP Colombia', text: b('', '') }
       ],
       leadership: [
-        { detail: 'sinergia', when: b('2023', '2023'), title: b('President, SINERGIA student chapter', 'Presidente, capítulo estudiantil SINERGIA'), org: 'EAGE · ACGGP · SEG',
+        { detail: 'sinergia', when: b('2023 – 2024', '2023 – 2024'), title: b('President, SINERGIA student chapter', 'Presidente, capítulo estudiantil SINERGIA'), org: 'EAGE · ACGGP · SEG',
           text: b('Led the chapter and its initiatives.', 'Lideré el capítulo y sus iniciativas.') },
         { when: b('2023', '2023'), title: b('Research group leader, SINERGIA SEISMOS', 'Líder del semillero SINERGIA SEISMOS'), org: 'Universidad de los Andes', text: b('Seismology research group (crustal structure with receiver functions and passive seismics).', 'Semillero de investigación en sismología (estructura cortical con funciones del receptor y sísmica pasiva).') },
         { when: b('2023', '2023'), title: b('Research group leader, Source-to-Sink Project', 'Líder del semillero Source-to-Sink'), org: 'Universidad de los Andes', text: b('', '') },
@@ -111,12 +111,24 @@
       },
       sinergia: {
         title: b('SINERGIA student chapter', 'Capítulo estudiantil SINERGIA'),
-        intro: b('President of the SINERGIA student chapter (EAGE · ACGGP · SEG) at Universidad de los Andes in 2023: led interdisciplinary student initiatives, organized academic events and promoted professional development in geosciences.', 'Presidente del capítulo estudiantil SINERGIA (EAGE · ACGGP · SEG) de la Universidad de los Andes en 2023: lideré iniciativas estudiantiles interdisciplinarias, organicé eventos académicos y promoví el desarrollo profesional en geociencias.'),
+        intro: b('President of the SINERGIA student chapter (EAGE · ACGGP · SEG) at Universidad de los Andes in 2023–2024: led interdisciplinary student initiatives, organized academic events and promoted professional development in geosciences.', 'Presidente del capítulo estudiantil SINERGIA (EAGE · ACGGP · SEG) de la Universidad de los Andes en 2023–2024: lideré iniciativas estudiantiles interdisciplinarias, organicé eventos académicos y promoví el desarrollo profesional en geociencias.'),
         timeline: [
-          { when: b('2023', '2023'), title: b('Presidency of the chapter', 'Presidencia del capítulo'), text: b('Led the chapter and its student initiatives.', 'Lideré el capítulo y sus iniciativas estudiantiles.') },
-          { when: b('2023', '2023'), title: b('SINERGIA SEISMOS research group', 'Semillero SINERGIA SEISMOS'), text: b('Directed the seismology and geophysical-analysis research group.', 'Dirigí el semillero de investigación en sismología y análisis geofísico.') },
-          { when: b('XIX Colombian Geology Congress', 'XIX Congreso Colombiano de Geología'), title: b('ACGGP student leaders’ meeting', 'Reunión de líderes estudiantiles de la ACGGP'), text: b('Took part in the meeting of student-chapter leaders held at the congress.', 'Participé en la reunión de líderes de capítulos estudiantiles realizada en el congreso.') },
-          { when: b('XVI Technical Week of Geology', 'XVI Semana Técnica de Geología'), title: b('SEISMOS poster', 'Póster de SEISMOS'), text: b('Crustal thickness and anisotropy in the Colombian Andes using receiver functions, presented with the SEISMOS group.', 'Espesor cortical y anisotropía en los Andes colombianos con funciones del receptor, presentado con el semillero SEISMOS.') }
+          { when: b('22 Feb 2023', '22 Feb 2023'), title: b('Energy industry: present, future and how to design your professional career', 'Industria energética: presente, futuro y cómo diseñas tu carrera profesional'), text: b('Conference', 'Conferencia') },
+          { when: b('10 Mar 2023', '10 Mar 2023'), title: b('Women in Geosciences', 'Mujeres en Geociencias'), text: b('Conference', 'Conferencia') },
+          { when: b('11 Mar 2023', '11 Mar 2023'), title: b('Visit to the Uniandes observatory', 'Salida al observatorio de Uniandes'), text: b('Field trip', 'Salida') },
+          { when: b('31 Mar 2023', '31 Mar 2023'), title: b('Geoconservation and geological heritage', 'Geoconservación y patrimonio geológico'), text: b('Conference', 'Conferencia') },
+          { when: b('19 Apr 2023', '19 Abr 2023'), title: b('What comes after university?', '¿Qué sigue después de la U?'), text: b('Event', 'Evento') },
+          { when: b('20 Apr 2023', '20 Abr 2023'), title: b('Dialogue on the importance of geosciences in every territory', 'Diálogo sobre la importancia de las geociencias en todos los territorios'), text: b('Discussion panel', 'Conversatorio') },
+          { when: b('4–5 May 2023', '4–5 May 2023'), title: b('First Energy and Energy Transition Congress', 'Primer congreso de Energía y Transición Energética'), text: b('Congress', 'Congreso') },
+          { when: b('12 May 2023', '12 May 2023'), title: b('Geolimpiadas Uniandinas', 'Geolimpiadas Uniandinas'), text: b('Competition', 'Competencia') },
+          { when: b('18 May 2023', '18 May 2023'), title: b('Cinema and space geology', 'Cine y Geología Espacial'), text: b('Film session', 'Cine') },
+          { when: b('21 Aug 2023', '21 Ago 2023'), title: b('Road to Santa Marta: field trip on the way to the Colombian Geology Congress', 'Road to Santa Marta: salida de campo rumbo al Congreso Colombiano de Geología'), text: b('Field trip', 'Salida de campo') },
+          { when: b('7 Sep 2023', '7 Sep 2023'), title: b('Agrogeophysics: diversifying the applications of geophysics', 'Agrogeofísica: diversificando las aplicaciones de la geofísica'), text: b('Conference', 'Conferencia') },
+          { when: b('15 Sep 2023', '15 Sep 2023'), title: b('How to communicate geosciences to children?', '¿Cómo divulgar las geociencias a los niños?'), text: b('Discussion panel', 'Conversatorio') },
+          { when: b('27 Sep 2023', '27 Sep 2023'), title: b('History of an oceanic plateau in the Western Cordillera', 'Historia de un plateau oceánico en la cordillera occidental'), text: b('Conference', 'Conferencia') },
+          { when: b('30 Oct 2023', '30 Oct 2023'), title: b('Artificial intelligence for the energy sector: challenges and opportunities', 'Inteligencia artificial para el sector energético: retos y oportunidades'), text: b('Conference', 'Conferencia') },
+          { when: b('25 Nov 2023', '25 Nov 2023'), title: b('DÍA SINERGIA: the first geosciences congress run by students', 'DÍA SINERGIA: primer congreso de geociencias realizado por estudiantes'), text: b('Congress', 'Congreso') },
+          { when: b('24 Feb 2024', '24 Feb 2024'), title: b('The geology of “Journey to the Center of the Earth” (Jules Verne)', 'Geología de “Viaje al centro de la Tierra” (Julio Verne)'), text: b('Talk and film', 'Charla y cine') }
         ],
         gallery: []   // e.g. { src: 'assets/sinergia/evento-1.jpg', caption: b('…', '…') }
       },
