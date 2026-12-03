@@ -20,6 +20,13 @@
       swath: ['#0f6a80', '#27c4e0', '#e0fbff'],
       accent: '#ff5c8a', second: '#ffc857'
     },
+    paper: {
+      light: true, grid: '20,40,36',
+      bg: '#f3efe4',
+      base: ['#1f6f66', '#7d6a2c', '#b4531a'],
+      swath: ['#7a1f5c', '#d6336c', '#f0a3c0'],
+      accent: '#b4531a', second: '#1f6f66'
+    },
     night: {
       bg: '#040a12',
       base: ['#0b3558', '#2f8fcf', '#e6f4ff'],
@@ -112,7 +119,7 @@
     /* graticule */
     if (o.grid) {
       var gs = 120 * o.zoom;
-      ctx.strokeStyle = 'rgba(255,255,255,0.055)';
+      ctx.strokeStyle = 'rgba(' + (pal.grid || '255,255,255') + ',' + (pal.light ? 0.07 : 0.055) + ')';
       ctx.lineWidth = 1;
       ctx.beginPath();
       var gx0 = o.cx - Math.ceil(o.cx / gs) * gs;
@@ -120,7 +127,7 @@
       var gy0 = o.cy - Math.ceil(o.cy / gs) * gs;
       for (var gy = gy0; gy < h; gy += gs) { ctx.moveTo(0, Math.round(gy) + 0.5); ctx.lineTo(w, Math.round(gy) + 0.5); }
       ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.strokeStyle = 'rgba(' + (pal.grid || '255,255,255') + ',' + (pal.light ? 0.2 : 0.16) + ')';
       ctx.beginPath();
       for (gx = gx0; gx < w; gx += gs) for (gy = gy0; gy < h; gy += gs) {
         var px = Math.round(gx) + 0.5, py = Math.round(gy) + 0.5;

@@ -16,7 +16,7 @@
       h_profile: 'Who I am, what I work with', h_projects: 'Remote sensing, seismology, GIS & outreach', h_maps: 'Maps and visualizations — tap one to enlarge it', h_talks: 'Posters, talks and workshops — tap one to open it', h_contact: 'Say hello',
       k_nav: 'Navigate', k_ok: 'Select', k_back: 'Back',
       layers: 'Layers', l_contours: 'Contour lines', l_grid: 'Graticule', l_swath: 'Satellite swath', basemap: 'Basemap',
-      p_topo: 'Topographic', p_thermal: 'Thermal', p_night: 'Night',
+      p_topo: 'Topographic', p_thermal: 'Thermal', p_night: 'Night', p_paper: 'Paper (light)',
       toolkit: 'Toolkit', all: 'All', more: 'Read more', less: 'Show less',
       s_projects: 'Projects', s_talks: 'Events', s_lead: 'SINERGIA presidency', s_lead_v: '2023–24',
       c_big1: 'Let’s', c_big2: 'connect',
@@ -36,7 +36,7 @@
       h_profile: 'Quién soy y con qué trabajo', h_projects: 'Percepción remota, sismología, SIG y divulgación', h_maps: 'Mapas y visualizaciones — toca uno para ampliarlo', h_talks: 'Pósters, charlas y talleres — toca una para abrirla', h_contact: 'Escríbeme',
       k_nav: 'Navegar', k_ok: 'Seleccionar', k_back: 'Volver',
       layers: 'Capas', l_contours: 'Curvas de nivel', l_grid: 'Retícula', l_swath: 'Franja satelital', basemap: 'Mapa base',
-      p_topo: 'Topográfico', p_thermal: 'Térmico', p_night: 'Nocturno',
+      p_topo: 'Topográfico', p_thermal: 'Térmico', p_night: 'Nocturno', p_paper: 'Papel (claro)',
       toolkit: 'Herramientas', all: 'Todos', more: 'Leer más', less: 'Ver menos',
       s_projects: 'Proyectos', s_talks: 'Eventos', s_lead: 'Presidencia SINERGIA', s_lead_v: '2023–24',
       c_big1: 'Conectemos', c_big2: '',
@@ -445,6 +445,12 @@
       thumbs.concat(persist).forEach(function (t) { t.redraw(); });
       try { localStorage.setItem('palette', name); } catch (e) {}
     });
+  });
+  var lastDark = 'topo';
+  $('#theme-btn').addEventListener('click', function () {
+    var cur = body.getAttribute('data-palette'), next = cur === 'paper' ? lastDark : 'paper';
+    if (cur !== 'paper') lastDark = cur;
+    $('[data-palette="' + next + '"]', $('#layers')).click();
   });
   try {
     var sp = localStorage.getItem('palette');

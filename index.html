@@ -48,6 +48,10 @@
     <a id="home-btn" class="tool" href="#/" aria-label="Home" title="Home">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10" /></svg>
     </a>
+    <button type="button" id="theme-btn" class="tool" aria-label="Light / dark mode" title="Light / dark mode">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>
+    </button>
     <button type="button" id="layers-btn" class="tool" aria-label="Layers" aria-expanded="false" aria-controls="layers" title="Layers">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5" /></svg>
     </button>
@@ -61,6 +65,7 @@
       <div class="swatches" role="radiogroup" aria-label="Basemap">
         <button type="button" role="radio" aria-checked="true" data-palette="topo"><i style="--c1:#17645a;--c2:#f4b43a"></i><span data-i18n="p_topo">Topographic</span></button>
         <button type="button" role="radio" aria-checked="false" data-palette="thermal"><i style="--c1:#2c1b72;--c2:#ffc857"></i><span data-i18n="p_thermal">Thermal</span></button>
+        <button type="button" role="radio" aria-checked="false" data-palette="paper"><i style="--c1:#1f6f66;--c2:#f3efe4"></i><span data-i18n="p_paper">Paper (light)</span></button>
         <button type="button" role="radio" aria-checked="false" data-palette="night"><i style="--c1:#0b3558;--c2:#e6f4ff"></i><span data-i18n="p_night">Night</span></button>
       </div>
     </div>
