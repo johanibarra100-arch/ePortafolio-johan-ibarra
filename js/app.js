@@ -24,7 +24,7 @@
       poster: 'Poster', talk: 'Talk', workshop: 'Workshop', open: 'View post',
       skip: 'Skip to content',
       launch: 'Launch live', live: 'live demo', open_tab: 'Open in new tab', loading: 'Loading… if nothing appears, open it in a new tab.',
-      sec_path: 'Path', d_more: 'See details', m_open: 'Open the project', d_courses: 'courses', sec_honours: 'Honours & awards', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
+      sec_path: 'Path', d_more: 'See details', d_miles: 'Milestones', d_events: 'Events held', m_open: 'Open the project', d_courses: 'courses', sec_honours: 'Honours & awards', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
       sec_target: 'Career target', keywords: 'Keywords', sec_skills: 'Skills map',
       sk_know: 'Knowledge', sk_tech: 'Technical skills', sk_trans: 'Transversal skills', cv_dl: 'Download CV',
       f_title: 'Send me a message', f_name: 'Name', f_email: 'Email', f_msg: 'Message', f_send: 'Send message', f_sending: 'Sending…',
@@ -44,7 +44,7 @@
       poster: 'Póster', talk: 'Charla', workshop: 'Taller', open: 'Ver publicación',
       skip: 'Ir al contenido',
       launch: 'Ver en vivo', live: 'demo en vivo', open_tab: 'Abrir en pestaña nueva', loading: 'Cargando… si no aparece nada, ábrelo en una pestaña nueva.',
-      sec_path: 'Trayectoria', d_more: 'Ver detalle', m_open: 'Abrir el proyecto', d_courses: 'cursos', sec_honours: 'Reconocimientos', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
+      sec_path: 'Trayectoria', d_more: 'Ver detalle', d_miles: 'Hitos', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', d_courses: 'cursos', sec_honours: 'Reconocimientos', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
       sec_target: 'Objetivo profesional', keywords: 'Palabras clave', sec_skills: 'Mapa de habilidades',
       sk_know: 'Conocimientos', sk_tech: 'Habilidades técnicas', sk_trans: 'Habilidades transversales', cv_dl: 'Descargar CV',
       f_title: 'Envíame un mensaje', f_name: 'Nombre', f_email: 'Correo', f_msg: 'Mensaje', f_send: 'Enviar mensaje', f_sending: 'Enviando…',
@@ -325,7 +325,13 @@
         return '<section><h4>' + esc(c.t) + ' <i>' + c.items.length + '</i></h4><ul>' + c.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></section>';
       }).join('') + '</div>';
     }
+    if (x.milestones && x.milestones.length) {
+      h += '<p class="label">' + esc(T('d_miles')) + '</p><ul class="miles">' + x.milestones.map(function (m) {
+        return '<li><h5>' + esc(L(m.title)) + '</h5><p>' + esc(L(m.text)) + '</p></li>';
+      }).join('') + '</ul>';
+    }
     if (x.timeline && x.timeline.length) {
+      if (x.milestones && x.milestones.length) h += '<p class="label">' + esc(T('d_events')) + '</p>';
       h += '<ol class="tl">' + x.timeline.map(function (t) {
         return '<li><span class="when">' + esc(L(t.when)) + '</span><h5>' + esc(L(t.title)) + '</h5>' + (t.text ? '<p>' + esc(L(t.text)) + '</p>' : '') +
           (t.photo ? '<img src="' + esc(t.photo) + '" alt="" loading="lazy">' : '') + '</li>';

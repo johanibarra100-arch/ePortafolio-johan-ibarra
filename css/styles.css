@@ -453,3 +453,8 @@ body[data-screen="contact"] #contact { clip-path: polygon(0 0, 100% 0, 100% 100%
 .mapcap i { display: block; font-style: normal; font-family: var(--aux); font-weight: 500; font-size: 11px; color: var(--a); margin-top: 4px; letter-spacing: .02em; }
 .map-big { margin: 0 0 18px; }
 .map-big img { width: 100%; max-height: 58vh; object-fit: contain; display: block; background: var(--bg); }
+
+.miles { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 14px 0 30px; }
+.miles li { border: 1px solid var(--line); border-top: 2px solid var(--a); padding: 14px 16px 16px; background: rgba(255,255,255,.03); }
+.miles h5 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+.miles p { font-size: 13px; line-height: 1.65; color: var(--soft); }
