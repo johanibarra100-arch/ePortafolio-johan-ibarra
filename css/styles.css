@@ -417,3 +417,26 @@ body[data-screen="contact"] #contact { clip-path: polygon(0 0, 100% 0, 100% 100%
 .talk-text { font-size: 14px; line-height: 1.65; color: var(--soft); margin: 0 0 18px; max-width: 62ch; }
 @media (max-width: 820px) { .toolkit, .honours { grid-template-columns: 1fr; } }
 .card[data-tag=dev] .tag { display: none; }
+
+/* ---------- detail panel ---------- */
+.detail[open] { grid-template-rows: auto minmax(0, 1fr); }
+.detail { height: min(86vh, 820px); width: min(1000px, 95vw); }
+.detail-body { overflow: auto; padding: 26px 30px 40px; }
+.detail-intro { font-size: 15px; line-height: 1.7; color: var(--soft); max-width: 70ch; margin-bottom: 22px; }
+.course-cols { columns: 2 340px; column-gap: 34px; margin-top: 14px; }
+.course-cols section { break-inside: avoid; margin-bottom: 26px; }
+.course-cols h4 { margin: 0 0 10px; font-family: var(--display); font-weight: 400; font-size: 24px; letter-spacing: .06em; color: var(--a); }
+.course-cols h4 i { font-style: normal; font-family: var(--aux); font-size: 12px; color: var(--mute); margin-left: 6px; }
+.course-cols li { font-size: 13px; line-height: 1.45; padding: 6px 0 6px 16px; border-bottom: 1px solid var(--line); position: relative; color: var(--soft); }
+.course-cols li::before { content: ''; position: absolute; left: 0; top: 12px; width: 6px; height: 6px; background: var(--a); transform: rotate(45deg); }
+.tl { position: relative; margin: 8px 0 28px 10px; padding-left: 28px; border-left: 2px solid var(--a); display: grid; gap: 26px; }
+.tl li { position: relative; }
+.tl li::before { content: ''; position: absolute; left: -37px; top: 5px; width: 9px; height: 9px; background: var(--bg); border: 2px solid var(--a); transform: rotate(45deg); }
+.tl .when { font-family: var(--aux); font-weight: 500; font-size: 11px; color: var(--mute); letter-spacing: .02em; }
+.tl h5 { margin: 0; font-size: 16px; font-weight: 700; }
+.tl p { font-size: 13.5px; line-height: 1.7; color: var(--soft); margin-top: 4px; max-width: 64ch; }
+.tl img { margin-top: 12px; max-width: min(460px, 100%); display: block; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.gallery figcaption { font-size: 12px; color: var(--mute); margin-top: 6px; }
+.path-item .more { margin-top: 6px; display: inline-block; }

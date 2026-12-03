@@ -52,3 +52,6 @@ assets/favicon.svg
 
 Menú navegable con ↑ ↓ / Enter / Esc, enlaces reales por sección, `prefers-reduced-motion` desactiva la animación,
 y las pantallas inactivas quedan `inert`.
+
+## Paneles de detalle (Profile)
+Los ítems de la trayectoria con `detail` abren un panel (`D.details` en `js/data.js`): Esri Academy (lista de cursos), SINERGIA y Representante estudiantil (línea de tiempo). Para añadir fotos, ponlas en `assets/sinergia/` y agrega `photo: 'assets/sinergia/x.jpg'` a un hito de `timeline`, o entradas a `gallery`.

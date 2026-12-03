@@ -66,18 +66,52 @@
           text: b('Thesis on remote sensing and machine learning for soil organic carbon. Minors in Geography, Bioinformatics, Digital Narratives and Scientific Narrative.', 'Tesis sobre percepción remota y machine learning para carbono orgánico del suelo. Minors en Geografía, Bioinformática, Narrativas Digitales y Narrativa Científica.') },
         { when: b('2025', '2025'), title: b('GIS, Mapping, and Spatial Analysis (specialization)', 'SIG, Mapeo y Análisis Espacial (especialización)'), org: 'University of Toronto',
           text: b('Four-course specialization including the Capstone project.', 'Especialización de cuatro cursos, incluido el proyecto Capstone.') },
-        { when: b('Esri Academy', 'Esri Academy'), title: b('75 training courses · ArcGIS Pro Associate', '75 cursos de formación · ArcGIS Pro Associate'), org: 'Esri',
+        { detail: 'academy', when: b('Esri Academy', 'Esri Academy'), title: b('75 training courses · ArcGIS Pro Associate', '75 cursos de formación · ArcGIS Pro Associate'), org: 'Esri',
           text: b('ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise, support services and other technical courses. Certified ArcGIS Pro Associate 2025 (earned in 2026).', 'ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise, servicios de soporte y otros cursos técnicos. Certificación ArcGIS Pro Associate 2025 (obtenida en 2026).') },
         { when: b('2023', '2023'), title: b('Diploma in Public Policy for Earth Science Professionals', 'Diplomado en Política Pública para Profesionales de las Geociencias'), org: 'ESAP Colombia', text: b('', '') }
       ],
       leadership: [
-        { when: b('2023', '2023'), title: b('President, SINERGIA student chapter', 'Presidente, capítulo estudiantil SINERGIA'), org: 'EAGE · ACGGP · SEG',
+        { detail: 'sinergia', when: b('2023', '2023'), title: b('President, SINERGIA student chapter', 'Presidente, capítulo estudiantil SINERGIA'), org: 'EAGE · ACGGP · SEG',
           text: b('Led the chapter and its initiatives.', 'Lideré el capítulo y sus iniciativas.') },
         { when: b('2023', '2023'), title: b('Research group leader, SINERGIA SEISMOS', 'Líder del semillero SINERGIA SEISMOS'), org: 'Universidad de los Andes', text: b('Seismology research group (crustal structure with receiver functions and passive seismics).', 'Semillero de investigación en sismología (estructura cortical con funciones del receptor y sísmica pasiva).') },
         { when: b('2023', '2023'), title: b('Research group leader, Source-to-Sink Project', 'Líder del semillero Source-to-Sink'), org: 'Universidad de los Andes', text: b('', '') },
-        { when: b('2023', '2023'), title: b('Student representative', 'Representante estudiantil'), org: b('Department of Geosciences', 'Departamento de Geociencias'), text: b('', '') },
+        { detail: 'studentrep', when: b('2023', '2023'), title: b('Student representative', 'Representante estudiantil'), org: b('Department of Geosciences', 'Departamento de Geociencias'), text: b('', '') },
         { when: b('2022', '2022'), title: b('Youth leader', 'Líder juvenil'), org: 'Programa Transforma e Impacta (Bogotá)', text: b('', '') }
       ]
+    },
+
+    /* Detail panels opened from Profile > Path (items with `detail`) */
+    details: {
+      academy: {
+        title: b('Esri Academy', 'Esri Academy'),
+        intro: b('Courses completed on Esri Academy, by category. Also certified as ArcGIS Pro Associate 2025 (earned in 2026).', 'Cursos completados en Esri Academy, por categoría. Además, certificado ArcGIS Pro Associate 2025 (obtenido en 2026).'),
+        courses: [
+        { t: "ArcGIS Pro", items: ["ArcGIS Pro Basics", "Building Geoprocessing Models Using ArcGIS Pro", "Creating a Map Layout", "Creating a Map Series in ArcGIS Pro", "Creating Vector Tiles in ArcGIS Pro", "Editing Basics in ArcGIS Pro", "Integrating Data in ArcGIS Pro", "Querying Data Using ArcGIS Pro", "Sharing Maps and Layers with ArcGIS Pro", "Introduction to 3D Visualization", "Managing Raster Data Using ArcGIS", "ArcGIS Business Analyst Pro Basics", "Getting Started with GIS", "GIS Basics", "Getting Started with Geoprocessing", "Getting Started with Data Management", "Getting Started with the Geodatabase", "Introduction to Coordinate Systems", "Introduction to Overlay Analysis", "Introduction to Proximity Analysis", "Understanding Spatial Relationships", "Map Design Fundamentals", "Map Layer Basics", "Getting Started with Imagery and Remote Sensing"] },
+        { t: "ArcGIS Online", items: ["ArcGIS Online Basics", "Administering ArcGIS Online Content", "Administering ArcGIS Online Members", "Configuring an ArcGIS Online Organization", "Creating and Sharing GIS Content Using ArcGIS Online", "Monitoring an ArcGIS Online Organization", "Release Lab: ArcGIS Online June 2025", "Telling Stories with GIS Maps", "Survey123 for ArcGIS", "Support Services: Survey123 for ArcGIS", "Accessing Data in a Portal Using ArcGIS API for Python", "Administering Content Using ArcGIS API for Python", "Using Arcade Expressions in ArcGIS Dashboards"] },
+        { t: "ArcGIS Enterprise", items: ["Support Services: ArcGIS Enterprise Deployment Principles", "Support Services: ArcGIS Enterprise Security and Administration", "Support Services: Distributed ArcGIS Enterprise Principles", "Support Services: Enterprise Authentication Methods", "Support Services: Introduction to ArcGIS Monitor", "Support Services: Introduction to ArcGIS Monitor Lab", "Support Services: ArcGIS Enterprise Disaster Recovery Certificate", "Support Services: Introduction to ArcGIS GeoEvent Server", "Support Services: Network Communication and ArcGIS Enterprise", "Support Services: The OSI Model and ArcGIS Enterprise"] },
+        { t: "Support Services", items: ["Effective Case Management with Salesforce", "Getting to Know Salesforce", "Guest Speaker Series", "Handling Difficult Situations", "Introduction to Esri Community", "Managing Chat Interactions", "Maximizing Impact of Emails", "Responsible Use of AI in Technical Support", "Salesforce Knowledge Basics", "The Role of Email in Technical Support", "Writing Effective Emails"] },
+        { t: "Other Technical Courses", items: ["Managing Python Modules and Environments", "Python Syntax", "Introduction to ArcGIS API for Python", "Performing Analysis Using ArcGIS API for Python", "Technical Foundations: Computing Principles", "Technical Foundations: Configuring and Accessing Data", "Technical Foundations: Computing at Scale", "IT Essentials: Computer Networking", "IT Essentials: Network Data and Communication", "IT Essentials: Computer Fundamentals"] }
+        ]
+      },
+      sinergia: {
+        title: b('SINERGIA student chapter', 'Capítulo estudiantil SINERGIA'),
+        intro: b('President of the SINERGIA student chapter (EAGE · ACGGP · SEG) at Universidad de los Andes in 2023: led interdisciplinary student initiatives, organized academic events and promoted professional development in geosciences.', 'Presidente del capítulo estudiantil SINERGIA (EAGE · ACGGP · SEG) de la Universidad de los Andes en 2023: lideré iniciativas estudiantiles interdisciplinarias, organicé eventos académicos y promoví el desarrollo profesional en geociencias.'),
+        timeline: [
+          { when: b('2023', '2023'), title: b('Presidency of the chapter', 'Presidencia del capítulo'), text: b('Led the chapter and its student initiatives.', 'Lideré el capítulo y sus iniciativas estudiantiles.') },
+          { when: b('2023', '2023'), title: b('SINERGIA SEISMOS research group', 'Semillero SINERGIA SEISMOS'), text: b('Directed the seismology and geophysical-analysis research group.', 'Dirigí el semillero de investigación en sismología y análisis geofísico.') },
+          { when: b('XIX Colombian Geology Congress', 'XIX Congreso Colombiano de Geología'), title: b('ACGGP student leaders’ meeting', 'Reunión de líderes estudiantiles de la ACGGP'), text: b('Took part in the meeting of student-chapter leaders held at the congress.', 'Participé en la reunión de líderes de capítulos estudiantiles realizada en el congreso.') },
+          { when: b('XVI Technical Week of Geology', 'XVI Semana Técnica de Geología'), title: b('SEISMOS poster', 'Póster de SEISMOS'), text: b('Crustal thickness and anisotropy in the Colombian Andes using receiver functions, presented with the SEISMOS group.', 'Espesor cortical y anisotropía en los Andes colombianos con funciones del receptor, presentado con el semillero SEISMOS.') }
+        ],
+        gallery: []   // e.g. { src: 'assets/sinergia/evento-1.jpg', caption: b('…', '…') }
+      },
+      studentrep: {
+        title: b('Student representative', 'Representante estudiantil'),
+        intro: b('Represented Geosciences students at Universidad de los Andes in 2023 in academic and administrative decision-making, fostering participation and transparency.', 'Representé a los estudiantes de Geociencias de la Universidad de los Andes en 2023 en la toma de decisiones académicas y administrativas, fomentando la participación y la transparencia.'),
+        timeline: [
+          { when: b('2023', '2023'), title: b('Department of Geosciences', 'Departamento de Geociencias'), text: b('Student voice in academic and administrative decisions.', 'Voz estudiantil en decisiones académicas y administrativas.') }
+        ],
+        gallery: []
+      }
     },
 
     honours: [

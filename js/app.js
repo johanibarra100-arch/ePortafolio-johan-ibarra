@@ -24,7 +24,7 @@
       poster: 'Poster', talk: 'Talk', workshop: 'Workshop', open: 'View post',
       skip: 'Skip to content',
       launch: 'Launch live', live: 'live demo', open_tab: 'Open in new tab', loading: 'Loading… if nothing appears, open it in a new tab.',
-      sec_path: 'Path', sec_honours: 'Honours & awards', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
+      sec_path: 'Path', d_more: 'See details', d_courses: 'courses', sec_honours: 'Honours & awards', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
       sec_target: 'Career target', keywords: 'Keywords', sec_skills: 'Skills map',
       sk_know: 'Knowledge', sk_tech: 'Technical skills', sk_trans: 'Transversal skills', cv_dl: 'Download CV',
       f_title: 'Send me a message', f_name: 'Name', f_email: 'Email', f_msg: 'Message', f_send: 'Send message', f_sending: 'Sending…',
@@ -44,7 +44,7 @@
       poster: 'Póster', talk: 'Charla', workshop: 'Taller', open: 'Ver publicación',
       skip: 'Ir al contenido',
       launch: 'Ver en vivo', live: 'demo en vivo', open_tab: 'Abrir en pestaña nueva', loading: 'Cargando… si no aparece nada, ábrelo en una pestaña nueva.',
-      sec_path: 'Trayectoria', sec_honours: 'Reconocimientos', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
+      sec_path: 'Trayectoria', d_more: 'Ver detalle', d_courses: 'cursos', sec_honours: 'Reconocimientos', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
       sec_target: 'Objetivo profesional', keywords: 'Palabras clave', sec_skills: 'Mapa de habilidades',
       sk_know: 'Conocimientos', sk_tech: 'Habilidades técnicas', sk_trans: 'Habilidades transversales', cv_dl: 'Descargar CV',
       f_title: 'Envíame un mensaje', f_name: 'Nombre', f_email: 'Correo', f_msg: 'Mensaje', f_send: 'Enviar mensaje', f_sending: 'Enviando…',
@@ -93,7 +93,8 @@
     $('#path').innerHTML = cols.map(function (c) {
       return '<div class="path-col"><h4>' + esc(T(c[0])) + '</h4><ol>' + D.path[c[1]].map(function (it) {
         var txt = L(it.text);
-        return '<li class="path-item"><span class="when">' + esc(L(it.when)) + '</span><h5>' + esc(L(it.title)) + '</h5><p class="org">' + esc(L(it.org)) + '</p>' + (txt ? '<p>' + esc(txt) + '</p>' : '') + '</li>';
+        return '<li class="path-item"><span class="when">' + esc(L(it.when)) + '</span><h5>' + esc(L(it.title)) + '</h5><p class="org">' + esc(L(it.org)) + '</p>' + (txt ? '<p>' + esc(txt) + '</p>' : '') +
+          (it.detail ? '<button type="button" class="more dbtn" data-detail="' + it.detail + '">' + esc(T('d_more')) + '</button>' : '') + '</li>';
       }).join('') + '</ol></div>';
     }).join('');
 
@@ -249,7 +250,7 @@
 
   var dlg = $('#embed');
   document.addEventListener('keydown', function (e) {
-    if (dlg.open) return;                                         // native Esc closes the dialog
+    if (dlg.open || $('#detail').open) return;                                         // native Esc closes the dialog
     var screen = body.getAttribute('data-screen');
     if (e.target.closest && e.target.closest('input, textarea')) return;
     if (e.key === 'Escape') {
@@ -288,17 +289,48 @@
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   $('#embed-close').addEventListener('click', function () { dlg.close(); });
 
+  /* ---------- detail panel ---------- */
+  var ddlg = $('#detail');
+  function openDetail(key) {
+    var x = D.details[key]; if (!x) return;
+    $('#detail-title').textContent = L(x.title);
+    var h = '<p class="detail-intro">' + esc(L(x.intro)) + '</p>';
+    if (x.courses) {
+      var n = x.courses.reduce(function (s, c) { return s + c.items.length; }, 0);
+      h += '<p class="label">' + n + ' ' + esc(T('d_courses')) + '</p><div class="course-cols">' + x.courses.map(function (c) {
+        return '<section><h4>' + esc(c.t) + ' <i>' + c.items.length + '</i></h4><ul>' + c.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></section>';
+      }).join('') + '</div>';
+    }
+    if (x.timeline && x.timeline.length) {
+      h += '<ol class="tl">' + x.timeline.map(function (t) {
+        return '<li><span class="when">' + esc(L(t.when)) + '</span><h5>' + esc(L(t.title)) + '</h5>' + (t.text ? '<p>' + esc(L(t.text)) + '</p>' : '') +
+          (t.photo ? '<img src="' + esc(t.photo) + '" alt="" loading="lazy">' : '') + '</li>';
+      }).join('') + '</ol>';
+    }
+    if (x.gallery && x.gallery.length) {
+      h += '<div class="gallery">' + x.gallery.map(function (g) {
+        return '<figure><img src="' + esc(g.src) + '" alt="' + esc(L(g.caption || {})) + '" loading="lazy">' + (g.caption ? '<figcaption>' + esc(L(g.caption)) + '</figcaption>' : '') + '</figure>';
+      }).join('') + '</div>';
+    }
+    $('#detail-body').innerHTML = h; $('#detail-body').scrollTop = 0;
+    ddlg.showModal();
+  }
+  ddlg.addEventListener('click', function (e) { if (e.target === ddlg) ddlg.close(); });
+  $('#detail-close').addEventListener('click', function () { ddlg.close(); });
+
   /* ---------- delegated UI events ---------- */
   document.addEventListener('click', function (e) {
     var f = e.target.closest('[data-filter]');
     if (f) { renderProjects(f.getAttribute('data-filter')); return; }
 
-    var m = e.target.closest('.more');
+    var m = e.target.closest('.more:not(.dbtn)');
     if (m) {
       var card = m.closest('.card'), open = card.classList.toggle('open');
       m.setAttribute('aria-expanded', open); m.textContent = open ? T('less') : T('more');
       return;
     }
+    var dt = e.target.closest('[data-detail]');
+    if (dt) { openDetail(dt.getAttribute('data-detail')); return; }
     var em = e.target.closest('[data-embed]');
     if (em) { openEmbed(D.projects[+em.getAttribute('data-embed')]); return; }
 
