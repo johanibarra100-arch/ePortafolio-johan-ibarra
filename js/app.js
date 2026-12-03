@@ -100,7 +100,6 @@
     // career target (from the Occupational Profile)
     $('#target-title').textContent = L(D.target.title);
     $('#steps').innerHTML = D.target.steps.map(function (s) { return '<li><b>' + esc(L(s.label)) + '</b><span>' + esc(L(s.meta)) + '</span></li>'; }).join('');
-    $('#keywords').innerHTML = D.target.keywords.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('');
 
     renderSkills();
     $('#toolkit').innerHTML = D.toolkit.map(function (g) {
@@ -115,10 +114,6 @@
       return '<a class="btn btn-sm btn-ghost" href="' + esc(c.url) + '" target="_blank" rel="noopener"><span>' + esc(L(c.label)) + '</span>' + ARROW + '</a>';
     }).join('');
 
-    $('#stats').innerHTML =
-      stat(D.projects.length, T('s_projects')) +
-      stat(D.talks.length, T('s_talks')) +
-      '<div class="stat"><b class="num">' + esc(T('s_lead_v')) + '</b><span class="label">' + esc(T('s_lead')) + '</span></div>';
 
     var mail = $('#mail'); mail.href = 'mailto:' + D.email; mail.textContent = D.email;
     $('#linkedin').href = D.linkedin;
@@ -312,7 +307,14 @@
 
     var th = e.target.closest('.talk-head');
     if (th) {
-      var li = th.closest('.talk'), isOpen = li.classList.toggle('open');
+      var li = th.closest('.talk');
+      $$('.talk.open').forEach(function (o) {
+        if (o === li) return;
+        o.classList.remove('open');
+        $('.talk-head', o).setAttribute('aria-expanded', 'false');
+        $('.talk-panel', o).setAttribute('inert', '');
+      });
+      var isOpen = li.classList.toggle('open');
       th.setAttribute('aria-expanded', isOpen);
       var panel = $('.talk-panel', li);
       if (isOpen) { panel.removeAttribute('inert'); initTalkPhoto(li); } else panel.setAttribute('inert', '');

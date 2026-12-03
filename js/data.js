@@ -23,8 +23,8 @@
     formEndpoint: 'https://formsubmit.co/ajax/johanibarra100@gmail.com',
 
     tagline: {
-      en: ['Geoscientist', 'GIS', 'Remote Sensing', 'Machine Learning', 'Artificial Intelligence', 'Spatial Analysis'],
-      es: ['Geocientífico', 'SIG', 'Percepción Remota', 'Machine Learning', 'Inteligencia Artificial', 'Análisis Espacial']
+      en: ['Geoscientist', 'GIS', 'Remote Sensing', 'Machine Learning', 'Artificial Intelligence', 'Spatial Analysis', 'AI4EO', 'Data Science', 'Earth Observation', 'Database Management', 'Geovisualization', 'Automation'],
+      es: ['Geocientífico', 'SIG', 'Percepción Remota', 'Machine Learning', 'Inteligencia Artificial', 'Análisis Espacial', 'AI4EO', 'Ciencia de Datos', 'Observación de la Tierra', 'Gestión de Bases de Datos', 'Geovisualización', 'Automatización']
     },
 
     about: {
@@ -66,8 +66,8 @@
           text: b('Thesis on remote sensing and machine learning for soil organic carbon. Minors in Geography, Bioinformatics, Digital Narratives and Scientific Narrative.', 'Tesis sobre percepción remota y machine learning para carbono orgánico del suelo. Minors en Geografía, Bioinformática, Narrativas Digitales y Narrativa Científica.') },
         { when: b('2025', '2025'), title: b('GIS, Mapping, and Spatial Analysis (specialization)', 'SIG, Mapeo y Análisis Espacial (especialización)'), org: 'University of Toronto',
           text: b('Four-course specialization including the Capstone project.', 'Especialización de cuatro cursos, incluido el proyecto Capstone.') },
-        { when: b('Esri Academy', 'Esri Academy'), title: b('75 training courses', '75 cursos de formación'), org: 'Esri',
-          text: b('ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise, support services and other technical courses.', 'ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise, servicios de soporte y otros cursos técnicos.') },
+        { when: b('Esri Academy', 'Esri Academy'), title: b('75 training courses · ArcGIS Pro Associate', '75 cursos de formación · ArcGIS Pro Associate'), org: 'Esri',
+          text: b('ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise, support services and other technical courses. Certified ArcGIS Pro Associate 2025 (earned in 2026).', 'ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise, servicios de soporte y otros cursos técnicos. Certificación ArcGIS Pro Associate 2025 (obtenida en 2026).') },
         { when: b('2023', '2023'), title: b('Diploma in Public Policy for Earth Science Professionals', 'Diplomado en Política Pública para Profesionales de las Geociencias'), org: 'ESAP Colombia', text: b('', '') }
       ],
       leadership: [
