@@ -172,6 +172,27 @@
       keywords: ['GIS', 'AI4EO', 'Data Science', 'Earth Observation', 'Remote Sensing', 'Database Management', 'Machine Learning', 'Geovisualization', 'Automation', 'Geosciences']
     },
 
+
+    reflection: {
+      paras: [
+        b('I came into geospatial work from the geosciences, and most of the questions I cared about turned out to be spatial. At Esri Colombia, supporting clients on ArcGIS taught me to diagnose problems and explain tools clearly; at HappyRobot, building voice and text automation workflows taught me to deliver data and logic reliably.',
+          'Llegué a lo geoespacial desde las geociencias, y la mayoría de las preguntas que me interesaban resultaron ser espaciales. En Esri Colombia, apoyar a clientes en ArcGIS me enseñó a diagnosticar problemas y explicar herramientas con claridad; en HappyRobot, construir flujos de voz y texto me enseñó a entregar datos y lógica de forma fiable.'),
+        b('Critically, my experience is stronger in applying and supporting platforms than in developing models from scratch. The Copernicus Master in Digital Earth is where I am closing that gap, combining Earth observation, machine learning and AI, and the projects on this site show that progression.',
+          'De forma crítica, mi experiencia es más sólida aplicando y apoyando plataformas que desarrollando modelos desde cero. La Copernicus Master in Digital Earth es donde estoy cerrando esa brecha, combinando observación de la Tierra, aprendizaje automático e IA, y los proyectos de este sitio muestran esa progresión.')
+      ],
+      short: b('Complete the first year in Salzburg and add Earth-observation and GeoAI projects to this portfolio, each with its own reflection.', 'Completar el primer año en Salzburgo y añadir a este portafolio proyectos de observación de la Tierra y GeoAI, cada uno con su reflexión.'),
+      long: b('Finish the second year at Université Bretagne Sud (GeoData Science, AI focus) and work as a Geospatial Data Scientist (GeoAI).', 'Terminar el segundo año en la Université Bretagne Sud (GeoData Science, enfoque en IA) y trabajar como Geospatial Data Scientist (GeoAI).')
+    },
+
+    funding: {
+      text: b('Co-funded by the European Union. Erasmus Mundus Joint Master (EMJM) “Copernicus Master in Digital Earth”. Views and opinions expressed are those of the author only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA); neither can be held responsible for them.',
+              'Cofinanciado por la Unión Europea. Erasmus Mundus Joint Master (EMJM) “Copernicus Master in Digital Earth”. Las opiniones expresadas son solo las del autor y no reflejan necesariamente las de la Unión Europea ni las de la Agencia Ejecutiva Europea de Educación y Cultura (EACEA); ninguna de ellas puede ser considerada responsable.'),
+      url: 'https://www.master-cde.eu',
+      partners: ['University of Salzburg (Department of Geoinformatics)', 'Université Bretagne Sud (Computer Science Department)', 'Palacký University Olomouc (Department of Geoinformatics)'],
+      credits: b('Institution logos belong to their owners and are shown only to identify them. Maps, texts and graphics are my own work unless a source is given. Talk summaries are my own words; any third-party material is excerpted and cited.',
+                 'Los logos de las instituciones pertenecen a sus propietarios y se muestran solo para identificarlas. Mapas, textos y gráficos son de mi autoría salvo que se indique una fuente. Los resúmenes de las charlas están en mis propias palabras; todo material de terceros se presenta en extractos y con cita.')
+    },
+
     skills: {
       know: [
         { t: b('Geospatial', 'Geoespacial'), items: [b('GIS', 'SIG'), b('Cartography', 'Cartografía'), b('Surveying methods', 'Métodos de topografía'), b('Spatial planning', 'Ordenamiento territorial'), b('Data models', 'Modelos de datos')] },
