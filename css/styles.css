@@ -500,7 +500,4 @@ body[data-screen="contact"] #contact { clip-path: polygon(0 0, 100% 0, 100% 100%
 .cover-flag { color: var(--ink); }
 body[data-palette="paper"] .embed::backdrop { background: rgba(20, 32, 29, .55); }
 body[data-palette="paper"] .brand img, body[data-palette="paper"] .brand svg { filter: none; }
-#theme-btn svg { width: 20px; height: 20px; }
-#theme-btn .moon { display: none; }
-body[data-palette="paper"] #theme-btn .sun { display: none; }
-body[data-palette="paper"] #theme-btn .moon { display: block; }
+body[data-palette="paper"] body[data-palette="paper"] 

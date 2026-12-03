@@ -446,12 +446,6 @@
       try { localStorage.setItem('palette', name); } catch (e) {}
     });
   });
-  var lastDark = 'topo';
-  $('#theme-btn').addEventListener('click', function () {
-    var cur = body.getAttribute('data-palette'), next = cur === 'paper' ? lastDark : 'paper';
-    if (cur !== 'paper') lastDark = cur;
-    $('[data-palette="' + next + '"]', $('#layers')).click();
-  });
   try {
     var sp = localStorage.getItem('palette');
     if (sp && Terrain.palettes[sp]) { var btn = $('[data-palette="' + sp + '"]', $('#layers')); if (btn) btn.click(); }
