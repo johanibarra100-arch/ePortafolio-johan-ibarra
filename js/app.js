@@ -78,7 +78,7 @@
   var palName = function () { return body.getAttribute('data-palette'); };
 
   /* ---------- terrain ---------- */
-  var terrain = Terrain.init(document.getElementById('terrain'), { seed: 21, palette: 'topo' });
+  var terrain = Terrain.init(document.getElementById('terrain'), { seed: 21, palette: 'night' });
   var thumbs = [];      // card thumbnails (rebuilt on re-render)
   var persist = [];     // portrait / talk-photo fallbacks (kept)
 

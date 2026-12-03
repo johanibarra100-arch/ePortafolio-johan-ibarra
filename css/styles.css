@@ -501,7 +501,7 @@ body[data-screen="contact"] #contact { clip-path: polygon(0 0, 100% 0, 100% 100%
 body[data-palette="paper"] .embed::backdrop { background: rgba(20, 32, 29, .55); }
 body[data-palette="paper"] .brand img, body[data-palette="paper"] .brand svg { filter: none; }
 /* ---------- institution logos ---------- */
-.path-item .org-logo { float: right; height: 34px; max-width: 88px; width: auto; object-fit: contain; margin: 0 0 6px 12px; padding: 5px 8px; background: #fff; border-radius: 4px; }
+.path-item .org-logo { display: block; height: 30px; max-width: 96px; width: auto; object-fit: contain; margin: 0 0 8px; padding: 0; background: none; border-radius: 0; }
 
 /* ---------- projects: centered, fits the viewport ---------- */
 #projects .screen-body { display: flex; flex-direction: column; padding-top: 18px; padding-bottom: 26px; }
