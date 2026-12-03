@@ -336,7 +336,7 @@
     body.setAttribute('data-screen', name);
     $$('.screen').forEach(function (s) { s.setAttribute('aria-hidden', s.id === name ? 'false' : 'true'); if (s.id !== name) s.setAttribute('inert', ''); else s.removeAttribute('inert'); });
     $('#home').toggleAttribute('inert', name !== 'home');
-    $$('.ribbon a').forEach(function (a) { if (a.getAttribute('data-route') === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $$('.ribbon a').forEach(function (a) { if (a.getAttribute('data-route') === name) { a.setAttribute('aria-current', 'page'); try { a.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} } else a.removeAttribute('aria-current'); });
     document.title = (name === 'home' ? 'Johan Ibarra' : T('m_' + name) + ' — Johan Ibarra') + ' — Geoscientist · GIS · Remote Sensing';
     if (name === 'home') {
       if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.screen')) setActive(active, true);
@@ -383,6 +383,24 @@
     else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); setActive(active - 1, true); }
     else if (e.key === 'Enter' && document.activeElement === document.body) { items[active].click(); }
   });
+
+  /* touch: swipe left/right on the project sheet or map sheet to browse */
+  (function () {
+    var x0 = null, y0 = 0;
+    document.addEventListener('touchstart', function (e) {
+      var t = e.target.closest && e.target.closest('#sheet, .mapsheet');
+      if (!t || e.touches.length !== 1) { x0 = null; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      var screen = body.getAttribute('data-screen'), d = dx < 0 ? 1 : -1;
+      if (screen === 'projects') selectCover(sel + d, true);
+      else if (screen === 'maps') selectMap(mSel + d, true);
+    }, { passive: true });
+  })();
 
   function countUp(scope) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
