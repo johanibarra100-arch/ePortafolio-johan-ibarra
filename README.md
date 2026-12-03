@@ -4,7 +4,7 @@ Sitio estático (HTML + CSS + JS, sin dependencias ni build) con estética SIG /
 curvas de nivel animadas (marching squares sobre un campo de ruido), retícula, franja satelital en falso color,
 menú inspirado en PES 2009/2011, y controles tipo ArcGIS Online (zoom, capas, mapa base, coordenadas y barra de escala).
 
-Tipografías autoalojadas: **Montserrat** (principal), **Bebas Neue** (contraste) e **Instrument Serif** cursiva (anotaciones auxiliares, como los rótulos de un mapa topográfico). Licencias OFL en `fonts/`.
+Tipografías autoalojadas: **Montserrat** (principal), **Bebas Neue** (contraste) e Montserrat 500 pequeña en minúsculas para las anotaciones (variable `--aux` en `css/styles.css`, se cambia en una línea). Licencias OFL en `fonts/`.
 
 ## Ver en local
 

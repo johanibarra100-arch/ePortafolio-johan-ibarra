@@ -24,7 +24,7 @@
       poster: 'Poster', talk: 'Talk', workshop: 'Workshop', open: 'View post',
       skip: 'Skip to content',
       launch: 'Launch live', live: 'live demo', open_tab: 'Open in new tab', loading: 'Loading… if nothing appears, open it in a new tab.',
-      sec_path: 'Path', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
+      sec_path: 'Path', sec_honours: 'Honours & awards', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
       sec_target: 'Career target', keywords: 'Keywords', sec_skills: 'Skills map',
       sk_know: 'Knowledge', sk_tech: 'Technical skills', sk_trans: 'Transversal skills', cv_dl: 'Download CV',
       f_title: 'Send me a message', f_name: 'Name', f_email: 'Email', f_msg: 'Message', f_send: 'Send message', f_sending: 'Sending…',
@@ -44,7 +44,7 @@
       poster: 'Póster', talk: 'Charla', workshop: 'Taller', open: 'Ver publicación',
       skip: 'Ir al contenido',
       launch: 'Ver en vivo', live: 'demo en vivo', open_tab: 'Abrir en pestaña nueva', loading: 'Cargando… si no aparece nada, ábrelo en una pestaña nueva.',
-      sec_path: 'Trayectoria', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
+      sec_path: 'Trayectoria', sec_honours: 'Reconocimientos', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
       sec_target: 'Objetivo profesional', keywords: 'Palabras clave', sec_skills: 'Mapa de habilidades',
       sk_know: 'Conocimientos', sk_tech: 'Habilidades técnicas', sk_trans: 'Habilidades transversales', cv_dl: 'Descargar CV',
       f_title: 'Envíame un mensaje', f_name: 'Nombre', f_email: 'Correo', f_msg: 'Mensaje', f_send: 'Enviar mensaje', f_sending: 'Enviando…',
@@ -103,7 +103,17 @@
     $('#keywords').innerHTML = D.target.keywords.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('');
 
     renderSkills();
-    $('#toolkit').innerHTML = D.toolkit.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    $('#toolkit').innerHTML = D.toolkit.map(function (g) {
+      return '<section class="tk-group' + (g.main ? ' tk-main' : '') + '"><h4>' + esc(L(g.t)) + '</h4><ul>' +
+        g.items.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></section>';
+    }).join('');
+    $('#honours').innerHTML = D.honours.map(function (it) {
+      var txt = L(it.text);
+      return '<li class="path-item"><span class="when">' + esc(L(it.when)) + '</span><h5>' + esc(L(it.title)) + '</h5><p class="org">' + esc(L(it.org)) + '</p>' + (txt ? '<p>' + esc(txt) + '</p>' : '') + '</li>';
+    }).join('');
+    $('#cv-links').innerHTML = D.cvLinks.map(function (c) {
+      return '<a class="btn btn-sm btn-ghost" href="' + esc(c.url) + '" target="_blank" rel="noopener"><span>' + esc(L(c.label)) + '</span>' + ARROW + '</a>';
+    }).join('');
 
     $('#stats').innerHTML =
       stat(D.projects.length, T('s_projects')) +
@@ -145,9 +155,9 @@
       var live = p.embed ? '<button type="button" class="btn btn-sm" data-embed="' + pi + '"><span>' + esc(T('launch')) + '</span>' + ARROW + '</button>' : '';
       var link = p.link ? '<a class="btn btn-sm btn-ghost" href="' + esc(p.link.url) + '" target="_blank" rel="noopener"><span>' + esc(L(p.link.label)) + '</span>' + ARROW + '</a>' : '';
       return '<article class="card' + (p.featured && filter === 'all' ? ' featured' : '') + '" data-tag="' + p.tag + '">' +
-        '<div class="card-media"><canvas aria-hidden="true"></canvas><span class="tag label">' + esc(L(D.tags[p.tag])) + (p.year ? ' · ' + p.year : '') + '</span>' + (p.embed ? '<span class="live-dot">' + esc(T('live')) + '</span>' : '') + '</div>' +
+        '<div class="card-media"><canvas aria-hidden="true"></canvas><span class="tag label">' + esc(L(D.tags[p.tag])) + (p.year ? ' · ' + p.year : '') + '</span>' + (p.dev ? '<span class="dev-badge">' + esc(L(D.tags.dev)) + '</span>' : '') + (p.embed ? '<span class="live-dot">' + esc(T('live')) + '</span>' : '') + '</div>' +
         '<div class="card-body">' +
-          '<p class="venue label">' + esc(L(p.venue)) + '</p>' +
+          (L(p.venue) ? '<p class="venue label">' + esc(L(p.venue)) + '</p>' : '') +
           '<h3>' + esc(L(p.title)) + '</h3>' +
           '<p class="blurb" id="b' + i + '">' + esc(L(p.blurb)) + '</p>' +
           '<div class="card-actions">' +
@@ -179,7 +189,7 @@
           '<span class="chev" aria-hidden="true">' + PLUS + '</span></button></h3>' +
         '<div class="talk-panel" id="tp' + i + '" role="region" aria-label="' + esc(L(t.event)) + '" inert><div class="talk-inner"><div class="talk-content">' +
           '<div class="talk-photo"><canvas aria-hidden="true"></canvas></div>' +
-          '<ul class="talk-items">' + items + link + '</ul>' +
+          '<div class="talk-body">' + (t.text ? '<p class="talk-text">' + esc(L(t.text)) + '</p>' : '') + '<ul class="talk-items">' + items + link + '</ul></div>' +
         '</div></div></div></li>';
     }).join('');
   }

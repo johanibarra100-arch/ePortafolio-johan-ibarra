@@ -12,7 +12,12 @@
   window.PORTFOLIO = {
     email: 'johanibarra100@gmail.com',
     linkedin: 'https://www.linkedin.com/in/johan-alejandro-ibarra-cuellar-5105481a8',
-    cvFile: '',            // e.g. 'assets/Johan-Ibarra-CV.pdf' -> shows a "Download CV" button
+    cvFile: '',
+    cvLinks: [
+      { label: b('CV · English', 'CV · Inglés'), url: 'https://drive.google.com/file/d/1qczRXu-JA8JPvhMqj2_Z4QYJz5Was69E/view?usp=sharing' },
+      { label: b('CV · Spanish', 'CV · Español'), url: 'https://drive.google.com/file/d/1E5UYUFYt80lTTt8GR2Apc2e27DwktWsF/view?usp=sharing' },
+      { label: b('Europass', 'Europass'), url: 'https://drive.google.com/file/d/1YX8YeGRjdkOgDnXv0nnq41zANh9lmeUz/view?usp=sharing' }
+    ],            // e.g. 'assets/Johan-Ibarra-CV.pdf' -> shows a "Download CV" button
     portrait: 'assets/johan.jpg',
     // Contact form (FormSubmit, no account needed; first message triggers a one-time activation email)
     formEndpoint: 'https://formsubmit.co/ajax/johanibarra100@gmail.com',
@@ -38,7 +43,7 @@
       { k: b('Previously', 'Antes'), v: b('Customer Support Specialist, HappyRobot · Support Analyst, ESRI Colombia', 'Customer Support Specialist, HappyRobot · Analista de Soporte, ESRI Colombia') },
       { k: b('Education', 'Formación'), v: b('BSc Geosciences, Universidad de los Andes (EQF 6)', 'Geociencias (BSc), Universidad de los Andes (EQF 6)') },
       { k: b('Aiming for', 'Objetivo'), v: b('Geospatial Data Scientist · GeoAI', 'Geospatial Data Scientist · GeoAI') },
-      { k: b('Languages', 'Idiomas'), v: b('Spanish · English', 'Español · Inglés') }
+      { k: b('Languages', 'Idiomas'), v: b('Spanish (native) · English C1 (IELTS 7.0)', 'Español (nativo) · Inglés C1 (IELTS 7.0)') }
     ],
 
     /* Experience / education / leadership — the old CV tab, merged into Profile */
@@ -46,21 +51,40 @@
       experience: [
         { when: b('May – Oct', 'May – Oct'), title: b('Customer Support Specialist', 'Customer Support Specialist'), org: 'HappyRobot',
           text: b('Customer support on HappyRobot’s AI-agent platform, working with voice and text automation workflows.', 'Soporte al cliente en la plataforma de agentes de IA de HappyRobot, con flujos de automatización de voz y texto.') },
-        { when: b('Previously', 'Antes'), title: b('Support Analyst', 'Analista de Soporte'), org: 'ESRI Colombia',
-          text: b('Support on the ArcGIS suite (Pro, Online, Enterprise); talks and workshops at Planeta Esri and CUE.', 'Soporte sobre la suite ArcGIS (Pro, Online, Enterprise); charlas y talleres en Planeta Esri y CUE.') }
+        { when: b('Dec 2024 –', 'Dic 2024 –'), title: b('GIS Support Analyst, Level I', 'Analista de Soporte SIG, Nivel I'), org: 'Esri Colombia',
+          text: b('260+ support cases across ArcGIS Pro, Online and Enterprise: publishing spatial data, web maps, feature services and enterprise geodatabases, plus technical documentation and integrations. Customer satisfaction above 4.7/5.', 'Más de 260 casos de soporte en ArcGIS Pro, Online y Enterprise: publicación de datos espaciales, mapas web, servicios de entidades y geodatabases empresariales, además de documentación técnica e integraciones. Satisfacción del cliente superior a 4,7/5.') },
+        { when: b('Jan – Nov 2024', 'Ene – Nov 2024'), title: b('GIS Professional, Junior', 'Profesional SIG, Junior'), org: 'Esri Colombia',
+          text: b('Built ArcGIS-based apps for interactive and digital storytelling, presented at Planeta Esri and GISDay (ANH). One app was featured in the exhibition “CODAZZI: Cartographies of a Global Archive”, and I helped build platforms that combine historical cartography with project-management tools.', 'Desarrollé aplicaciones sobre ArcGIS para narrativa interactiva y digital, presentadas en Planeta Esri y GISDay (ANH). Una app fue parte de la exposición “CODAZZI: Cartografías de un archivo global” y apoyé plataformas que integran cartografía histórica con herramientas de gestión de proyectos.') },
+        { when: b('Aug 2022 – Dec 2023', 'Ago 2022 – Dic 2023'), title: b('Academic Tutor, Geosciences', 'Monitor académico, Geociencias'), org: 'Universidad de los Andes',
+          text: b('Taught support sessions for Geosciences, GNSS, Endogenous Processes and “El Núcleo”, mentoring in GIS, geochemistry and geology. Student performance improved by 40% with 100% satisfaction.', 'Sesiones de apoyo en Geociencias, GNSS, Procesos Endógenos y “El Núcleo”, con mentoría en SIG, geoquímica y geología. El rendimiento estudiantil mejoró 40% con 100% de satisfacción.') },
+        { when: b('Aug – Oct 2022', 'Ago – Oct 2022'), title: b('Academic Ambassador (Scouting Program)', 'Embajador académico (Programa Scouting)'), org: 'Universidad de los Andes', text: b('', '') }
       ],
       education: [
         { when: b('Now', 'Ahora'), title: b('Copernicus Master in Digital Earth — GeoData Science track', 'Copernicus Master in Digital Earth — especialidad GeoData Science'), org: b('University of Salzburg · Erasmus Mundus', 'Universidad de Salzburgo · Erasmus Mundus'),
           text: b('Geoinformatics, Earth observation and data science with an AI focus.', 'Geoinformática, observación de la Tierra y ciencia de datos con enfoque en IA.') },
-        { when: b('BSc', 'BSc'), title: b('Geosciences', 'Geociencias'), org: 'Universidad de los Andes',
-          text: b('Thesis on remote sensing and machine learning for soil organic carbon; minor in Scientific Narrative.', 'Tesis sobre percepción remota y machine learning para carbono orgánico del suelo; minor en Narrativa Científica.') }
+        { when: b('2020 – 2025', '2020 – 2025'), title: b('BSc Geosciences', 'Geociencias (BSc)'), org: 'Universidad de los Andes · EQF 6',
+          text: b('Thesis on remote sensing and machine learning for soil organic carbon. Minors in Geography, Bioinformatics, Digital Narratives and Scientific Narrative.', 'Tesis sobre percepción remota y machine learning para carbono orgánico del suelo. Minors en Geografía, Bioinformática, Narrativas Digitales y Narrativa Científica.') },
+        { when: b('2025', '2025'), title: b('GIS, Mapping, and Spatial Analysis (specialization)', 'SIG, Mapeo y Análisis Espacial (especialización)'), org: 'University of Toronto',
+          text: b('Four-course specialization including the Capstone project.', 'Especialización de cuatro cursos, incluido el proyecto Capstone.') },
+        { when: b('Esri Academy', 'Esri Academy'), title: b('75 training courses', '75 cursos de formación'), org: 'Esri',
+          text: b('ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise, support services and other technical courses.', 'ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise, servicios de soporte y otros cursos técnicos.') },
+        { when: b('2023', '2023'), title: b('Diploma in Public Policy for Earth Science Professionals', 'Diplomado en Política Pública para Profesionales de las Geociencias'), org: 'ESAP Colombia', text: b('', '') }
       ],
       leadership: [
-        { when: b('2023–24', '2023–24'), title: b('President, SINERGIA student chapter', 'Presidente, capítulo estudiantil SINERGIA'), org: 'EAGE · ACGGP · SEG',
-          text: b('Led the chapter and its seismology initiatives (SINERGIA SEISMOS).', 'Lideré el capítulo y sus iniciativas de sismología (SINERGIA SEISMOS).') },
-        { when: b('Uniandes', 'Uniandes'), title: b('Student representative', 'Representante estudiantil'), org: b('Department of Geosciences', 'Departamento de Geociencias'), text: b('', '') }
+        { when: b('2023', '2023'), title: b('President, SINERGIA student chapter', 'Presidente, capítulo estudiantil SINERGIA'), org: 'EAGE · ACGGP · SEG',
+          text: b('Led the chapter and its initiatives.', 'Lideré el capítulo y sus iniciativas.') },
+        { when: b('2023', '2023'), title: b('Research group leader, SINERGIA SEISMOS', 'Líder del semillero SINERGIA SEISMOS'), org: 'Universidad de los Andes', text: b('Seismology research group (crustal structure with receiver functions and passive seismics).', 'Semillero de investigación en sismología (estructura cortical con funciones del receptor y sísmica pasiva).') },
+        { when: b('2023', '2023'), title: b('Research group leader, Source-to-Sink Project', 'Líder del semillero Source-to-Sink'), org: 'Universidad de los Andes', text: b('', '') },
+        { when: b('2023', '2023'), title: b('Student representative', 'Representante estudiantil'), org: b('Department of Geosciences', 'Departamento de Geociencias'), text: b('', '') },
+        { when: b('2022', '2022'), title: b('Youth leader', 'Líder juvenil'), org: 'Programa Transforma e Impacta (Bogotá)', text: b('', '') }
       ]
     },
+
+    honours: [
+      { when: b('2023 – 2024', '2023 – 2024'), title: b('Mentee, EAGE Mentoring Programme', 'Mentee, Programa de Mentoría EAGE'), org: 'EAGE', text: b('Completed in January 2025, earning 8 CPD points toward the European Geologist title.', 'Completado en enero de 2025, con 8 puntos CPD para el título de European Geologist.') },
+      { when: b('2023', '2023'), title: b('Finalist, Sustainable Development in Energy Competition', 'Finalista, Sustainable Development in Energy Competition'), org: 'AAPG', text: b('Project “Sunlight’s Golden: Unveiling Providencia’s Sustainable Energy Future through Yellow Hydrogen with Machine Learning”.', 'Proyecto “Sunlight’s Golden: Unveiling Providencia’s Sustainable Energy Future through Yellow Hydrogen with Machine Learning”.') },
+      { when: b('2019', '2019'), title: b('Top 100 high school graduates', 'Top 100 bachilleres'), org: b('Mayor’s Office of Bogotá · District Education Secretariat', 'Alcaldía de Bogotá · Secretaría de Educación del Distrito'), text: b('', '') }
+    ],
 
     /* From the Occupational Profile assignment */
     target: {
@@ -94,13 +118,19 @@
       ]
     },
 
-    toolkit: ['ArcGIS Pro', 'ArcGIS Online', 'ArcGIS Enterprise', 'QGIS', 'Python', 'SEISAN', 'Seismic Unix', 'Oasis Montaj'],
+    toolkit: [
+      { t: b('GIS & Remote Sensing', 'SIG y Percepción Remota'), main: true, items: ['ArcGIS Pro', 'ArcGIS Online', 'ArcGIS Enterprise', 'ArcGIS Dashboards', 'Experience Builder', 'Survey123 · Field Maps', 'ArcGIS API for Python', 'QGIS', 'SNAP', 'Google Earth Engine', 'PostGIS'] },
+      { t: b('Data & code', 'Datos y código'), items: ['Python', 'SQL', 'Arcade', 'Linux', 'HTML · CSS · JS'] },
+      { t: b('Geophysics', 'Geofísica'), items: ['SEISAN', 'Seismic Unix', 'Oasis Montaj', 'Ftectonics', 'tNavigator'] },
+      { t: b('Other', 'Otras'), items: ['Excel', 'Salesforce', 'Adobe Creative Suite'] }
+    ],
 
   tags: {
     rs:   { en: 'Remote Sensing', es: 'Percepción Remota' },
     seis: { en: 'Seismology', es: 'Sismología' },
     gis:  { en: 'GIS & Data', es: 'SIG y Datos' },
-    out:  { en: 'Outreach', es: 'Divulgación' }
+    out:  { en: 'Outreach', es: 'Divulgación' },
+    dev:  { en: 'Under development', es: 'En desarrollo' }
   },
 
   projects: [
@@ -182,6 +212,15 @@
         es: 'Proyecto final de mi Minor en Divulgación Científica: un podcast de dos capítulos para comunicar resultados de investigación. El primero reúne entrevistas con un guía turístico local cerca del río, con perspectivas históricas y ambientales; el segundo se centra en los sonidos naturales del río y las interacciones urbanas en Bogotá.'
       },
       link: { url: 'https://open.spotify.com/show/3N7Cjv4DAF8ht6m9iAs9BT?si=4c85d22de96840c4&nd=1&dlsi=9274c22c29d74245', label: { en: 'Listen on Spotify', es: 'Escuchar en Spotify' } }
+    },
+    {
+      tag: 'dev', year: '', dev: true,
+      title: { en: 'Balanze', es: 'Balanze' },
+      venue: { en: '', es: '' },
+      blurb: {
+        en: 'An app I’m currently building. More details coming soon.',
+        es: 'Una aplicación que estoy construyendo actualmente. Pronto más detalles.'
+      }
     }
   ],
 
@@ -189,6 +228,7 @@
   talks: [
     {
       id: 'xix-congreso-geologia',
+      text: { en: 'I took part in the XIX Colombian Geology Congress with the first pedagogical workshop “Art and Geodiversity” and a poster on the San Francisco River hidden beneath Bogotá, developed with the Source to Sink research group. I also joined the ACGGP student leaders’ meeting and volunteered at the event, thanks to the Colombian Geological Society.', es: 'Participé en el XIX Congreso Colombiano de Geología con el primer taller pedagógico “Arte y Geodiversidad” y un póster sobre el río San Francisco que se esconde bajo Bogotá, desarrollado con el semillero Source to Sink. También asistí a la reunión de líderes de la ACGGP y fui voluntario del evento, gracias a la Sociedad Colombiana de Geología.' },
       event: { en: 'XIX Congreso Colombiano de Geología', es: 'XIX Congreso Colombiano de Geología' },
       items: [
         { kind: 'poster', title: { en: 'The River Hidden Beneath Bogotá: Physical and Social Recognition of the San Francisco River Environment', es: 'El río oculto bajo Bogotá: reconocimiento físico y social del entorno del río San Francisco' } },
@@ -198,6 +238,7 @@
     },
     {
       id: 'planeta-esri-barranquilla',
+      text: { en: 'Presented at Universidad de la Costa (CUC), with the GeoGeeks geographic innovation group of Esri Colombia, on how ArcGIS can support climate-change work around carbon sequestration.', es: 'Presenté en la Universidad de la Costa (CUC), con el semillero de innovación geográfica GeoGeeks de Esri Colombia, sobre cómo ArcGIS puede apoyar el trabajo en cambio climático alrededor del secuestro de carbono.' },
       event: { en: 'Planeta Esri Barranquilla', es: 'Planeta Esri Barranquilla' },
       items: [
         { kind: 'talk', title: { en: 'ArcGIS for Climate Change: Enhancing Carbon Sequestration', es: 'ArcGIS para el cambio climático: potenciando la captura de carbono' } },
@@ -207,6 +248,7 @@
     },
     {
       id: 'xvi-semana-tecnica',
+      text: { en: 'Poster from the SEISMOS research group of the SINERGIA student chapter at Uniandes: estimating crustal thickness from teleseismic events using Python and GIS tools.', es: 'Póster del semillero SEISMOS del capítulo estudiantil SINERGIA de la Uniandes: estimación del espesor cortical a partir de telesismos con Python y herramientas SIG.' },
       event: { en: 'XVI Semana Técnica de Geología, Geociencias e Ingeniería Geológica', es: 'XVI Semana Técnica de Geología, Geociencias e Ingeniería Geológica' },
       items: [
         { kind: 'poster', title: { en: 'Estimation of Crustal Thickness and Anisotropy in the Colombian Andes using Receiver Function', es: 'Estimación de espesor cortical y anisotropía en los Andes colombianos mediante funciones del receptor' } }
@@ -215,6 +257,7 @@
     },
     {
       id: 'planeta-esri-bogota',
+      text: { en: 'With GeoGeeks, I used seismological analysis and teleseismic data to build a 3D model of the crust along the Colombian Andes in ArcGIS.', es: 'Con GeoGeeks usé análisis sismológico y datos telesísmicos para construir en ArcGIS un modelo 3D de la corteza a lo largo de los Andes colombianos.' },
       event: { en: 'Planeta Esri Bogotá', es: 'Planeta Esri Bogotá' },
       items: [
         { kind: 'talk', title: { en: 'Mapping the Invisible: Crustal Thickness Estimation and 3D Mapping with ArcGIS', es: 'Mapeando lo invisible: estimación del espesor cortical y mapeo 3D con ArcGIS' } }
@@ -223,6 +266,7 @@
     },
     {
       id: 'cue-esri-colombia',
+      text: { en: 'With Christian Yesid Galindo Cano, I showed a Gemini-powered widget for ArcGIS Experience Builder that lets people query a map of earthquake information in natural language, making it easier for non-map-savvy users. GeoGeeks also ran the “teatrino” at the event.', es: 'Junto a Christian Yesid Galindo Cano presenté un widget con Gemini para ArcGIS Experience Builder que permite consultar en lenguaje natural un mapa con información sísmica, facilitando su uso a personas sin experiencia con mapas. GeoGeeks también estuvo a cargo del “teatrino” del evento.' },
       event: { en: 'CUE Esri Colombia', es: 'CUE Esri Colombia' },
       items: [
         { kind: 'talk', title: { en: 'ArcGIS Experience Builder for Developers – Creating AI Widgets', es: 'ArcGIS Experience Builder for Developers – Creación de widgets con IA' } }
@@ -231,6 +275,7 @@
     },
     {
       id: 'eage-get-2024',
+      text: { en: 'Poster session at the EAGE Fifth Global Energy Transition Conference & Exhibition in Rotterdam, with Marlon Andrés Ramos Juliao and Maria Jose Delgado Guerrero. Attendance was supported by EAGE and the EAGE Pace Support programme.', es: 'Sesión de pósters en la Quinta Conferencia y Exhibición Global Energy Transition de la EAGE en Róterdam, junto a Marlon Andrés Ramos Juliao y Maria Jose Delgado Guerrero. La asistencia contó con el apoyo de la EAGE y su programa Pace Support.' },
       event: { en: 'EAGE GET (Global Energy Transition) Conference & Exhibition 2024', es: 'EAGE GET (Global Energy Transition) Conference & Exhibition 2024' },
       items: [
         { kind: 'poster', title: { en: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex', es: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex' } }
@@ -239,6 +284,7 @@
     },
     {
       id: 'energetic-transition-week',
+      text: { en: 'The same study, presented at the Universidad Nacional Energetic Transition Week; the full work is available as an ArcGIS StoryMap in the Projects section.', es: 'El mismo estudio, presentado en la Semana de la Transición Energética de la Universidad Nacional; el trabajo completo está disponible como StoryMap de ArcGIS en la sección Proyectos.' },
       event: { en: 'Energetic Transition Week', es: 'Semana de la Transición Energética' },
       items: [
         { kind: 'talk', title: { en: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex', es: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex' } }
