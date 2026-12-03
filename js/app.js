@@ -24,7 +24,7 @@
       poster: 'Poster', talk: 'Talk', workshop: 'Workshop', open: 'View post',
       skip: 'Skip to content',
       launch: 'Launch live', live: 'live demo', open_tab: 'Open in new tab', loading: 'Loading… if nothing appears, open it in a new tab.',
-      sec_path: 'Path', d_more: 'See details', shelf_hint: '← → browse · ↑ ↓ change category · Enter launch', d_miles: 'Milestones', d_events: 'Events held', m_open: 'Open the project', m_enlarge: 'Enlarge', d_courses: 'courses', sec_honours: 'Honours & awards', sec_reflect: 'Reflection & goals', sec_funding: 'Funding, partners & credits', fund_short: 'Co-funded by the European Union · Erasmus Mundus CDE', g_short: 'Short-term goal', g_long: 'Long-term goal', f_partners: 'Consortium partners', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
+      sec_path: 'Path', d_more: 'See details', shelf_hint: '← → browse · ↑ ↓ change category · Enter launch', d_miles: 'Milestones', d_events: 'Events held', m_open: 'Open the project', m_enlarge: 'Enlarge', d_courses: 'courses', sec_honours: 'Honours & awards', sec_reflect: 'Reflection', sec_funding: 'Funding, partners & credits', fund_short: 'Co-funded by the European Union · Erasmus Mundus CDE', g_short: 'Short-term goal', g_long: 'Long-term goal', f_partners: 'Consortium partners', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
       sec_target: 'Career target', keywords: 'Keywords', sec_skills: 'Skills map',
       sk_know: 'Knowledge', sk_tech: 'Technical skills', sk_trans: 'Transversal skills', cv_dl: 'Download CV',
       f_title: 'Send me a message', f_name: 'Name', f_email: 'Email', f_msg: 'Message', f_send: 'Send message', f_sending: 'Sending…',
@@ -44,7 +44,7 @@
       poster: 'Póster', talk: 'Charla', workshop: 'Taller', open: 'Ver publicación',
       skip: 'Ir al contenido',
       launch: 'Ver en vivo', live: 'demo en vivo', open_tab: 'Abrir en pestaña nueva', loading: 'Cargando… si no aparece nada, ábrelo en una pestaña nueva.',
-      sec_path: 'Trayectoria', d_more: 'Ver detalle', shelf_hint: '← → explorar · ↑ ↓ cambiar categoría · Enter abrir', d_miles: 'Hitos', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', m_enlarge: 'Ampliar', d_courses: 'cursos', sec_honours: 'Reconocimientos', sec_reflect: 'Reflexión y metas', sec_funding: 'Financiación, socios y créditos', fund_short: 'Cofinanciado por la Unión Europea · Erasmus Mundus CDE', g_short: 'Meta a corto plazo', g_long: 'Meta a largo plazo', f_partners: 'Socios del consorcio', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
+      sec_path: 'Trayectoria', d_more: 'Ver detalle', shelf_hint: '← → explorar · ↑ ↓ cambiar categoría · Enter abrir', d_miles: 'Hitos', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', m_enlarge: 'Ampliar', d_courses: 'cursos', sec_honours: 'Reconocimientos', sec_reflect: 'Reflexión', sec_funding: 'Financiación, socios y créditos', fund_short: 'Cofinanciado por la Unión Europea · Erasmus Mundus CDE', g_short: 'Meta a corto plazo', g_long: 'Meta a largo plazo', f_partners: 'Socios del consorcio', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
       sec_target: 'Objetivo profesional', keywords: 'Palabras clave', sec_skills: 'Mapa de habilidades',
       sk_know: 'Conocimientos', sk_tech: 'Habilidades técnicas', sk_trans: 'Habilidades transversales', cv_dl: 'Descargar CV',
       f_title: 'Envíame un mensaje', f_name: 'Nombre', f_email: 'Correo', f_msg: 'Mensaje', f_send: 'Enviar mensaje', f_sending: 'Enviando…',
@@ -121,8 +121,8 @@
       var txt = L(it.text);
       return '<li class="path-item">' + logoFor(it.org) + '<span class="when">' + esc(L(it.when)) + '</span><h5>' + esc(L(it.title)) + '</h5><p class="org">' + esc(L(it.org)) + '</p>' + (txt ? '<p>' + esc(txt) + '</p>' : '') + '</li>';
     }).join('');
-    $('#reflect').innerHTML = D.reflection.paras.map(function (p) { return '<p>' + esc(L(p)) + '</p>'; }).join('') +
-      '<dl class="goals"><div><dt>' + esc(T('g_short')) + '</dt><dd>' + esc(L(D.reflection.short)) + '</dd></div><div><dt>' + esc(T('g_long')) + '</dt><dd>' + esc(L(D.reflection.long)) + '</dd></div></dl>';
+    $('#reflect').innerHTML = D.reflection.paras.map(function (p) { return '<p>' + esc(L(p)) + '</p>'; }).join('');
+    $('#goals').innerHTML = '<div><dt>' + esc(T('g_short')) + '</dt><dd>' + esc(L(D.reflection.short)) + '</dd></div><div><dt>' + esc(T('g_long')) + '</dt><dd>' + esc(L(D.reflection.long)) + '</dd></div>';
     $('#funding').innerHTML = '<p>' + esc(L(D.funding.text)) + ' <a href="' + esc(D.funding.url) + '" target="_blank" rel="noopener">www.master-cde.eu</a></p>' +
       '<ul aria-label="' + esc(T('f_partners')) + '">' + D.funding.partners.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
       '<p class="credits">' + esc(L(D.funding.credits)) + '</p>';
