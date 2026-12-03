@@ -55,3 +55,6 @@ y las pantallas inactivas quedan `inert`.
 
 ## Paneles de detalle (Profile)
 Los ítems de la trayectoria con `detail` abren un panel (`D.details` en `js/data.js`): Esri Academy (lista de cursos), SINERGIA y Representante estudiantil (línea de tiempo). Para añadir fotos, ponlas en `assets/sinergia/` y agrega `photo: 'assets/sinergia/x.jpg'` a un hito de `timeline`, o entradas a `gallery`.
+
+## Galería de mapas
+Sube las imágenes a `assets/maps/<id>.jpg` (ids en `maps` de `js/data.js`) o define `src`. Sin imagen se muestra un mosaico de curvas de nivel. Agrega o quita mapas editando esa lista.

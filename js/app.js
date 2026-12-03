@@ -12,8 +12,8 @@
   /* ---------- UI dictionary ---------- */
   var UI = {
     en: {
-      m_profile: 'Profile', m_projects: 'Projects', m_talks: 'Talks', m_contact: 'Contact',
-      h_profile: 'Who I am, what I work with', h_projects: 'Remote sensing, seismology, GIS & outreach', h_talks: 'Posters, talks and workshops — tap one to open it', h_contact: 'Say hello',
+      m_profile: 'Profile', m_projects: 'Projects', m_talks: 'Talks', m_maps: 'Map gallery', m_maps_s: 'Maps', m_contact: 'Contact',
+      h_profile: 'Who I am, what I work with', h_projects: 'Remote sensing, seismology, GIS & outreach', h_maps: 'Maps and visualizations — tap one to enlarge it', h_talks: 'Posters, talks and workshops — tap one to open it', h_contact: 'Say hello',
       k_nav: 'Navigate', k_ok: 'Select', k_back: 'Back',
       layers: 'Layers', l_contours: 'Contour lines', l_grid: 'Graticule', l_swath: 'Satellite swath', basemap: 'Basemap',
       p_topo: 'Topographic', p_thermal: 'Thermal', p_night: 'Night',
@@ -24,7 +24,7 @@
       poster: 'Poster', talk: 'Talk', workshop: 'Workshop', open: 'View post',
       skip: 'Skip to content',
       launch: 'Launch live', live: 'live demo', open_tab: 'Open in new tab', loading: 'Loading… if nothing appears, open it in a new tab.',
-      sec_path: 'Path', d_more: 'See details', d_courses: 'courses', sec_honours: 'Honours & awards', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
+      sec_path: 'Path', d_more: 'See details', m_open: 'Open the project', d_courses: 'courses', sec_honours: 'Honours & awards', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
       sec_target: 'Career target', keywords: 'Keywords', sec_skills: 'Skills map',
       sk_know: 'Knowledge', sk_tech: 'Technical skills', sk_trans: 'Transversal skills', cv_dl: 'Download CV',
       f_title: 'Send me a message', f_name: 'Name', f_email: 'Email', f_msg: 'Message', f_send: 'Send message', f_sending: 'Sending…',
@@ -32,8 +32,8 @@
       portrait_alt: 'Portrait of Johan Ibarra', talk_photo: 'Photo from '
     },
     es: {
-      m_profile: 'Perfil', m_projects: 'Proyectos', m_talks: 'Charlas', m_contact: 'Contacto',
-      h_profile: 'Quién soy y con qué trabajo', h_projects: 'Percepción remota, sismología, SIG y divulgación', h_talks: 'Pósters, charlas y talleres — toca una para abrirla', h_contact: 'Escríbeme',
+      m_profile: 'Perfil', m_projects: 'Proyectos', m_talks: 'Charlas', m_maps: 'Galería de mapas', m_maps_s: 'Mapas', m_contact: 'Contacto',
+      h_profile: 'Quién soy y con qué trabajo', h_projects: 'Percepción remota, sismología, SIG y divulgación', h_maps: 'Mapas y visualizaciones — toca uno para ampliarlo', h_talks: 'Pósters, charlas y talleres — toca una para abrirla', h_contact: 'Escríbeme',
       k_nav: 'Navegar', k_ok: 'Seleccionar', k_back: 'Volver',
       layers: 'Capas', l_contours: 'Curvas de nivel', l_grid: 'Retícula', l_swath: 'Franja satelital', basemap: 'Mapa base',
       p_topo: 'Topográfico', p_thermal: 'Térmico', p_night: 'Nocturno',
@@ -44,7 +44,7 @@
       poster: 'Póster', talk: 'Charla', workshop: 'Taller', open: 'Ver publicación',
       skip: 'Ir al contenido',
       launch: 'Ver en vivo', live: 'demo en vivo', open_tab: 'Abrir en pestaña nueva', loading: 'Cargando… si no aparece nada, ábrelo en una pestaña nueva.',
-      sec_path: 'Trayectoria', d_more: 'Ver detalle', d_courses: 'cursos', sec_honours: 'Reconocimientos', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
+      sec_path: 'Trayectoria', d_more: 'Ver detalle', m_open: 'Abrir el proyecto', d_courses: 'cursos', sec_honours: 'Reconocimientos', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
       sec_target: 'Objetivo profesional', keywords: 'Palabras clave', sec_skills: 'Mapa de habilidades',
       sk_know: 'Conocimientos', sk_tech: 'Habilidades técnicas', sk_trans: 'Habilidades transversales', cv_dl: 'Descargar CV',
       f_title: 'Envíame un mensaje', f_name: 'Nombre', f_email: 'Correo', f_msg: 'Mensaje', f_send: 'Enviar mensaje', f_sending: 'Enviando…',
@@ -60,7 +60,7 @@
   var T = function (k) { return UI[lang][k] || k; };
   var L = function (o) { return typeof o === 'string' ? o : (o ? (o[lang] || o.en || '') : ''); };
 
-  var ROUTES = ['profile', 'projects', 'talks', 'contact'];
+  var ROUTES = ['profile', 'projects', 'maps', 'talks', 'contact'];
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
   var PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
@@ -122,6 +122,7 @@
 
     renderProjects(currentFilter);
     renderTalks();
+    renderMaps();
     updateHint();
   }
 
@@ -171,6 +172,29 @@
     requestAnimationFrame(function () { thumbs.forEach(function (t) { t.redraw(); }); });
   }
 
+  function renderMaps() {
+    $('#map-grid').innerHTML = D.maps.map(function (m, i) {
+      return '<li><button type="button" class="mapcard" data-map="' + i + '"><span class="mapthumb"><canvas aria-hidden="true"></canvas></span>' +
+        '<span class="mapcap"><b>' + esc(L(m.title)) + '</b><i>' + esc(m.tool || '') + '</i></span></button></li>';
+    }).join('');
+    $$('#map-grid .mapcard').forEach(function (btn, i) {
+      var box = $('.mapthumb', btn), cv = $('canvas', box);
+      var th = Terrain.thumb(cv, 70 + i, palName); persist.push(th);
+      requestAnimationFrame(function () { th.redraw(); });
+      var m = D.maps[i], img = new Image(); img.alt = L(m.title); img.decoding = 'async';
+      img.onload = function () { box.appendChild(img); cv.style.display = 'none'; btn.setAttribute('data-has', '1'); };
+      img.src = m.src || ('assets/maps/' + m.id + '.jpg');
+    });
+  }
+  function openMap(i) {
+    var m = D.maps[i], btn = $('#map-grid [data-map="' + i + '"]'), img = $('.mapthumb img', btn);
+    $('#detail-title').textContent = L(m.title);
+    var h = img ? '<figure class="map-big"><img src="' + esc(img.src) + '" alt="' + esc(L(m.title)) + '"></figure>' : '';
+    h += '<p class="detail-intro">' + (m.tool ? '<b>' + esc(m.tool) + '</b> · ' : '') + esc(L(m.text || {})) + '</p>';
+    if (m.link) h += '<a class="btn btn-sm btn-ghost" href="' + esc(m.link) + '" target="_blank" rel="noopener"><span>' + esc(T('m_open')) + '</span>' + ARROW + '</a>';
+    $('#detail-body').innerHTML = h; $('#detail-body').scrollTop = 0; ddlg.showModal();
+  }
+
   function renderTalks() {
     $('#talks-list').innerHTML = D.talks.map(function (t, i) {
       var kinds = [], seen = {};
@@ -215,7 +239,7 @@
   /* ---------- router + PES-style menu ---------- */
   var items = $$('.menu-item');
   var active = 0;
-  var HINT = { profile: 'h_profile', projects: 'h_projects', talks: 'h_talks', contact: 'h_contact' };
+  var HINT = { profile: 'h_profile', projects: 'h_projects', maps: 'h_maps', talks: 'h_talks', contact: 'h_contact' };
 
   function setActive(i, focus) {
     active = (i + items.length) % items.length;
@@ -329,6 +353,8 @@
       m.setAttribute('aria-expanded', open); m.textContent = open ? T('less') : T('more');
       return;
     }
+    var mp = e.target.closest('[data-map]');
+    if (mp) { openMap(+mp.getAttribute('data-map')); return; }
     var dt = e.target.closest('[data-detail]');
     if (dt) { openDetail(dt.getAttribute('data-detail')); return; }
     var em = e.target.closest('[data-embed]');

@@ -80,6 +80,22 @@
       ]
     },
 
+    /* Map gallery: drop images in assets/maps/<id>.jpg (or set `src`). Missing images show a contour tile. */
+    maps: [
+      { id: 'hidrogeno-ginebra', title: b('White hydrogen: priority areas, Ginebra Ophiolitic Complex', 'Hidrógeno blanco: áreas prioritarias, Complejo Ofiolítico de Ginebra'), tool: 'ArcGIS Pro · Sentinel-2',
+        text: b('Vegetation indices and structural lineaments from DEM and hillshade to flag disturbed soils.', 'Índices de vegetación y lineamientos estructurales a partir de DEM y sombreado para señalar suelos alterados.'), link: 'https://geoapps.esri.co/portal/apps/storymaps/stories/a8d1235af2ce41c7a073a6324b96a4cf' },
+      { id: 'soc-dona-juana', title: b('Soil organic carbon, Doña Juana Volcanic Complex', 'Carbono orgánico del suelo, Complejo Volcánico Doña Juana'), tool: 'Python · Remote Sensing',
+        text: b('Machine-learning prediction of SOC from vegetation indices and a DEM.', 'Predicción de COS con machine learning a partir de índices de vegetación y un DEM.'), link: 'https://repositorio.uniandes.edu.co/entities/publication/55386fa2-6e2c-45a9-a184-c25669739efc' },
+      { id: 'corteza-3d-andes', title: b('3D crustal thickness model, Colombian Andes', 'Modelo 3D del espesor cortical, Andes colombianos'), tool: 'ArcGIS Pro · Python',
+        text: b('Receiver-function crustal thickness mapped in 3D along the Andes.', 'Espesor cortical por funciones del receptor cartografiado en 3D a lo largo de los Andes.') },
+      { id: 'cartografia-historica', title: b('Historic cartography, georeferenced', 'Cartografía histórica georreferenciada'), tool: 'ArcGIS',
+        text: b('Historic maps digitized and georeferenced for new spatial analyses.', 'Mapas históricos digitalizados y georreferenciados para nuevos análisis espaciales.') },
+      { id: 'delfos-dashboard', title: b('Delfos: spatial analysis of high-impact crime', 'Delfos: análisis espacial de delitos de alto impacto'), tool: 'ArcGIS Dashboards',
+        text: b('Dashboard of National Police data on homicides and other high-impact crimes.', 'Tablero con datos de la Policía Nacional sobre homicidios y otros delitos de alto impacto.'), link: 'https://uecinvestigacion.maps.arcgis.com/apps/dashboards/390bbab0018540ea9b5e485e3fc4c541' },
+      { id: 'rio-san-francisco', title: b('The San Francisco River beneath Bogotá', 'El río San Francisco bajo Bogotá'), tool: 'QGIS · ArcGIS',
+        text: b('Physical and social setting of the buried river.', 'Entorno físico y social del río canalizado.') }
+    ],
+
     /* Detail panels opened from Profile > Path (items with `detail`) */
     details: {
       academy: {
