@@ -202,10 +202,31 @@
 
   /* institution logos: drop assets/logos/<key>.svg (or .png); items without a file simply show no logo */
   var LOGOS = [[/happyrobot/i, 'happyrobot'], [/esri/i, 'esri'], [/andes/i, 'uniandes'], [/salzburg/i, 'salzburg'], [/toronto/i, 'toronto'], [/esap/i, 'esap'], [/eage/i, 'eage'], [/aapg/i, 'aapg'], [/alcald|mayor/i, 'bogota']];
+  // Remote logo URLs (same hotlinked images the old Esri-hosted portfolio used).
+  // Order: local assets/logos/<key>.svg -> .png -> remote URL -> remove.
+  var LOGO_URL = {
+    uniandes: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfRIDTNfrjF8g03cVMv4cCpDOjTK6jQPgh7A&s',
+    esri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDUz6PRD-3jus1fRLhuUXQpkbBftRGUUF1sQ&s',
+    toronto: 'https://upload.wikimedia.org/wikipedia/en/thumb/0/04/Utoronto_coa.svg/1200px-Utoronto_coa.svg.png',
+    esap: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5nYpGXikZJhS2N6UZTR5_a3qtxnuWbQ07kg&s',
+    eage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5qCl78K03-wRcb8sL8AckuedxFbKJJ71DQg&s',
+    aapg: 'https://img.chemie.de/Portal/Organization/65a4f40169bb4_UF_gzLDrG.jpg?tr=n-xl10',
+    bogota: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgkQ5KljgTPOxCnmMcA33Tqz-QmXOGr6cblw&s',
+    happyrobot: 'https://www.happyrobot.ai/images/redesign/brand/happyrobot-logo-still.webp'
+  };
+  function logoErr(img) {
+    var st = +img.dataset.t || 0, key = img.dataset.k;
+    img.dataset.t = st + 1;
+    if (st === 0) img.src = 'assets/logos/' + key + '.png';
+    else if (st === 1 && LOGO_URL[key]) img.src = LOGO_URL[key];
+    else img.remove();
+  }
+  window.logoErr = logoErr;
   function logoFor(org) {
     var s = L(org) || '';
     for (var i = 0; i < LOGOS.length; i++) if (LOGOS[i][0].test(s)) {
-      return '<img class="org-logo" src="assets/logos/' + LOGOS[i][1] + '.svg" alt="" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace(\'.svg\',\'.png\')}else{this.remove()}">';
+      var k = LOGOS[i][1];
+      return '<img class="org-logo" data-k="' + k + '" src="assets/logos/' + k + '.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="logoErr(this)">';
     }
     return '';
   }
