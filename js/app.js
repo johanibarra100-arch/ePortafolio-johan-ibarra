@@ -555,10 +555,33 @@
     b.addEventListener('click', function () {
       lang = b.getAttribute('data-lang');
       try { localStorage.setItem('lang', lang); } catch (e) {}
-      syncLang(); renderStatic();
+      syncLang(); renderStatic(); closeLang(true);
     });
   });
-  function syncLang() { $$('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang); }); }
+  function syncLang() {
+    $$('[data-lang]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-lang') === lang); });
+    $('#lang-cur').textContent = lang.toUpperCase();
+  }
+  var langBtn = $('#lang-btn'), langMenu = $('#lang-menu');
+  function openLang() {
+    langMenu.hidden = false; langBtn.setAttribute('aria-expanded', 'true');
+    var cur = $('[data-lang][aria-selected="true"]', langMenu); if (cur) cur.focus();
+  }
+  function closeLang(refocus) {
+    if (langMenu.hidden) return;
+    langMenu.hidden = true; langBtn.setAttribute('aria-expanded', 'false'); if (refocus) langBtn.focus();
+  }
+  langBtn.addEventListener('click', function () { if (langMenu.hidden) openLang(); else closeLang(); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#lang')) closeLang(); });
+  $('#lang').addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !langMenu.hidden) { e.stopPropagation(); closeLang(true); return; }
+    var opts = $$('[data-lang]', langMenu), i = opts.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); e.stopPropagation();
+      if (langMenu.hidden) { openLang(); return; }
+      opts[(i + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length].focus();
+    }
+  });
 
   /* ---------- map tools ---------- */
   $('#zin').addEventListener('click', function () { terrain.zoomBy(1.35); });

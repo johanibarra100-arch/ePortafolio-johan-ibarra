@@ -62,10 +62,17 @@
       <a href="#/contact"  data-route="contact"><span data-i18n="m_contact">Contact</span></a>
     </nav>
 
-    <div class="seg" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="es" aria-pressed="false">ES</button>
-      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+    <div class="lang" id="lang">
+      <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu" aria-label="Language">
+        <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.400 5.700 12 3z"/></svg>
+        <b id="lang-cur">EN</b>
+        <svg class="lang-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <ul class="lang-menu" id="lang-menu" role="listbox" aria-label="Language" hidden>
+        <li role="presentation"><button type="button" role="option" data-lang="en" data-code="EN" aria-selected="true"><span>English</span><i>EN</i></button></li>
+        <li role="presentation"><button type="button" role="option" data-lang="es" data-code="ES" aria-selected="false"><span>Español</span><i>ES</i></button></li>
+        <li role="presentation"><button type="button" role="option" data-lang="de" data-code="DE" aria-selected="false"><span>Deutsch</span><i>DE</i></button></li>
+      </ul>
     </div>
   </header>
 
