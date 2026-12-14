@@ -709,3 +709,8 @@ body[data-palette="paper"] .brand img, body[data-palette="paper"] .brand svg { f
 .lang-menu button:hover, .lang-menu button:focus-visible { background: rgba(var(--w), .1); outline: none; }
 .lang-menu button[aria-selected="true"] { background: var(--a); color: var(--on-a); }
 .lang-menu button[aria-selected="true"] i { color: var(--on-a); }
+
+.path-link { color: inherit; text-decoration: underline; text-decoration-color: var(--a); text-underline-offset: 4px; text-decoration-thickness: 2px; transition: color .15s; }
+.path-link svg { width: .62em; height: .62em; margin-left: .3em; fill: none; stroke: var(--a); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: .1em; }
+.path-link:hover { color: var(--a); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
