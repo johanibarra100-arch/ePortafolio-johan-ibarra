@@ -656,3 +656,16 @@ body[data-palette="paper"] .brand img, body[data-palette="paper"] .brand svg { f
 .stages h5 { font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: .03em; margin: 4px 0 6px; line-height: 1.15; }
 .stages p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--soft); }
 @media (max-width: 700px) { .stages { grid-template-columns: 1fr; } }
+
+/* animated wordmark: contour lines draw in, then a colour wave runs through the letters, on a loop */
+.brand-mark path { stroke-dasharray: 1; animation: brand-draw 7s var(--ease, ease) infinite; animation-delay: calc(var(--d) * .22s); }
+.brand-name .bl { display: inline-block; animation: brand-wave 7s ease-in-out infinite; animation-delay: calc(1.1s + var(--i) * 70ms); }
+@keyframes brand-draw {
+  0% { stroke-dashoffset: 1; } 14%, 86% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; }
+}
+@keyframes brand-wave {
+  0%, 22%, 100% { color: inherit; transform: translateY(0); text-shadow: none; }
+  7% { color: var(--a); transform: translateY(-3px); text-shadow: 0 0 12px var(--a); }
+  14% { color: var(--ink); transform: translateY(0); text-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) { .brand-mark path, .brand-name .bl { animation: none !important; stroke-dasharray: none; } }

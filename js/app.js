@@ -312,6 +312,16 @@
     img.src = t.photo || ('assets/talks/' + t.id + '.jpg');   // missing file => contour tile stays
   }
 
+  /* ---------- animated wordmark (top-left name) ---------- */
+  (function () {
+    var el = $('.brand-name'); if (!el || el.dataset.split) return;
+    var t = el.textContent; el.dataset.split = 1; el.innerHTML = '';
+    t.split('').forEach(function (ch, i) {
+      var s = document.createElement('span'); s.className = 'bl'; s.setAttribute('aria-hidden', 'true');
+      s.style.setProperty('--i', i); s.textContent = ch === ' ' ? '\u00a0' : ch; el.appendChild(s);
+    });
+  })();
+
   /* ---------- portrait: swipeable photo carousel ---------- */
   (function () {
     var fig = $('#portrait'), car = $('#pcar'), track = $('#pcar-track'), dots = $('#pcar-dots'), cv = $('canvas', fig);
