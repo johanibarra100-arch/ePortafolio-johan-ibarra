@@ -12,6 +12,33 @@
   <link rel="stylesheet" href="css/styles.css?v=20261215a">
 </head>
 <body data-screen="home" data-palette="night">
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain-panel top"></div><div class="curtain-panel bottom"></div>
+    <div class="curtain-center">
+      <svg class="curtain-mark" viewBox="0 0 32 32"><path pathLength="1" style="--d:0" d="M2 21c5-1 6-9 12-10s7 7 13 6" /><path pathLength="1" style="--d:1" d="M2 26c6-1 8-11 14-12s8 8 14 7" /><path pathLength="1" style="--d:2" d="M5 15c3-1 4-6 8-7s5 4 9 3" /></svg>
+      <div class="curtain-name" id="curtain-name">JOHAN IBARRA</div>
+      <div class="curtain-sub" id="curtain-sub">ePortfolio</div>
+      <div class="curtain-line"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var c = document.getElementById('curtain');
+      function split(id, step) {
+        var el = document.getElementById(id), t = el.textContent; el.textContent = '';
+        t.split('').forEach(function (ch, i) {
+          var s = document.createElement('span'); s.style.setProperty('--i', i); s.textContent = ch === ' ' ? '\u00a0' : ch; el.appendChild(s);
+        });
+      }
+      split('curtain-name'); split('curtain-sub');
+      function done() { if (c && c.parentNode) c.parentNode.removeChild(c); c = null; }
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+      function skip() { if (c) { c.classList.add('skip'); setTimeout(done, 450); } }
+      c.addEventListener('click', skip); document.addEventListener('keydown', skip, { once: true });
+      setTimeout(done, 4200);
+    })();
+  </script>
+
   <a class="skip" href="#content">Skip to content</a>
 
   <canvas id="terrain" aria-hidden="true"></canvas>

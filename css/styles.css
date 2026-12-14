@@ -669,3 +669,28 @@ body[data-palette="paper"] .brand img, body[data-palette="paper"] .brand svg { f
   14% { color: var(--ink); transform: translateY(0); text-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) { .brand-mark path, .brand-name .bl { animation: none !important; stroke-dasharray: none; } }
+
+/* ---------- loading curtain ---------- */
+.curtain { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden; }
+.curtain-panel { position: absolute; left: 0; right: 0; height: 50.2%; background: var(--bg); }
+.curtain-panel.top { top: 0; animation: curtain-up .95s cubic-bezier(.76, 0, .24, 1) 2.55s both; }
+.curtain-panel.bottom { bottom: 0; animation: curtain-down .95s cubic-bezier(.76, 0, .24, 1) 2.55s both; }
+.curtain-panel::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 46px, rgba(var(--w), .035) 46px 47px); }
+.curtain-center { position: relative; z-index: 1; display: grid; justify-items: center; gap: 14px; text-align: center; animation: curtain-fade .45s ease 2.4s both; }
+.curtain-mark { width: 64px; height: 64px; fill: none; stroke: var(--a); stroke-width: 1.6; stroke-linecap: round; }
+.curtain-mark path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: curtain-draw 1s ease forwards; animation-delay: calc(.1s + var(--d) * .2s); }
+.curtain-name { font-weight: 800; font-size: clamp(20px, 5.4vw, 40px); letter-spacing: .3em; margin-right: -.3em; display: flex; overflow: hidden; padding: 4px 0; }
+.curtain-name span { display: inline-block; transform: translateY(110%); animation: curtain-rise .6s cubic-bezier(.2, .8, .2, 1) forwards, brand-wave 1.6s ease-in-out forwards; animation-delay: calc(.5s + var(--i) * 55ms), calc(1.25s + var(--i) * 45ms); }
+.curtain-sub { font-family: var(--aux); font-weight: 500; font-size: clamp(14px, 3.2vw, 20px); letter-spacing: .08em; color: var(--a); display: flex; }
+.curtain-sub span { display: inline-block; opacity: 0; transform: translateY(8px); filter: blur(4px); animation: curtain-in .5s ease forwards; animation-delay: calc(1.5s + var(--i) * 60ms); }
+.curtain-line { width: min(300px, 60vw); height: 2px; background: var(--a); transform: scaleX(0); transform-origin: left; animation: curtain-line 1.5s cubic-bezier(.65, 0, .35, 1) .9s forwards; }
+@keyframes curtain-draw { to { stroke-dashoffset: 0; } }
+@keyframes curtain-rise { to { transform: translateY(0); } }
+@keyframes curtain-in { to { opacity: 1; transform: none; filter: none; } }
+@keyframes curtain-line { to { transform: scaleX(1); } }
+@keyframes curtain-fade { to { opacity: 0; } }
+@keyframes curtain-up { to { transform: translateY(-101%); } }
+@keyframes curtain-down { to { transform: translateY(101%); } }
+.curtain.skip { opacity: 0; transition: opacity .4s; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .curtain { display: none; } }
+.brand-name { white-space: nowrap; } .brand { white-space: nowrap; }
