@@ -630,3 +630,29 @@ body[data-palette="paper"] .brand img, body[data-palette="paper"] .brand svg { f
   .screen-body { padding-bottom: 130px; }
 }
 @media (max-width: 900px) { #projects .filters { flex: 0 0 auto; min-height: 44px; } }
+
+/* portrait carousel (Instagram-style swipe, 3 photos) */
+.pcar { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 22px 100%, 0 calc(100% - 22px)); background: var(--bg); outline-offset: 4px; }
+.pcar[hidden] { display: none; }
+.pcar-track { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.pcar-track::-webkit-scrollbar { display: none; }
+.portrait .pcar-track img { position: static; flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; scroll-snap-stop: always; clip-path: none; display: block; }
+.pcar-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; opacity: 0; transition: opacity .2s, background .15s; }
+.pcar-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pcar-btn.prev { left: 10px; } .pcar-btn.next { right: 10px; }
+.pcar:hover .pcar-btn, .pcar:focus-within .pcar-btn { opacity: 1; }
+.pcar-btn:hover { background: var(--a); color: var(--on-a); }
+.pcar-btn[hidden], .pcar-dots[hidden] { display: none; }
+.pcar-dots { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 7px; pointer-events: none; }
+.pcar-dots button { pointer-events: auto; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.5); box-shadow: 0 0 0 1px rgba(0,0,0,.25); transition: background .2s, transform .2s; }
+.pcar-dots button[aria-current="true"] { background: #fff; transform: scale(1.3); }
+@media (hover: none) { .pcar-btn { display: none; } }
+
+/* programme stages (details dialog) */
+.stages { list-style: none; padding: 0; margin: 0 0 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.stages li { display: flex; gap: 16px; align-items: flex-start; padding: 16px; border: 1px solid var(--line); border-top: 3px solid var(--a); background: rgba(var(--w), .03); }
+.stages .org-logo { flex: none; height: 46px; width: auto; max-width: 96px; object-fit: contain; }
+.stages .when { font-family: var(--aux); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--a); }
+.stages h5 { font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: .03em; margin: 4px 0 6px; line-height: 1.15; }
+.stages p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--soft); }
+@media (max-width: 700px) { .stages { grid-template-columns: 1fr; } }

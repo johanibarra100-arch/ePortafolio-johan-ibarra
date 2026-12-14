@@ -24,7 +24,7 @@
       poster: 'Poster', talk: 'Talk', workshop: 'Workshop', open: 'View post',
       skip: 'Skip to content',
       launch: 'Launch live', live: 'live demo', open_tab: 'Open in new tab', loading: 'Loading… if nothing appears, open it in a new tab.',
-      sec_path: 'Path', d_more: 'See details', shelf_hint: '← → browse · ↑ ↓ change category · Enter launch', d_miles: 'Milestones', d_events: 'Events held', m_open: 'Open the project', m_enlarge: 'Enlarge', d_courses: 'courses', sec_honours: 'Honours & awards', sec_reflect: 'Reflection', sec_funding: 'Funding, partners & credits', fund_short: 'Co-funded by the European Union · Erasmus Mundus CDE', g_short: 'Short-term goal', g_long: 'Long-term goal', f_partners: 'Consortium partners', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
+      sec_path: 'Path', d_more: 'See details', shelf_hint: '← → browse · ↑ ↓ change category · Enter launch', d_miles: 'Milestones', d_path: 'Study path', d_events: 'Events held', m_open: 'Open the project', m_enlarge: 'Enlarge', d_courses: 'courses', sec_honours: 'Honours & awards', sec_reflect: 'Reflection', sec_funding: 'Funding, partners & credits', fund_short: 'Co-funded by the European Union · Erasmus Mundus CDE', g_short: 'Short-term goal', g_long: 'Long-term goal', f_partners: 'Consortium partners', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
       sec_target: 'Career target', keywords: 'Keywords', sec_skills: 'Skills map',
       sk_know: 'Knowledge', sk_tech: 'Technical skills', sk_trans: 'Transversal skills', cv_dl: 'Download CV',
       f_title: 'Send me a message', f_name: 'Name', f_email: 'Email', f_msg: 'Message', f_send: 'Send message', f_sending: 'Sending…',
@@ -44,7 +44,7 @@
       poster: 'Póster', talk: 'Charla', workshop: 'Taller', open: 'Ver publicación',
       skip: 'Ir al contenido',
       launch: 'Ver en vivo', live: 'demo en vivo', open_tab: 'Abrir en pestaña nueva', loading: 'Cargando… si no aparece nada, ábrelo en una pestaña nueva.',
-      sec_path: 'Trayectoria', d_more: 'Ver detalle', shelf_hint: '← → explorar · ↑ ↓ cambiar categoría · Enter abrir', d_miles: 'Hitos', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', m_enlarge: 'Ampliar', d_courses: 'cursos', sec_honours: 'Reconocimientos', sec_reflect: 'Reflexión', sec_funding: 'Financiación, socios y créditos', fund_short: 'Cofinanciado por la Unión Europea · Erasmus Mundus CDE', g_short: 'Meta a corto plazo', g_long: 'Meta a largo plazo', f_partners: 'Socios del consorcio', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
+      sec_path: 'Trayectoria', d_more: 'Ver detalle', shelf_hint: '← → explorar · ↑ ↓ cambiar categoría · Enter abrir', d_miles: 'Hitos', d_path: 'Ruta de estudio', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', m_enlarge: 'Ampliar', d_courses: 'cursos', sec_honours: 'Reconocimientos', sec_reflect: 'Reflexión', sec_funding: 'Financiación, socios y créditos', fund_short: 'Cofinanciado por la Unión Europea · Erasmus Mundus CDE', g_short: 'Meta a corto plazo', g_long: 'Meta a largo plazo', f_partners: 'Socios del consorcio', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
       sec_target: 'Objetivo profesional', keywords: 'Palabras clave', sec_skills: 'Mapa de habilidades',
       sk_know: 'Conocimientos', sk_tech: 'Habilidades técnicas', sk_trans: 'Habilidades transversales', cv_dl: 'Descargar CV',
       f_title: 'Envíame un mensaje', f_name: 'Nombre', f_email: 'Correo', f_msg: 'Mensaje', f_send: 'Enviar mensaje', f_sending: 'Enviando…',
@@ -80,6 +80,7 @@
   /* ---------- terrain ---------- */
   var terrain = Terrain.init(document.getElementById('terrain'), { seed: 21, palette: 'night' });
   var thumbs = [];      // card thumbnails (rebuilt on re-render)
+  var portraitAlt = function () {};
   var persist = [];     // portrait / talk-photo fallbacks (kept)
 
   /* ---------- rendering ---------- */
@@ -90,7 +91,7 @@
     $$('[data-i18n]').forEach(function (el) { el.textContent = T(el.getAttribute('data-i18n')); });
     document.documentElement.lang = lang;
     $('.skip').textContent = T('skip');
-    $('#portrait-img').alt = T('portrait_alt');
+    portraitAlt();
 
     $('#tagline').innerHTML = D.tagline[lang].map(esc).join('<span class="sep" aria-hidden="true"></span>');
 
@@ -206,7 +207,7 @@
   }
 
   /* institution logos: drop assets/logos/<key>.svg (or .png); items without a file simply show no logo */
-  var LOGOS = [[/happyrobot/i, 'happyrobot'], [/esri/i, 'esri'], [/andes/i, 'uniandes'], [/salzburg/i, 'salzburg'], [/toronto/i, 'toronto'], [/esap/i, 'esap'], [/eage/i, 'eage'], [/aapg/i, 'aapg'], [/alcald|mayor/i, 'bogota']];
+  var LOGOS = [[/happyrobot/i, 'happyrobot'], [/esri/i, 'esri'], [/andes/i, 'uniandes'], [/salzburg/i, 'salzburg'], [/bretagne|\\bubs\\b/i, 'ubs'], [/toronto/i, 'toronto'], [/esap/i, 'esap'], [/eage/i, 'eage'], [/aapg/i, 'aapg'], [/alcald|mayor/i, 'bogota']];
   // Remote logo URLs (same hotlinked images the old Esri-hosted portfolio used).
   // Order: local assets/logos/<key>.svg -> .png -> remote URL -> remove.
   var LOGO_URL = {
@@ -227,6 +228,9 @@
     else img.remove();
   }
   window.logoErr = logoErr;
+  function logoImg(k) {
+    return '<img class="org-logo" data-k="' + k + '" src="assets/logos/' + k + '.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="logoErr(this)">';
+  }
   function logoFor(org) {
     var s = L(org) || '';
     for (var i = 0; i < LOGOS.length; i++) if (LOGOS[i][0].test(s)) {
@@ -308,13 +312,41 @@
     img.src = t.photo || ('assets/talks/' + t.id + '.jpg');   // missing file => contour tile stays
   }
 
-  /* ---------- portrait ---------- */
+  /* ---------- portrait: swipeable photo carousel ---------- */
   (function () {
-    var fig = $('#portrait'), img = $('#portrait-img'), cv = $('canvas', fig);
+    var fig = $('#portrait'), car = $('#pcar'), track = $('#pcar-track'), dots = $('#pcar-dots'), cv = $('canvas', fig);
+    var prev = $('#pcar-prev'), next = $('#pcar-next'), idx = 0;
     var th = Terrain.thumb(cv, 11, palName); persist.push(th);
     requestAnimationFrame(function () { th.redraw(); });
-    img.addEventListener('load', function () { img.hidden = false; fig.classList.add('has-photo'); });
-    if (D.portrait) img.src = D.portrait;
+    var srcs = D.portraits || ['assets/johan-1.jpg', 'assets/johan-2.jpg', 'assets/johan-3.jpg'];
+    function slides() { return Array.prototype.slice.call(track.children); }
+    function sync() {
+      var n = slides().length;
+      car.hidden = n === 0; fig.classList.toggle('has-photo', n > 0);
+      prev.hidden = next.hidden = dots.hidden = n < 2;
+      dots.innerHTML = '';
+      for (var k = 0; k < n; k++) (function (k) {
+        var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', (k + 1) + ' / ' + n);
+        d.setAttribute('aria-current', k === idx); d.addEventListener('click', function () { go(k); }); dots.appendChild(d);
+      })(k);
+      portraitAlt();
+    }
+    function go(k) { var n = slides().length; if (!n) return; k = (k + n) % n; track.scrollTo({ left: k * track.clientWidth, behavior: 'smooth' }); }
+    portraitAlt = function () { var s = slides(); s.forEach(function (im, k) { im.alt = T('portrait_alt') + (s.length > 1 ? ' (' + (k + 1) + '/' + s.length + ')' : ''); }); };
+    srcs.forEach(function (src) {
+      var im = new Image(); im.decoding = 'async'; im.draggable = false;
+      im.onload = sync; im.onerror = function () { im.remove(); sync(); };
+      track.appendChild(im); im.src = src;
+    });
+    track.addEventListener('scroll', function () {
+      var k = Math.round(track.scrollLeft / (track.clientWidth || 1));
+      if (k !== idx) { idx = k; $$('button', dots).forEach(function (d, i) { d.setAttribute('aria-current', i === idx); }); }
+    }, { passive: true });
+    prev.addEventListener('click', function () { go(idx - 1); });
+    next.addEventListener('click', function () { go(idx + 1); });
+    car.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+    });
   })();
 
   /* ---------- router + PES-style menu ---------- */
@@ -439,8 +471,13 @@
         return '<section><h4>' + esc(c.t) + ' <i>' + c.items.length + '</i></h4><ul>' + c.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></section>';
       }).join('') + '</div>';
     }
+    if (x.stages && x.stages.length) {
+      h += '<p class="label">' + esc(T('d_path')) + '</p><ol class="stages">' + x.stages.map(function (s) {
+        return '<li>' + logoImg(s.logo) + '<div><span class="when">' + esc(L(s.when)) + '</span><h5>' + esc(L(s.title)) + '</h5><p>' + esc(L(s.text)) + '</p></div></li>';
+      }).join('') + '</ol>';
+    }
     if (x.milestones && x.milestones.length) {
-      h += '<p class="label">' + esc(T('d_miles')) + '</p><ul class="miles">' + x.milestones.map(function (m) {
+      h += '<p class="label">' + esc(x.milesLabel ? L(x.milesLabel) : T('d_miles')) + '</p><ul class="miles">' + x.milestones.map(function (m) {
         return '<li><h5>' + esc(L(m.title)) + '</h5><p>' + esc(L(m.text)) + '</p></li>';
       }).join('') + '</ul>';
     }

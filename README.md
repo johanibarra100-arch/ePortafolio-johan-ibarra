@@ -64,3 +64,16 @@ El alemán vive en `js/de.js`: `DE` mapea cada texto en inglés de `js/data.js` 
 
 ## Logos de instituciones
 Guarda los logos en `assets/logos/` como `.svg` (o `.png`) con estos nombres: `esri`, `uniandes`, `happyrobot`, `salzburg`, `toronto`, `esap`, `eage`, `aapg`, `bogota`. Aparecen junto a cada experiencia/estudio/reconocimiento cuya institución coincide (ver `LOGOS` en `js/app.js`); si no hay archivo local, se usa la URL externa del portafolio viejo (`LOGO_URL` en `js/app.js`; Salzburg no tiene URL, súbelo como archivo). Orden: `.svg` → `.png` → URL remota → nada. Las URLs de Google (gstatic) pueden caducar; guardar copias locales es lo más estable.
+
+
+## Imágenes: dónde van y cómo se llaman
+
+Todas en `assets/` (sube los archivos a GitHub con la misma ruta; si falta alguno, el sitio muestra un recuadro de curvas de nivel o simplemente lo omite).
+
+| Qué | Ruta y nombre |
+|---|---|
+| Retrato (carrusel de 3 fotos, en orden) | `assets/johan-1.jpg`, `assets/johan-2.jpg`, `assets/johan-3.jpg` (vertical 4:5, ~1200×1500 px) |
+| Fotos de charlas | `assets/talks/<id>.jpg` con id = `xix-congreso-geologia`, `planeta-esri-barranquilla`, `xvi-semana-tecnica`, `planeta-esri-bogota`, `cue-esri-colombia`, `eage-get-2024`, `energetic-transition-week` |
+| Mapas de la galería | `assets/maps/<id>.jpg` (ids en `maps` de `js/data.js`) |
+| Fotos de eventos SINERGIA / representación | `assets/sinergia/<nombre>.jpg`; luego añade `photo: 'assets/sinergia/<nombre>.jpg'` al evento en `js/data.js` |
+| Logos de instituciones | `assets/logos/<clave>.svg` o `.png` con clave = `salzburg`, `ubs`, `uniandes`, `esri`, `toronto`, `esap`, `eage`, `aapg`, `bogota`, `happyrobot` |

@@ -60,7 +60,7 @@
         { when: b('Aug – Oct 2022', 'Ago – Oct 2022'), title: b('Academic Ambassador (Scouting Program)', 'Embajador académico (Programa Scouting)'), org: 'Universidad de los Andes', text: b('', '') }
       ],
       education: [
-        { when: b('Now', 'Ahora'), title: b('Copernicus Master in Digital Earth — GeoData Science track', 'Copernicus Master in Digital Earth — especialidad GeoData Science'), org: b('University of Salzburg · Erasmus Mundus', 'Universidad de Salzburgo · Erasmus Mundus'),
+        { detail: 'cde', when: b('2026 – 2028', '2026 – 2028'), title: b('Copernicus Master in Digital Earth — GeoData Science track', 'Copernicus Master in Digital Earth — especialidad GeoData Science'), org: b('University of Salzburg · Université Bretagne Sud · Erasmus Mundus', 'Universidad de Salzburgo · Université Bretagne Sud · Erasmus Mundus'),
           text: b('Geoinformatics, Earth observation and data science with an AI focus.', 'Geoinformática, observación de la Tierra y ciencia de datos con enfoque en IA.') },
         { when: b('2020 – 2025', '2020 – 2025'), title: b('BSc Geosciences', 'Geociencias (BSc)'), org: 'Universidad de los Andes · EQF 6',
           text: b('Thesis on remote sensing and machine learning for soil organic carbon. Minors in Geography, Bioinformatics, Digital Narratives and Scientific Narrative.', 'Tesis sobre percepción remota y machine learning para carbono orgánico del suelo. Minors en Geografía, Bioinformática, Narrativas Digitales y Narrativa Científica.') },
@@ -75,7 +75,7 @@
           text: b('Led the chapter and its initiatives.', 'Lideré el capítulo y sus iniciativas.') },
         { when: b('2023', '2023'), title: b('Research group leader, SINERGIA SEISMOS', 'Líder del semillero SINERGIA SEISMOS'), org: 'Universidad de los Andes', text: b('Seismology research group (crustal structure with receiver functions and passive seismics).', 'Semillero de investigación en sismología (estructura cortical con funciones del receptor y sísmica pasiva).') },
         { when: b('2023', '2023'), title: b('Research group leader, Source-to-Sink Project', 'Líder del semillero Source-to-Sink'), org: 'Universidad de los Andes', text: b('', '') },
-        { detail: 'studentrep', when: b('2023', '2023'), title: b('Student representative', 'Representante estudiantil'), org: b('Department of Geosciences', 'Departamento de Geociencias'), text: b('', '') },
+        { detail: 'studentrep', when: b('2023', '2023'), title: b('Student representative', 'Representante estudiantil'), org: b('Department of Geosciences · Universidad de los Andes', 'Departamento de Geociencias · Universidad de los Andes'), text: b('', '') },
         { when: b('2022', '2022'), title: b('Youth leader', 'Líder juvenil'), org: 'Programa Transforma e Impacta (Bogotá)', text: b('', '') }
       ]
     },
@@ -131,6 +131,23 @@
           { when: b('24 Feb 2024', '24 Feb 2024'), title: b('The geology of “Journey to the Center of the Earth” (Jules Verne)', 'Geología de “Viaje al centro de la Tierra” (Julio Verne)'), text: b('Talk and film', 'Charla y cine') }
         ],
         gallery: []   // e.g. { src: 'assets/sinergia/evento-1.jpg', caption: b('…', '…') }
+      },
+      cde: {
+        title: b('Copernicus Master in Digital Earth', 'Copernicus Master in Digital Earth'),
+        intro: b('A two-year, full-time Erasmus Mundus Joint Master (4 semesters, 120 ECTS, double degree) in Earth observation and geoinformatics. It prepares people to translate Copernicus satellite services and geospatial data into management decisions, within a broader Digital Earth vision, through shared foundations in year one, a specialisation in year two and a joint Master’s thesis.',
+                 'Un máster conjunto Erasmus Mundus de dos años y dedicación completa (4 semestres, 120 ECTS, doble titulación) en observación de la Tierra y geoinformática. Prepara para traducir los servicios satelitales de Copernicus y los datos geoespaciales en decisiones de gestión, dentro de una visión más amplia de Tierra Digital, con bases comunes en el primer año, una especialización en el segundo y una tesis de máster conjunta.'),
+        stages: [
+          { logo: 'salzburg', when: b('2026 · Year 1', '2026 · Año 1'), title: b('University of Salzburg (Austria)', 'Universidad de Salzburgo (Austria)'), text: b('Foundations in Earth observation and geoinformatics, shared by the whole cohort.', 'Bases en observación de la Tierra y geoinformática, comunes a toda la cohorte.') },
+          { logo: 'ubs', when: b('2027 · Year 2', '2027 · Año 2'), title: b('Université Bretagne Sud (France)', 'Université Bretagne Sud (Francia)'), text: b('GeoData Science specialisation with an AI focus, leading to the joint Master’s thesis.', 'Especialización en GeoData Science con enfoque en IA, que conduce a la tesis de máster conjunta.') }
+        ],
+        milesLabel: b('What it is about', 'De qué trata'),
+        milestones: [
+          { title: b('Earth observation and Copernicus', 'Observación de la Tierra y Copernicus'), text: b('Satellite data and the European Copernicus services as the basis for monitoring the planet.', 'Datos satelitales y servicios europeos Copernicus como base para monitorear el planeta.') },
+          { title: b('Geoinformatics', 'Geoinformática'), text: b('Spatial analysis, GIS and geospatial data management applied to real problems.', 'Análisis espacial, SIG y gestión de datos geoespaciales aplicados a problemas reales.') },
+          { title: b('GeoData Science (my track)', 'GeoData Science (mi especialización)'), text: b('Machine learning and AI applied to geospatial data to extract knowledge from Earth observation at scale.', 'Machine learning e IA aplicados a datos geoespaciales para extraer conocimiento de la observación de la Tierra a gran escala.') },
+          { title: b('From data to decisions', 'De los datos a las decisiones'), text: b('Interpreting results in a decision-support context, not only producing maps and models.', 'Interpretar resultados en un contexto de apoyo a la decisión, no solo producir mapas y modelos.') },
+          { title: b('International and interdisciplinary', 'Internacional e interdisciplinario'), text: b('A cohort from many countries and backgrounds, with mobility between partner universities. The alternative second-year track is GeoVisualisation at Palacký University Olomouc.', 'Una cohorte de muchos países y perfiles, con movilidad entre universidades socias. La otra especialización del segundo año es GeoVisualisation en la Palacký University Olomouc.') }
+        ]
       },
       studentrep: {
         title: b('Student representative', 'Representante estudiantil'),
