@@ -220,7 +220,13 @@
     bogota: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgkQ5KljgTPOxCnmMcA33Tqz-QmXOGr6cblw&s',
     happyrobot: 'https://www.happyrobot.ai/images/redesign/brand/happyrobot-logo-still.webp'
   };
+  var HR_LOOP = 'https://www.happyrobot.ai/images/redesign/brand/happyrobot-logo-loop.webp';
   function logoErr(img) {
+    if (img.dataset.pic) {                       // animated wordmark: loop -> still -> remove
+      var s = img.parentNode && img.parentNode.querySelector('source');
+      if (s) { s.remove(); img.src = LOGO_URL[img.dataset.k]; } else img.remove();
+      return;
+    }
     var st = +img.dataset.t || 0, key = img.dataset.k;
     img.dataset.t = st + 1;
     if (st === 0) img.src = 'assets/logos/' + key + '.png';
@@ -229,13 +235,15 @@
   }
   window.logoErr = logoErr;
   function logoImg(k) {
+    if (k === 'happyrobot') {                    // same animated wordmark as happyrobot.ai (static for reduced motion)
+      return '<picture class="wordmark"><source media="(prefers-reduced-motion: no-preference)" srcset="' + HR_LOOP + '"><img class="org-logo wordmark" data-k="happyrobot" data-pic="1" src="' + LOGO_URL.happyrobot + '" width="1668" height="272" alt="" decoding="async" referrerpolicy="no-referrer" onerror="logoErr(this)"></picture>';
+    }
     return '<img class="org-logo" data-k="' + k + '" src="assets/logos/' + k + '.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="logoErr(this)">';
   }
   function logoFor(org) {
     var s = L(org) || '';
     for (var i = 0; i < LOGOS.length; i++) if (LOGOS[i][0].test(s)) {
-      var k = LOGOS[i][1];
-      return '<img class="org-logo" data-k="' + k + '" src="assets/logos/' + k + '.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="logoErr(this)">';
+      return logoImg(LOGOS[i][1]);
     }
     return '';
   }

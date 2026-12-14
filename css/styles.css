@@ -656,3 +656,6 @@ body[data-palette="paper"] .brand img, body[data-palette="paper"] .brand svg { f
 .stages h5 { font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: .03em; margin: 4px 0 6px; line-height: 1.15; }
 .stages p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--soft); }
 @media (max-width: 700px) { .stages { grid-template-columns: 1fr; } }
+
+.path-item .org-logo.wordmark { height: 26px; width: auto; max-width: 170px; }
+.path-item picture.wordmark { display: block; }
