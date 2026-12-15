@@ -412,7 +412,8 @@
       blurb: {
         en: 'Transforming historical maps into digital cartography using only ArcGIS tools — preserving and georeferencing historic maps so they can feed new spatial analyses and interactive platforms. I also delivered a workshop on digitalizing and georeferencing historic maps and integrating them into modern spatial databases.',
         es: 'Transformación de mapas históricos en cartografía digital usando únicamente herramientas de ArcGIS: preservar y georreferenciar mapas antiguos para alimentar nuevos análisis espaciales y plataformas interactivas. También dicté un taller sobre digitalización y georreferenciación de mapas históricos e integración en bases de datos espaciales modernas.'
-      }
+      },
+      embed: { url: 'https://geoapps.esri.co/portal/apps/experiencebuilder/experience/?id=dda35b2d11fd49e28058bbd026be85d4', title: 'Nara Fuentes – Historic Cartography' }
     },
     {
       id: 'rio-san-francisco', tag: 'out', year: '2024',
