@@ -460,7 +460,9 @@
       link: { url: 'https://open.spotify.com/show/3N7Cjv4DAF8ht6m9iAs9BT?si=4c85d22de96840c4&nd=1&dlsi=9274c22c29d74245', label: { en: 'Listen on Spotify', es: 'Escuchar en Spotify' } }
     },
     {
-      id: 'balanze', tag: 'dev', year: '', dev: true,
+      id: 'balanze', tag: 'dev', year: '2026', dev: true,
+      authors: b("Solo project, built with Claude Code.", "Proyecto individual, desarrollado con Claude Code."),
+      reflect: b("Generative AI has great potential for developing this kind of tool, yet the creativity of the prompts and the testing remain essential to produce a quality product.", "La IA generativa tiene un gran potencial en el desarrollo de este tipo de herramientas; aun así, la creatividad de los prompts y las pruebas siguen siendo esenciales para generar un producto de calidad."),
       title: { en: 'Balanze', es: 'Balanze' },
       venue: { en: '', es: '' },
       blurb: {
