@@ -85,23 +85,23 @@
 
     /* Map gallery: drop images in assets/maps/<id>.jpg (or set `src`). Missing images show a contour tile. */
     maps: [
-      { id: 'hidrogeno-ginebra', title: b('White hydrogen: priority areas, Ginebra Ophiolitic Complex', 'Hidrógeno blanco: áreas prioritarias, Complejo Ofiolítico de Ginebra'), tool: 'ArcGIS Pro · Sentinel-2', embed: 'https://geoapps.esri.co/portal/apps/experiencebuilder/experience/?id=f00254a8f002402794f4eca0d28c96cb',
+      { id: 'hidrogeno-ginebra', project: 'ginebra-hidrogeno', title: b('White hydrogen: priority areas, Ginebra Ophiolitic Complex', 'Hidrógeno blanco: áreas prioritarias, Complejo Ofiolítico de Ginebra'), tool: 'ArcGIS Pro · Sentinel-2', embed: 'https://geoapps.esri.co/portal/apps/experiencebuilder/experience/?id=f00254a8f002402794f4eca0d28c96cb',
         text: b('Vegetation indices and structural lineaments from DEM and hillshade to flag disturbed soils.', 'Índices de vegetación y lineamientos estructurales a partir de DEM y sombreado para señalar suelos alterados.'), link: 'https://geoapps.esri.co/portal/apps/storymaps/stories/a8d1235af2ce41c7a073a6324b96a4cf' },
-      { id: 'soc-dona-juana', title: b('Soil organic carbon, Doña Juana Volcanic Complex', 'Carbono orgánico del suelo, Complejo Volcánico Doña Juana'), tool: 'Python · Remote Sensing',
+      { id: 'soc-dona-juana', project: 'soc-dona-juana', title: b('Soil organic carbon, Doña Juana Volcanic Complex', 'Carbono orgánico del suelo, Complejo Volcánico Doña Juana'), tool: 'Python · Remote Sensing',
         slides: [
           { src: 'assets/sig/soc-1.jpg', w: 1673, h: 974, cap: b("Predicted soil organic carbon, 2022 (SOC_Predictions_2022)", "Carbono orgánico del suelo predicho, 2022 (SOC_Predictions_2022)") },
           { src: 'assets/sig/soc-2.jpg', w: 1673, h: 974, cap: b("Predicted soil organic carbon, 2024 (SOC_Predictions_2024)", "Carbono orgánico del suelo predicho, 2024 (SOC_Predictions_2024)") },
           { src: 'assets/sig/soc-3.jpg', w: 1624, h: 974, cap: b("Change in soil organic carbon, 2022–2024 (clouds masked)", "Cambio del carbono orgánico del suelo, 2022–2024 (nubes enmascaradas)") }],
         text: b('Machine-learning prediction of SOC from vegetation indices and a DEM.', 'Predicción de COS con machine learning a partir de índices de vegetación y un DEM.'), link: 'https://repositorio.uniandes.edu.co/entities/publication/55386fa2-6e2c-45a9-a184-c25669739efc' },
-      { id: 'delfos-dashboard', title: b('Delfos: spatial analysis of high-impact crime', 'Delfos: análisis espacial de delitos de alto impacto'), tool: 'ArcGIS Dashboards', embed: 'https://uecinvestigacion.maps.arcgis.com/apps/dashboards/52a646ef2a524cf89ffb58f5d2d37728',
+      { id: 'delfos-dashboard', project: 'delfos', title: b('Delfos: spatial analysis of high-impact crime', 'Delfos: análisis espacial de delitos de alto impacto'), tool: 'ArcGIS Dashboards', embed: 'https://uecinvestigacion.maps.arcgis.com/apps/dashboards/52a646ef2a524cf89ffb58f5d2d37728',
         text: b('Dashboard of National Police data on homicides and other high-impact crimes.', 'Tablero con datos de la Policía Nacional sobre homicidios y otros delitos de alto impacto.'), link: 'https://uecinvestigacion.maps.arcgis.com/apps/dashboards/52a646ef2a524cf89ffb58f5d2d37728' },
-      { id: 'experience-builder-ai', title: b('ArcGIS Experience Builder for Developers: Creating AI Widgets', 'ArcGIS Experience Builder for Developers: creación de widgets con IA'), tool: 'Experience Builder · Gemini AI', embed: 'https://geoapps.esri.co/GeminiAI/',
+      { id: 'experience-builder-ai', project: 'experience-builder-ai', title: b('ArcGIS Experience Builder for Developers: Creating AI Widgets', 'ArcGIS Experience Builder for Developers: creación de widgets con IA'), tool: 'Experience Builder · Gemini AI', embed: 'https://geoapps.esri.co/GeminiAI/',
         text: b('Custom Experience Builder widgets that bring generative AI into a web GIS app.', 'Widgets personalizados de Experience Builder que llevan la IA generativa a una aplicación web SIG.'), link: 'https://geoapps.esri.co/GeminiAI/' },
       { id: 'bogota-crime', title: b("The Bogotá Crime Spatial Analysis", "Análisis espacial del crimen en Bogotá"), tool: 'ArcGIS StoryMaps', embed: 'https://geoapps.esri.co/portal/apps/storymaps/stories/1b6c032b85714619aa25b7297cd21a39',
         text: b("Is theft in Bogotá an isolated event, or does it follow spatial patterns?", "¿Es el hurto en Bogotá un hecho aislado o tiene patrones espaciales?"), link: 'https://geoapps.esri.co/portal/apps/storymaps/stories/1b6c032b85714619aa25b7297cd21a39' },
       { id: 'dia-mundial-agua', title: b("World Water Day: Water for Peace", "Día Mundial del Agua: agua para la paz"), tool: 'ArcGIS StoryMaps', embed: 'https://geoapps.esri.co/portal/apps/storymaps/stories/7fcf58365c0f41a48f23076db940c2c2',
         text: b("A story map for World Water Day on water as a path to peace.", "Un story map para el Día Mundial del Agua sobre el agua como camino hacia la paz."), link: 'https://geoapps.esri.co/portal/apps/storymaps/stories/7fcf58365c0f41a48f23076db940c2c2' },
-      { id: 'cartografia-historico-digital', title: b("Historic/digital cartography of Colombia, Ecuador and Panama", "Cartografía histórico/digital de Colombia, Ecuador y Panamá"), tool: 'ArcGIS StoryMaps', embed: 'https://geoapps.esri.co/portal/apps/storymaps/stories/4771487372e843f0842f4c7e57098512',
+      { id: 'cartografia-historico-digital', project: 'nara-fuentes', title: b("Historic/digital cartography of Colombia, Ecuador and Panama", "Cartografía histórico/digital de Colombia, Ecuador y Panamá"), tool: 'ArcGIS StoryMaps', embed: 'https://geoapps.esri.co/portal/apps/storymaps/stories/4771487372e843f0842f4c7e57098512',
         text: b("Past and present of a fascinating craft.", "Pasado y presente de un oficio fascinante."), link: 'https://geoapps.esri.co/portal/apps/storymaps/stories/4771487372e843f0842f4c7e57098512' },
     ],
 
@@ -475,7 +475,7 @@
   /* kind: poster | talk | workshop */
   talks: [
     {
-      id: 'xix-congreso-geologia',
+      id: 'xix-congreso-geologia', project: 'rio-san-francisco',
       text: { en: 'I took part in the XIX Colombian Geology Congress with the first pedagogical workshop “Art and Geodiversity” and a poster on the San Francisco River hidden beneath Bogotá, developed with the Source to Sink research group. I also joined the ACGGP student leaders’ meeting and volunteered at the event, thanks to the Colombian Geological Society.', es: 'Participé en el XIX Congreso Colombiano de Geología con el primer taller pedagógico “Arte y Geodiversidad” y un póster sobre el río San Francisco que se esconde bajo Bogotá, desarrollado con el semillero Source to Sink. También asistí a la reunión de líderes de la ACGGP y fui voluntario del evento, gracias a la Sociedad Colombiana de Geología.' },
       event: { en: 'XIX Congreso Colombiano de Geología', es: 'XIX Congreso Colombiano de Geología' },
       items: [
@@ -495,7 +495,7 @@
       link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_planetaesri-arcgis-cambioclimatico-activity-7184978977688555521-M1En'
     },
     {
-      id: 'xvi-semana-tecnica',
+      id: 'xvi-semana-tecnica', project: 'espesor-cortical',
       text: { en: 'Poster from the SEISMOS research group of the SINERGIA student chapter at Uniandes: estimating crustal thickness from teleseismic events using Python and GIS tools.', es: 'Póster del semillero SEISMOS del capítulo estudiantil SINERGIA de la Uniandes: estimación del espesor cortical a partir de telesismos con Python y herramientas SIG.' },
       event: { en: 'XVI Semana Técnica de Geología, Geociencias e Ingeniería Geológica', es: 'XVI Semana Técnica de Geología, Geociencias e Ingeniería Geológica' },
       items: [
@@ -504,7 +504,7 @@
       link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_un-poco-de-mi-participaci%C3%B3n-en-la-xvi-semana-activity-7233830444079722497-VcXc'
     },
     {
-      id: 'planeta-esri-bogota',
+      id: 'planeta-esri-bogota', project: 'espesor-cortical',
       text: { en: 'With GeoGeeks, I used seismological analysis and teleseismic data to build a 3D model of the crust along the Colombian Andes in ArcGIS.', es: 'Con GeoGeeks usé análisis sismológico y datos telesísmicos para construir en ArcGIS un modelo 3D de la corteza a lo largo de los Andes colombianos.' },
       event: { en: 'Planeta Esri Bogotá', es: 'Planeta Esri Bogotá' },
       items: [
@@ -513,7 +513,7 @@
       link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_planetaesri-activity-7249990887424819200-6a60'
     },
     {
-      id: 'cue-esri-colombia',
+      id: 'cue-esri-colombia', project: 'experience-builder-ai',
       text: { en: 'With Christian Yesid Galindo Cano, I showed a Gemini-powered widget for ArcGIS Experience Builder that lets people query a map of earthquake information in natural language, making it easier for non-map-savvy users. GeoGeeks also ran the “teatrino” at the event.', es: 'Junto a Christian Yesid Galindo Cano presenté un widget con Gemini para ArcGIS Experience Builder que permite consultar en lenguaje natural un mapa con información sísmica, facilitando su uso a personas sin experiencia con mapas. GeoGeeks también estuvo a cargo del “teatrino” del evento.' },
       event: { en: 'CUE Esri Colombia', es: 'CUE Esri Colombia' },
       items: [
@@ -522,7 +522,7 @@
       link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_esricue-activity-7250490369107267585-qWFt'
     },
     {
-      id: 'eage-get-2024',
+      id: 'eage-get-2024', project: 'ginebra-hidrogeno',
       text: { en: 'Poster session at the EAGE Fifth Global Energy Transition Conference & Exhibition in Rotterdam, with Marlon Andrés Ramos Juliao and Maria Jose Delgado Guerrero. Attendance was supported by EAGE and the EAGE Pace Support programme.', es: 'Sesión de pósters en la Quinta Conferencia y Exhibición Global Energy Transition de la EAGE en Róterdam, junto a Marlon Andrés Ramos Juliao y Maria Jose Delgado Guerrero. La asistencia contó con el apoyo de la EAGE y su programa Pace Support.' },
       event: { en: 'EAGE GET (Global Energy Transition) Conference & Exhibition 2024', es: 'EAGE GET (Global Energy Transition) Conference & Exhibition 2024' },
       items: [
@@ -531,7 +531,7 @@
       link: 'https://www.linkedin.com/posts/johan-alejandro-ibarra-cuellar-5105481a8_get2024-remotesensing-whitehydrogen-activity-7260960870325710848-Ybob'
     },
     {
-      id: 'energetic-transition-week',
+      id: 'energetic-transition-week', project: 'ginebra-hidrogeno',
       text: { en: 'The same study, presented at the Universidad Nacional Energetic Transition Week; the full work is available as an ArcGIS StoryMap in the Projects section.', es: 'El mismo estudio, presentado en la Semana de la Transición Energética de la Universidad Nacional; el trabajo completo está disponible como StoryMap de ArcGIS en la sección Proyectos.' },
       event: { en: 'Energetic Transition Week', es: 'Semana de la Transición Energética' },
       items: [

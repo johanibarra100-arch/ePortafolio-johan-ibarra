@@ -284,6 +284,10 @@
     selectMap(Math.min(mSel, D.maps.length - 1), false);
   }
   var stageThumb = null;
+  function projMeta(id) {
+    var p = id && D.projects.filter(function (x) { return x.id === id; })[0]; if (!p) return '';
+    return '<div class="proj-meta">' + (p.authors ? '<p><b>' + esc(T('by')) + '</b> ' + esc(L(p.authors)) + '</p>' : '') + (p.reflect ? '<p><b>' + esc(T('refl')) + '</b> ' + esc(L(p.reflect)) + '</p>' : '') + '</div>';
+  }
   function selectMap(i, scroll) {
     var n = D.maps.length; if (!n) return;
     mSel = (i + n) % n;
@@ -300,7 +304,7 @@
       : '<button type="button" class="mapsheet-frame" data-mapopen="' + mSel + '" aria-label="' + esc(L(m.title)) + '"><canvas aria-hidden="true"></canvas>' +
       '<i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>' +
       '<svg class="north" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2l7 22-7-5-7 5z"/><text x="12" y="31" text-anchor="middle">N</text></svg></button>') +
-      '<figcaption class="mapsheet-block"><div><p class="label">' + esc(m.tool || '') + ' · ' + (mSel + 1) + '/' + n + '</p><h3>' + esc(L(m.title)) + '</h3><p>' + esc(L(m.text || {})) + '</p>' + (car ? '<div class="car-foot"><p class="car-cap" aria-live="polite"></p>' + (m.slides.length > 1 ? '<div class="car-dots">' + m.slides.map(function (x, k) { return '<button type="button" data-cdot="' + k + '" aria-label="' + (k + 1) + ' / ' + m.slides.length + '"></button>'; }).join('') + '</div>' : '') + '</div>' : '') + '</div>' +
+      '<figcaption class="mapsheet-block"><div><p class="label">' + esc(m.tool || '') + ' · ' + (mSel + 1) + '/' + n + '</p><h3>' + esc(L(m.title)) + '</h3><p>' + esc(L(m.text || {})) + '</p>' + projMeta(m.project) + (car ? '<div class="car-foot"><p class="car-cap" aria-live="polite"></p>' + (m.slides.length > 1 ? '<div class="car-dots">' + m.slides.map(function (x, k) { return '<button type="button" data-cdot="' + k + '" aria-label="' + (k + 1) + ' / ' + m.slides.length + '"></button>'; }).join('') + '</div>' : '') + '</div>' : '') + '</div>' +
       '<div class="sheet-actions">' + (mImg[mSel] && !live && !car ? '<button type="button" class="btn btn-ghost" data-mapopen="' + mSel + '"><span>' + esc(T('m_enlarge')) + '</span>' + ARROW + '</button>' : '') +
       (m.link ? '<a class="btn" href="' + esc(m.link) + '" target="_blank" rel="noopener"><span>' + esc(T('m_open')) + '</span>' + ARROW + '</a>' : '') + '</div></figcaption></figure>';
     var frame = $('.mapsheet-frame', st), cv = $('canvas', frame);
@@ -337,7 +341,7 @@
           '<span class="chev" aria-hidden="true">' + PLUS + '</span></button></h3>' +
         '<div class="talk-panel" id="tp' + i + '" role="region" aria-label="' + esc(L(t.event)) + '" inert><div class="talk-inner"><div class="talk-content">' +
           '<div class="talk-photo"><canvas aria-hidden="true"></canvas></div>' +
-          '<div class="talk-body">' + (t.text ? '<p class="talk-text">' + esc(L(t.text)) + '</p>' : '') + '<ul class="talk-items">' + items + link + '</ul></div>' +
+          '<div class="talk-body">' + (t.text ? '<p class="talk-text">' + esc(L(t.text)) + '</p>' : '') + projMeta(t.project) + '<ul class="talk-items">' + items + link + '</ul></div>' +
         '</div></div></div></li>';
     }).join('');
   }
