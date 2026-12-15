@@ -80,6 +80,12 @@
   /* ---------- terrain ---------- */
   var terrain = Terrain.init(document.getElementById('terrain'), { seed: 21, palette: 'night' });
   var thumbs = [];      // card thumbnails (rebuilt on re-render)
+  /* load assets/<base>.<ext> trying the usual image extensions (jpg, png, jpeg, webp, upper-case variants) */
+  function loadAny(img, base, onFail) {
+    var exts = ['jpg', 'png', 'jpeg', 'webp', 'JPG', 'PNG', 'JPEG'], k = 0;
+    img.onerror = function () { if (k < exts.length) img.src = base + '.' + exts[k++]; else { img.onerror = null; if (onFail) onFail(); } };
+    img.onerror();
+  }
   var portraitAlt = function () {};
   var persist = [];     // portrait / talk-photo fallbacks (kept)
 
@@ -249,7 +255,7 @@
     D.maps.forEach(function (m, i) {
       var img = new Image(); img.alt = L(m.title); img.decoding = 'async';
       img.onload = function () { mImg[i] = img; if (i === mSel) selectMap(mSel, false); };
-      img.src = m.src || ('assets/maps/' + m.id + '.jpg');
+      if (m.src) img.src = m.src; else loadAny(img, 'assets/maps/' + m.id);
     });
     selectMap(Math.min(mSel, D.maps.length - 1), false);
   }
@@ -309,7 +315,7 @@
     var img = new Image();
     img.alt = T('talk_photo') + L(t.event); img.decoding = 'async';
     img.onload = function () { box.appendChild(img); cv.style.display = 'none'; };
-    img.src = t.photo || ('assets/talks/' + t.id + '.jpg');   // missing file => contour tile stays
+    if (t.photo) img.src = t.photo; else loadAny(img, 'assets/talks/' + t.id);   // missing file => contour tile stays
   }
 
   /* ---------- animated wordmark (top-left name) ---------- */
@@ -328,7 +334,7 @@
     var prev = $('#pcar-prev'), next = $('#pcar-next'), idx = 0;
     var th = Terrain.thumb(cv, 11, palName); persist.push(th);
     requestAnimationFrame(function () { th.redraw(); });
-    var srcs = D.portraits || ['assets/johan-1.jpg', 'assets/johan-2.jpg', 'assets/johan-3.jpg'];
+    var srcs = D.portraits || ['assets/johan-1', 'assets/johan-2', 'assets/johan-3'];
     function slides() { return Array.prototype.slice.call(track.children); }
     function sync() {
       var n = slides().length;
@@ -345,8 +351,10 @@
     portraitAlt = function () { var s = slides(); s.forEach(function (im, k) { im.alt = T('portrait_alt') + (s.length > 1 ? ' (' + (k + 1) + '/' + s.length + ')' : ''); }); };
     srcs.forEach(function (src) {
       var im = new Image(); im.decoding = 'async'; im.draggable = false;
-      im.onload = sync; im.onerror = function () { im.remove(); sync(); };
-      track.appendChild(im); im.src = src;
+      im.onload = sync;
+      track.appendChild(im);
+      if (/\.\w+$/.test(src)) { im.onerror = function () { im.remove(); sync(); }; im.src = src; }
+      else loadAny(im, src, function () { im.remove(); sync(); });
     });
     track.addEventListener('scroll', function () {
       var k = Math.round(track.scrollLeft / (track.clientWidth || 1));
