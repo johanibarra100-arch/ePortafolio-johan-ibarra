@@ -291,7 +291,7 @@
     if (stageThumb) stageThumb.stop();
     var live = !!m.embed, car = !!m.slides;
     st.innerHTML = '<figure class="mapsheet">' + (live
-      ? '<div class="mapsheet-frame is-live"><iframe src="' + esc(m.embed) + '" title="' + esc(L(m.title)) + '" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><a class="live-open" href="' + esc(m.embed) + '" target="_blank" rel="noopener">' + esc(T('m_open')) + ' ↗</a></div>'
+      ? '<div class="mapsheet-frame is-live"><iframe src="' + esc(m.embed) + '" title="' + esc(L(m.title)) + '" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>' + (m.link ? '' : '<a class="live-open" href="' + esc(m.embed) + '" target="_blank" rel="noopener">' + esc(T('m_open')) + ' ↗</a>') + '</div>'
       : car ? '<div class="mapsheet-frame is-car" role="group" aria-roledescription="carousel" aria-label="' + esc(L(m.title)) + '"><div class="car-track" tabindex="0">' + m.slides.map(function (sl, k) {
           return '<figure class="car-slide"><button type="button" data-copen="' + k + '" aria-label="' + esc(T('sig_open') + ': ' + L(sl.cap)) + '"><img src="' + esc(sl.src) + '" width="' + sl.w + '" height="' + sl.h + '" alt="' + esc(L(sl.cap)) + '" ' + (k ? 'loading="lazy" ' : '') + 'decoding="async"></button></figure>'; }).join('') + '</div>' +
           (m.slides.length > 1 ? '<button type="button" class="pcar-btn prev" data-cprev aria-label="' + esc(T('sig_prev')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pcar-btn next" data-cnext aria-label="' + esc(T('sig_next')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' : '') + '</div>'
