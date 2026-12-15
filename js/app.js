@@ -246,7 +246,8 @@
     var s = L(org) || '';
     for (var i = 0; i < LOGOS.length; i++) if (LOGOS[i][0].test(s)) {
       var k = LOGOS[i][1];
-      return '<img class="org-logo" data-k="' + k + '" src="assets/logos/' + k + '.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="logoErr(this)">';
+      if (k === 'salzburg' && LOGOS[i + 1][0].test(s)) return '<span class="org-logos">' + logoImg('salzburg') + logoImg('ubs') + '</span>';
+      return logoImg(k);
     }
     return '';
   }

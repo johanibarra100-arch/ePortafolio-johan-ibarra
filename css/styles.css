@@ -811,3 +811,7 @@ body:not([data-palette="paper"]) .org-logo[data-k="salzburg"] { filter: brightne
 .proj-meta p { font-size: 12.5px; line-height: 1.55; color: var(--soft); margin: 6px 0 0; max-width: 70ch; }
 .proj-meta b { color: var(--a); font-weight: 700; }
 .talk-body .proj-meta { margin: 6px 0 16px; }
+
+/* two partner logos side by side (Copernicus Master: Salzburg + UBS) */
+.path-item .org-logos { display: flex; align-items: center; gap: 18px; margin: 0 0 8px; }
+.path-item .org-logos .org-logo { margin: 0; }
