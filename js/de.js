@@ -1,5 +1,9 @@
 /* German translations: English source string -> German. Used by app.js to add a `de` field to every {en, es} item. */
 window.DE = {
+ "Predicted soil organic carbon, 2022 (SOC_Predictions_2022)": "Vorhergesagter organischer Bodenkohlenstoff, 2022",
+ "Predicted soil organic carbon, 2024 (SOC_Predictions_2024)": "Vorhergesagter organischer Bodenkohlenstoff, 2024",
+ "Change in soil organic carbon, 2022–2024 (clouds masked)": "Veränderung des organischen Bodenkohlenstoffs, 2022–2024 (Wolken maskiert)",
+
  "Custom Experience Builder widgets that bring generative AI into a web GIS app.": "Benutzerdefinierte Experience-Builder-Widgets, die generative KI in eine Web-GIS-Anwendung bringen.",
  "ArcGIS Experience Builder for Developers: Creating AI Widgets": "ArcGIS Experience Builder für Entwickler: KI-Widgets erstellen",
  "Two assignments from the Advanced Remote Sensing course, University of Salzburg (Geoinformatics Department, 2026): image segmentation and Sentinel-1 radar flood mapping.": "Zwei Arbeiten aus dem Kurs Advanced Remote Sensing, Universität Salzburg (Fachbereich Geoinformatik, 2026): Bildsegmentierung und Hochwasserkartierung mit Sentinel-1-Radar.",
