@@ -23,7 +23,7 @@
       c_lead: 'I’m always open to discussing new projects, collaborations, and research opportunities in GIS, AI, and Geosciences.',
       poster: 'Poster', talk: 'Talk', workshop: 'Workshop', open: 'View post',
       skip: 'Skip to content',
-      launch: 'Launch live', by: 'Authors:', refl: 'Reflection:', live: 'live demo', open_tab: 'Open in new tab', loading: 'Loading… if nothing appears, open it in a new tab.',
+      launch: 'Launch live', by: 'Authors:', ctx: 'Context:', refl: 'Reflection:', live: 'live demo', open_tab: 'Open in new tab', loading: 'Loading… if nothing appears, open it in a new tab.',
       sec_path: 'Path', d_more: 'See details', sig_jump: 'Course maps', sig_open: 'Enlarge', sig_prev: 'Previous map', sig_next: 'Next map', d_cert: 'opens certificate on Coursera', shelf_hint: '← → browse · ↑ ↓ change category · Enter launch', d_miles: 'Milestones', d_path: 'Study path', d_events: 'Events held', m_open: 'Open the project', m_enlarge: 'Enlarge', d_courses: 'courses', sec_honours: 'Honours & awards', sec_reflect: 'My motivation', sec_funding: 'Funding, partners & credits', fund_short: 'Co-funded by the European Union · Erasmus Mundus CDE', g_short: 'Short-term goal', g_long: 'Long-term goal', f_partners: 'Consortium partners', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
       sec_target: 'Career target', keywords: 'Keywords', sec_skills: 'Skills map',
       sk_know: 'Knowledge', sk_tech: 'Technical skills', sk_trans: 'Transversal skills', cv_dl: 'Download CV',
@@ -43,7 +43,7 @@
       c_lead: 'Siempre estoy abierto a conversar sobre nuevos proyectos, colaboraciones y oportunidades de investigación en SIG, IA y Geociencias.',
       poster: 'Póster', talk: 'Charla', workshop: 'Taller', open: 'Ver publicación',
       skip: 'Ir al contenido',
-      launch: 'Ver en vivo', by: 'Autoría:', refl: 'Reflexión:', live: 'demo en vivo', open_tab: 'Abrir en pestaña nueva', loading: 'Cargando… si no aparece nada, ábrelo en una pestaña nueva.',
+      launch: 'Ver en vivo', by: 'Autores:', ctx: 'Contexto:', refl: 'Reflexión:', live: 'demo en vivo', open_tab: 'Abrir en pestaña nueva', loading: 'Cargando… si no aparece nada, ábrelo en una pestaña nueva.',
       sec_path: 'Trayectoria', d_more: 'Ver detalle', sig_jump: 'Mapas de cursos', sig_open: 'Ampliar', sig_prev: 'Mapa anterior', sig_next: 'Mapa siguiente', d_cert: 'abre el certificado en Coursera', shelf_hint: '← → explorar · ↑ ↓ cambiar categoría · Enter abrir', d_miles: 'Hitos', d_path: 'Ruta de estudio', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', m_enlarge: 'Ampliar', d_courses: 'cursos', sec_honours: 'Reconocimientos', sec_reflect: 'Mi motivación', sec_funding: 'Financiación, socios y créditos', fund_short: 'Cofinanciado por la Unión Europea · Erasmus Mundus CDE', g_short: 'Meta a corto plazo', g_long: 'Meta a largo plazo', f_partners: 'Socios del consorcio', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
       sec_target: 'Objetivo profesional', keywords: 'Palabras clave', sec_skills: 'Mapa de habilidades',
       sk_know: 'Conocimientos', sk_tech: 'Habilidades técnicas', sk_trans: 'Habilidades transversales', cv_dl: 'Descargar CV',
@@ -207,7 +207,7 @@
     var sheet = $('#sheet');
     sheet.innerHTML = '<div class="sheet-main"><p class="sheet-plat label">' + esc(L(D.tags[p.tag])) + (p.year ? ' · ' + p.year : '') + (L(p.venue) ? ' · ' + esc(L(p.venue)) : '') + '</p>' +
       '<h3>' + esc(L(p.title)) + '</h3><p class="blurb">' + esc(L(p.blurb)) + '</p>' +
-      (p.authors ? '<p class="sheet-by"><b>' + esc(T('by')) + '</b> ' + esc(L(p.authors)) + '</p>' : '') +
+      (p.authors ? '<p class="sheet-by"><b>' + esc(T('by')) + '</b> ' + esc(L(p.authors)) + '</p>' : '') + (p.ctx ? '<p class="sheet-by"><b>' + esc(T('ctx')) + '</b> ' + esc(L(p.ctx)) + '</p>' : '') +
       (p.reflect ? '<p class="sheet-reflect"><b>' + esc(T('refl')) + '</b> ' + esc(L(p.reflect)) + '</p>' : '') + '</div>' +
       '<div class="sheet-actions">' + play + link + '</div>';
     sheet.classList.remove('swap'); void sheet.offsetWidth; sheet.classList.add('swap');
@@ -255,7 +255,7 @@
   if (D.sig && !D._sigMerged) {
     D._sigMerged = true;
     D.sig.sets.forEach(function (s, i) {
-      D.maps.push({ id: s.id, title: s.title, tool: s.tool || (i < 9 ? 'ArcGIS Pro · SIG · Uniandes' : ''), text: s.text, slides: s.maps, when: s.when, authors: s.authors, reflect: s.reflect });
+      D.maps.push({ id: s.id, title: s.title, tool: s.tool || (i < 9 ? 'ArcGIS Pro · SIG · Uniandes' : ''), text: s.text, slides: s.maps, when: s.when, authors: s.authors, ctx: s.ctx, reflect: s.reflect });
     });
   }
   var mSel = 0, mImg = [];
@@ -285,9 +285,10 @@
   }
   var stageThumb = null;
   function projMeta(src) {
-    var o = (src && typeof src === 'object') ? src : null, id = o ? o.project : src;
-    var p = o && (o.authors || o.reflect) ? o : (id && D.projects.filter(function (x) { return x.id === id; })[0]); if (!p) return '';
-    return '<div class="proj-meta">' + (p.authors ? '<p><b>' + esc(T('by')) + '</b> ' + esc(L(p.authors)) + '</p>' : '') + (p.reflect ? '<p><b>' + esc(T('refl')) + '</b> ' + esc(L(p.reflect)) + '</p>' : '') + '</div>';
+    var o = (src && typeof src === 'object') ? src : {}, p = o.project ? D.projects.filter(function (x) { return x.id === o.project; })[0] : null;
+    var au = o.authors || (p && p.authors), cx = o.ctx || (o.authors ? null : p && p.ctx), rf = o.reflect || (p && p.reflect);
+    if (!au && !cx && !rf) return '';
+    return '<div class="proj-meta">' + (au ? '<p><b>' + esc(T('by')) + '</b> ' + esc(L(au)) + '</p>' : '') + (cx ? '<p><b>' + esc(T('ctx')) + '</b> ' + esc(L(cx)) + '</p>' : '') + (rf ? '<p><b>' + esc(T('refl')) + '</b> ' + esc(L(rf)) + '</p>' : '') + '</div>';
   }
   function selectMap(i, scroll) {
     var n = D.maps.length; if (!n) return;
@@ -342,7 +343,7 @@
           '<span class="chev" aria-hidden="true">' + PLUS + '</span></button></h3>' +
         '<div class="talk-panel" id="tp' + i + '" role="region" aria-label="' + esc(L(t.event)) + '" inert><div class="talk-inner"><div class="talk-content">' +
           '<div class="talk-photo"><canvas aria-hidden="true"></canvas></div>' +
-          '<div class="talk-body">' + (t.text ? '<p class="talk-text">' + esc(L(t.text)) + '</p>' : '') + projMeta(t.project) + '<ul class="talk-items">' + items + link + '</ul></div>' +
+          '<div class="talk-body">' + (t.text ? '<p class="talk-text">' + esc(L(t.text)) + '</p>' : '') + projMeta(t) + '<ul class="talk-items">' + items + link + '</ul></div>' +
         '</div></div></div></li>';
     }).join('');
   }
