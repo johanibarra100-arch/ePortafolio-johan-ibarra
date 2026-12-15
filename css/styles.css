@@ -768,3 +768,24 @@ body[data-palette="paper"] .brand img, body[data-palette="paper"] .brand svg { f
 .live-open { position: absolute; right: 10px; bottom: 10px; z-index: 2; padding: 6px 12px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: rgba(5,12,20,.82); color: #fff; border: 1px solid var(--a); backdrop-filter: blur(4px); }
 .live-open:hover { background: var(--a); color: var(--on-a); }
 .cover-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+body:not([data-palette="paper"]) .org-logo[data-k="salzburg"] { filter: brightness(0) invert(1); }
+.eu-logo { display: block; height: 52px; width: auto; max-width: 100%; margin: 0 0 14px; padding: 6px 10px; background: #fff; border-radius: 2px; }
+.sheet-by, .sheet-reflect { font-size: 13px; line-height: 1.6; color: var(--soft); margin: 8px 0 0; max-width: 70ch; }
+.sheet-by b, .sheet-reflect b { color: var(--a); font-weight: 700; }
+.home-credits { grid-template-columns: auto 1.5fr 1fr 1.2fr; }
+.home-credits .eu-logo { height: 40px; margin: 0; padding: 4px 8px; }
+@media (max-width: 900px) { .home-credits { grid-template-columns: 1fr; } .home-credits .eu-logo { height: 44px; justify-self: start; } }
+#projects .sheet-main { max-height: 30vh; overflow-y: auto; padding-right: 8px; }
+@media (max-width: 900px) { #projects .sheet-main { max-height: none; overflow: visible; } }
+@media (min-width: 901px) {
+  #projects .cover { width: clamp(96px, 13.5vh, 150px); }
+  #projects .shelf { padding-top: 30px; padding-bottom: 12px; }
+  #projects .sheet-main { max-height: 36vh; }
+  #projects .sheet .blurb { font-size: clamp(12px, 1.6vh, 13.5px); }
+  #projects .sheet-by, #projects .sheet-reflect { font-size: clamp(12px, 1.6vh, 13px); margin-top: 5px; }
+}
+@media (min-width: 901px) { #projects .cards { justify-content: flex-start; } #projects .shelf { padding-top: 38px; } }
+@media (min-width: 901px) { #projects .cover { width: clamp(88px, 11.5vh, 140px); } #projects .shelf { padding-top: 32px; padding-bottom: 6px; } #projects .sheet-main { max-height: 30vh; } #projects .shelf-hint { display: none; } #projects .sheet { align-items: center; } }
+@media (min-width: 901px) { #projects .sheet-main { max-height: 41vh; } #projects .cover { width: clamp(90px, 12vh, 144px); } }
+@media (min-width: 901px) { #projects .sheet-main { max-height: 44vh; } #projects .sheet .blurb { font-size: clamp(11.5px, 1.5vh, 13px); line-height: 1.5; } #projects .sheet h3 { font-size: clamp(18px, 2.6vh, 26px); margin-bottom: 4px; } }

@@ -352,7 +352,9 @@
 
   projects: [
     {
-      id: 'ginebra-hidrogeno', tag: 'rs', year: '2024',
+      id: 'ginebra-hidrogeno', tag: 'rs', year: 'Nov 2024',
+      authors: b("Marlon Ramos and María Delgado (fellow Geosciences students, Universidad de los Andes); we did all the work together.", "Marlon Ramos y María Delgado (compañeros de Geociencias, Universidad de los Andes); hicimos todo el trabajo juntos."),
+      reflect: b("White hydrogen is a new topic in the energy transition, and this was an interesting first approach to exploring it with remote sensing. The results can still be improved with better code or Deep Learning.", "El hidrógeno blanco es una novedad en la transición energética, y fue interesante hacer un primer acercamiento a su exploración con sensores remotos. Los resultados aún pueden mejorar con mejores códigos o Deep Learning."),
       title: { en: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex', es: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex' },
       venue: { en: 'UNAL Energetic Transition Week · EAGE GET 2024', es: 'Semana de la Transición Energética UNAL · EAGE GET 2024' },
       blurb: {

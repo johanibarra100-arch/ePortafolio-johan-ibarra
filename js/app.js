@@ -23,7 +23,7 @@
       c_lead: 'I’m always open to discussing new projects, collaborations, and research opportunities in GIS, AI, and Geosciences.',
       poster: 'Poster', talk: 'Talk', workshop: 'Workshop', open: 'View post',
       skip: 'Skip to content',
-      launch: 'Launch live', live: 'live demo', open_tab: 'Open in new tab', loading: 'Loading… if nothing appears, open it in a new tab.',
+      launch: 'Launch live', by: 'Authors:', refl: 'Reflection:', live: 'live demo', open_tab: 'Open in new tab', loading: 'Loading… if nothing appears, open it in a new tab.',
       sec_path: 'Path', d_more: 'See details', sig_jump: 'Course maps', sig_open: 'Enlarge', sig_prev: 'Previous map', sig_next: 'Next map', d_cert: 'opens certificate on Coursera', shelf_hint: '← → browse · ↑ ↓ change category · Enter launch', d_miles: 'Milestones', d_path: 'Study path', d_events: 'Events held', m_open: 'Open the project', m_enlarge: 'Enlarge', d_courses: 'courses', sec_honours: 'Honours & awards', sec_reflect: 'My motivation', sec_funding: 'Funding, partners & credits', fund_short: 'Co-funded by the European Union · Erasmus Mundus CDE', g_short: 'Short-term goal', g_long: 'Long-term goal', f_partners: 'Consortium partners', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
       sec_target: 'Career target', keywords: 'Keywords', sec_skills: 'Skills map',
       sk_know: 'Knowledge', sk_tech: 'Technical skills', sk_trans: 'Transversal skills', cv_dl: 'Download CV',
@@ -43,7 +43,7 @@
       c_lead: 'Siempre estoy abierto a conversar sobre nuevos proyectos, colaboraciones y oportunidades de investigación en SIG, IA y Geociencias.',
       poster: 'Póster', talk: 'Charla', workshop: 'Taller', open: 'Ver publicación',
       skip: 'Ir al contenido',
-      launch: 'Ver en vivo', live: 'demo en vivo', open_tab: 'Abrir en pestaña nueva', loading: 'Cargando… si no aparece nada, ábrelo en una pestaña nueva.',
+      launch: 'Ver en vivo', by: 'Autoría:', refl: 'Reflexión:', live: 'demo en vivo', open_tab: 'Abrir en pestaña nueva', loading: 'Cargando… si no aparece nada, ábrelo en una pestaña nueva.',
       sec_path: 'Trayectoria', d_more: 'Ver detalle', sig_jump: 'Mapas de cursos', sig_open: 'Ampliar', sig_prev: 'Mapa anterior', sig_next: 'Mapa siguiente', d_cert: 'abre el certificado en Coursera', shelf_hint: '← → explorar · ↑ ↓ cambiar categoría · Enter abrir', d_miles: 'Hitos', d_path: 'Ruta de estudio', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', m_enlarge: 'Ampliar', d_courses: 'cursos', sec_honours: 'Reconocimientos', sec_reflect: 'Mi motivación', sec_funding: 'Financiación, socios y créditos', fund_short: 'Cofinanciado por la Unión Europea · Erasmus Mundus CDE', g_short: 'Meta a corto plazo', g_long: 'Meta a largo plazo', f_partners: 'Socios del consorcio', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
       sec_target: 'Objetivo profesional', keywords: 'Palabras clave', sec_skills: 'Mapa de habilidades',
       sk_know: 'Conocimientos', sk_tech: 'Habilidades técnicas', sk_trans: 'Habilidades transversales', cv_dl: 'Descargar CV',
@@ -130,7 +130,7 @@
     }).join('');
     $('#reflect').innerHTML = D.reflection.paras.map(function (p) { return '<p>' + esc(L(p)) + '</p>'; }).join('');
     $('#goals').innerHTML = '<div><dt>' + esc(T('g_short')) + '</dt><dd>' + esc(L(D.reflection.short)) + '</dd></div><div><dt>' + esc(T('g_long')) + '</dt><dd>' + esc(L(D.reflection.long)) + '</dd></div>';
-    $('#funding').innerHTML = '<p>' + esc(L(D.funding.text)) + ' <a href="' + esc(D.funding.url) + '" target="_blank" rel="noopener">www.master-cde.eu</a></p>' +
+    $('#funding').innerHTML = '<img class="eu-logo" src="assets/logos/eu.png" alt="Co-funded by the European Union" width="320" height="67"><p>' + esc(L(D.funding.text)) + ' <a href="' + esc(D.funding.url) + '" target="_blank" rel="noopener">www.master-cde.eu</a></p>' +
       '<ul aria-label="' + esc(T('f_partners')) + '">' + D.funding.partners.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
       '<p class="credits">' + esc(L(D.funding.credits)) + '</p>';
     $('#cv-links').innerHTML = D.cvLinks.map(function (c) {
@@ -206,7 +206,9 @@
     var link = p.link ? '<a class="btn btn-ghost" href="' + esc(p.link.url) + '" target="_blank" rel="noopener"><span>' + esc(L(p.link.label)) + '</span>' + ARROW + '</a>' : '';
     var sheet = $('#sheet');
     sheet.innerHTML = '<div class="sheet-main"><p class="sheet-plat label">' + esc(L(D.tags[p.tag])) + (p.year ? ' · ' + p.year : '') + (L(p.venue) ? ' · ' + esc(L(p.venue)) : '') + '</p>' +
-      '<h3>' + esc(L(p.title)) + '</h3><p class="blurb">' + esc(L(p.blurb)) + '</p></div>' +
+      '<h3>' + esc(L(p.title)) + '</h3><p class="blurb">' + esc(L(p.blurb)) + '</p>' +
+      (p.authors ? '<p class="sheet-by"><b>' + esc(T('by')) + '</b> ' + esc(L(p.authors)) + '</p>' : '') +
+      (p.reflect ? '<p class="sheet-reflect"><b>' + esc(T('refl')) + '</b> ' + esc(L(p.reflect)) + '</p>' : '') + '</div>' +
       '<div class="sheet-actions">' + play + link + '</div>';
     sheet.classList.remove('swap'); void sheet.offsetWidth; sheet.classList.add('swap');
   }
