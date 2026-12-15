@@ -1,5 +1,7 @@
 /* German translations: English source string -> German. Used by app.js to add a `de` field to every {en, es} item. */
 window.DE = {
+ "With the GEOGEEKS seedbed and Esri Colombia, together with Prof. Stefania Gallini’s team; I helped create the maps, from April to August 2024 (the month before and during the exhibition).": "Mit der Gruppe GEOGEEKS und Esri Colombia, zusammen mit dem Team von Prof. Stefania Gallini; ich habe geholfen, die Karten zu erstellen, von April bis August 2024 (der Monat vor und während der Ausstellung).",
+
  "With Nara Fuentes and the GEOGEEKS seedbed (Esri Colombia); I helped create the maps.": "Mit Nara Fuentes und der Gruppe GEOGEEKS (Esri Colombia); ich habe geholfen, die Karten zu erstellen.",
  "I explored different tools for presenting and working with digital maps: not everything is about printed maps.": "Ich habe verschiedene Werkzeuge erkundet, um digitale Karten zu präsentieren und mit ihnen zu arbeiten: Es geht nicht nur um gedruckte Karten.",
 

@@ -436,7 +436,9 @@
       embed: { url: 'https://geoapps.esri.co/portal/apps/storymaps/stories/4771487372e843f0842f4c7e57098512', title: 'Nara Fuentes – Historic Cartography' }
     },
     {
-      id: 'comision-corografica', tag: 'gis', year: '2024',
+      id: 'comision-corografica', tag: 'gis', year: 'Apr–Aug 2024',
+      authors: b("With the GEOGEEKS seedbed and Esri Colombia, together with Prof. Stefania Gallini’s team; I helped create the maps, from April to August 2024 (the month before and during the exhibition).", "Junto al semillero GEOGEEKS y Esri Colombia, con el equipo de la profesora Stefania Gallini; ayudé a crear los mapas, de abril a agosto de 2024 (el mes previo y durante la exposición)."),
+      reflect: b("I explored different tools for presenting and working with digital maps: not everything is about printed maps.", "Exploré distintas herramientas para presentar y trabajar con mapas digitales: no todo es sobre mapas impresos."),
       title: { en: "Comisión Corográfica Routes – Interactive App", es: "Rutas de la Comisión Corográfica – Aplicativo interactivo" },
       venue: { en: "GEOGEEKS Geography Innovation Seedbed · ArcGIS Experience Builder", es: "Semillero de Innovación Geografía GEOGEEKS · ArcGIS Experience Builder" },
       blurb: {
