@@ -365,7 +365,9 @@
       embed: { url: 'https://geoapps.esri.co/portal/apps/storymaps/stories/a8d1235af2ce41c7a073a6324b96a4cf', title: 'White hydrogen story map' }
     },
     {
-      id: 'soc-dona-juana', cover: 'assets/sig/soc-1.jpg', tag: 'rs', year: '2024',
+      id: 'soc-dona-juana', cover: 'assets/sig/soc-1.jpg', tag: 'rs', year: 'May 2024',
+      authors: b("Sole author. Directed by PhD Natalia Pardo, co-directed by Catalina González.", "Autoría individual. Dirigida por la PhD Natalia Pardo, codirigida por Catalina González."),
+      reflect: b("I applied Random Forest not only to classify images but also to estimate a continuous variable, the amount of carbon in the soil, from several indices. Since starting the CDE I have learned tools and methods that would have improved these results.", "Implementé Random Forest no solo para clasificar imágenes, sino también para estimar una variable continua, la cantidad de carbono en el suelo, a partir de distintos índices. Desde que estoy en el CDE he aprendido herramientas y metodologías que habrían mejorado los resultados."),
       title: { en: 'Evaluation of the Use of Remote Sensing and Machine Learning in the Estimation of Soil Organic Carbon in the Doña Juana Volcanic Complex', es: 'Evaluation of the Use of Remote Sensing and Machine Learning in the Estimation of Soil Organic Carbon in the Doña Juana Volcanic Complex' },
       venue: { en: 'Geosciences undergraduate thesis · Universidad de los Andes', es: 'Tesis de pregrado en Geociencias · Universidad de los Andes' },
       blurb: {

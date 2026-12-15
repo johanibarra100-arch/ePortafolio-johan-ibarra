@@ -1,5 +1,8 @@
 /* German translations: English source string -> German. Used by app.js to add a `de` field to every {en, es} item. */
 window.DE = {
+ "Sole author. Directed by PhD Natalia Pardo, co-directed by Catalina González.": "Einzelautor. Betreut von PhD Natalia Pardo, Co-Betreuung durch Catalina González.",
+ "I applied Random Forest not only to classify images but also to estimate a continuous variable, the amount of carbon in the soil, from several indices. Since starting the CDE I have learned tools and methods that would have improved these results.": "Ich habe Random Forest nicht nur zur Bildklassifikation eingesetzt, sondern auch, um eine kontinuierliche Größe, den Kohlenstoffgehalt im Boden, aus verschiedenen Indizes zu schätzen. Seit Beginn des CDE habe ich Werkzeuge und Methoden gelernt, die diese Ergebnisse verbessert hätten.",
+
  "Marlon Ramos and María Delgado (fellow Geosciences students, Universidad de los Andes); we did all the work together.": "Marlon Ramos und María Delgado (Mitstudierende der Geowissenschaften, Universidad de los Andes); wir haben alles gemeinsam gemacht.",
  "White hydrogen is a new topic in the energy transition, and this was an interesting first approach to exploring it with remote sensing. The results can still be improved with better code or Deep Learning.": "Weißer Wasserstoff ist ein neues Thema der Energiewende, und dies war ein interessanter erster Ansatz, ihn mit Fernerkundung zu erkunden. Die Ergebnisse lassen sich mit besserem Code oder Deep Learning noch verbessern.",
 
