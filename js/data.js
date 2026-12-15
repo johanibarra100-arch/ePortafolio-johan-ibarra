@@ -84,7 +84,7 @@
 
     /* Map gallery: drop images in assets/maps/<id>.jpg (or set `src`). Missing images show a contour tile. */
     maps: [
-      { id: 'hidrogeno-ginebra', title: b('White hydrogen: priority areas, Ginebra Ophiolitic Complex', 'Hidrógeno blanco: áreas prioritarias, Complejo Ofiolítico de Ginebra'), tool: 'ArcGIS Pro · Sentinel-2',
+      { id: 'hidrogeno-ginebra', title: b('White hydrogen: priority areas, Ginebra Ophiolitic Complex', 'Hidrógeno blanco: áreas prioritarias, Complejo Ofiolítico de Ginebra'), tool: 'ArcGIS Pro · Sentinel-2', embed: 'https://geoapps.esri.co/portal/apps/experiencebuilder/experience/?id=f00254a8f002402794f4eca0d28c96cb',
         text: b('Vegetation indices and structural lineaments from DEM and hillshade to flag disturbed soils.', 'Índices de vegetación y lineamientos estructurales a partir de DEM y sombreado para señalar suelos alterados.'), link: 'https://geoapps.esri.co/portal/apps/storymaps/stories/a8d1235af2ce41c7a073a6324b96a4cf' },
       { id: 'soc-dona-juana', title: b('Soil organic carbon, Doña Juana Volcanic Complex', 'Carbono orgánico del suelo, Complejo Volcánico Doña Juana'), tool: 'Python · Remote Sensing',
         text: b('Machine-learning prediction of SOC from vegetation indices and a DEM.', 'Predicción de COS con machine learning a partir de índices de vegetación y un DEM.'), link: 'https://repositorio.uniandes.edu.co/entities/publication/55386fa2-6e2c-45a9-a184-c25669739efc' },

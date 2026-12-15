@@ -267,13 +267,17 @@
     if (scroll !== false) { var cur = $('#atlas-list .is-sel'); if (cur) cur.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     var m = D.maps[mSel], st = $('#atlas-stage');
     if (stageThumb) stageThumb.stop();
-    st.innerHTML = '<figure class="mapsheet"><button type="button" class="mapsheet-frame" data-mapopen="' + mSel + '" aria-label="' + esc(L(m.title)) + '"><canvas aria-hidden="true"></canvas>' +
+    var live = !!m.embed;
+    st.innerHTML = '<figure class="mapsheet">' + (live
+      ? '<div class="mapsheet-frame is-live"><iframe src="' + esc(m.embed) + '" title="' + esc(L(m.title)) + '" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
+      : '<button type="button" class="mapsheet-frame" data-mapopen="' + mSel + '" aria-label="' + esc(L(m.title)) + '"><canvas aria-hidden="true"></canvas>' +
       '<i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>' +
-      '<svg class="north" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2l7 22-7-5-7 5z"/><text x="12" y="31" text-anchor="middle">N</text></svg></button>' +
+      '<svg class="north" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2l7 22-7-5-7 5z"/><text x="12" y="31" text-anchor="middle">N</text></svg></button>') +
       '<figcaption class="mapsheet-block"><div><p class="label">' + esc(m.tool || '') + ' · ' + (mSel + 1) + '/' + n + '</p><h3>' + esc(L(m.title)) + '</h3><p>' + esc(L(m.text || {})) + '</p></div>' +
-      '<div class="sheet-actions">' + (mImg[mSel] ? '<button type="button" class="btn btn-ghost" data-mapopen="' + mSel + '"><span>' + esc(T('m_enlarge')) + '</span>' + ARROW + '</button>' : '') +
+      '<div class="sheet-actions">' + (mImg[mSel] && !live ? '<button type="button" class="btn btn-ghost" data-mapopen="' + mSel + '"><span>' + esc(T('m_enlarge')) + '</span>' + ARROW + '</button>' : '') +
       (m.link ? '<a class="btn" href="' + esc(m.link) + '" target="_blank" rel="noopener"><span>' + esc(T('m_open')) + '</span>' + ARROW + '</a>' : '') + '</div></figcaption></figure>';
     var frame = $('.mapsheet-frame', st), cv = $('canvas', frame);
+    if (live) { stageThumb = null; return; }
     if (mImg[mSel]) { cv.remove(); var im = mImg[mSel].cloneNode(); frame.insertBefore(im, frame.firstChild); stageThumb = null; }
     else { stageThumb = Terrain.thumb(cv, 70 + mSel, palName); requestAnimationFrame(function () { stageThumb.redraw(); stageThumb.start(); }); }
   }
