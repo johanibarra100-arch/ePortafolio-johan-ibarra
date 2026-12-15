@@ -39,6 +39,7 @@
     },
 
     dossier: [
+      { k: b('Nationality', 'Nacionalidad'), v: b('Colombia', 'Colombia') },
       { k: b('Studying', 'Estudiando'), v: b('Copernicus Master in Digital Earth — GeoData Science track, University of Salzburg', 'Copernicus Master in Digital Earth — especialidad GeoData Science, Universidad de Salzburgo') },
       { k: b('Previously', 'Antes'), v: b('Customer Support Specialist, HappyRobot · Support Analyst, ESRI Colombia', 'Customer Support Specialist, HappyRobot · Analista de Soporte, ESRI Colombia') },
       { k: b('Education', 'Formación'), v: b('BSc Geosciences, Universidad de los Andes (EQF 6)', 'Geociencias (BSc), Universidad de los Andes (EQF 6)') },

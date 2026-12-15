@@ -1,5 +1,7 @@
 /* German translations: English source string -> German. Used by app.js to add a `de` field to every {en, es} item. */
 window.DE = {
+ "Nationality": "Nationalität",
+ "Colombia": "Kolumbien",
  "A productivity app focused on building healthy habits. Created as my first experiment in mobile development together with generative AI tools.": "Eine Produktivitäts-App, die auf den Aufbau gesunder Gewohnheiten ausgerichtet ist. Entstanden als mein erstes Experiment mit Mobile-Entwicklung und generativen KI-Werkzeugen.",
  "Predicted soil organic carbon, 2022 (SOC_Predictions_2022)": "Vorhergesagter organischer Bodenkohlenstoff, 2022",
  "Predicted soil organic carbon, 2024 (SOC_Predictions_2024)": "Vorhergesagter organischer Bodenkohlenstoff, 2024",
@@ -425,7 +427,7 @@ window.DE_UI = {
       poster: 'Poster', talk: 'Vortrag', workshop: 'Workshop', open: 'Beitrag ansehen',
       skip: 'Zum Inhalt springen',
       launch: 'Live starten', live: 'Live-Demo', open_tab: 'In neuem Tab öffnen', loading: 'Lädt … Falls nichts erscheint, im neuen Tab öffnen.',
-      sec_path: 'Werdegang', d_more: 'Details ansehen', sig_jump: 'Kurskarten', sig_open: 'Vergrößern', sig_prev: 'Vorherige Karte', sig_next: 'Nächste Karte', d_cert: 'öffnet das Zertifikat auf Coursera', shelf_hint: '← → blättern · ↑ ↓ Kategorie wechseln · Enter starten', d_miles: 'Meilensteine', d_path: 'Studienverlauf', d_events: 'Durchgeführte Veranstaltungen', m_open: 'Projekt öffnen', m_enlarge: 'Vergrößern', d_courses: 'Kurse', sec_honours: 'Auszeichnungen', sec_reflect: 'Reflexion', sec_funding: 'Förderung, Partner & Nachweise', fund_short: 'Kofinanziert von der Europäischen Union · Erasmus Mundus CDE', g_short: 'Kurzfristiges Ziel', g_long: 'Langfristiges Ziel', f_partners: 'Konsortialpartner', cv_links: 'Vollständiger Lebenslauf', path_exp: 'Erfahrung', path_edu: 'Ausbildung', path_lead: 'Engagement',
+      sec_path: 'Werdegang', d_more: 'Details ansehen', sig_jump: 'Kurskarten', sig_open: 'Vergrößern', sig_prev: 'Vorherige Karte', sig_next: 'Nächste Karte', d_cert: 'öffnet das Zertifikat auf Coursera', shelf_hint: '← → blättern · ↑ ↓ Kategorie wechseln · Enter starten', d_miles: 'Meilensteine', d_path: 'Studienverlauf', d_events: 'Durchgeführte Veranstaltungen', m_open: 'Projekt öffnen', m_enlarge: 'Vergrößern', d_courses: 'Kurse', sec_honours: 'Auszeichnungen', sec_reflect: 'Meine Motivation', sec_funding: 'Förderung, Partner & Nachweise', fund_short: 'Kofinanziert von der Europäischen Union · Erasmus Mundus CDE', g_short: 'Kurzfristiges Ziel', g_long: 'Langfristiges Ziel', f_partners: 'Konsortialpartner', cv_links: 'Vollständiger Lebenslauf', path_exp: 'Erfahrung', path_edu: 'Ausbildung', path_lead: 'Engagement',
       sec_target: 'Berufsziel', keywords: 'Schlagwörter', sec_skills: 'Kompetenzkarte',
       sk_know: 'Wissen', sk_tech: 'Fachliche Fähigkeiten', sk_trans: 'Übergreifende Fähigkeiten', cv_dl: 'Lebenslauf herunterladen',
       f_title: 'Schreib mir eine Nachricht', f_name: 'Name', f_email: 'E-Mail', f_msg: 'Nachricht', f_send: 'Nachricht senden', f_sending: 'Wird gesendet …',
