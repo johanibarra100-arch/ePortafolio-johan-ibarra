@@ -1,5 +1,6 @@
 /* German translations: English source string -> German. Used by app.js to add a `de` field to every {en, es} item. */
 window.DE = {
+ "2024 (my work; the StoryMap may keep being updated)": "2024 (meine Arbeit; die StoryMap wird möglicherweise weiter aktualisiert)",
  "Individual coursework, Advanced Remote Sensing, University of Salzburg (lecturer: Dirk Tiede).": "Einzelarbeit im Kurs Advanced Remote Sensing, Universität Salzburg (Dozent: Dirk Tiede).",
  "Individual coursework, Advanced Remote Sensing, University of Salzburg (lecturer: Zahra Dabiri).": "Einzelarbeit im Kurs Advanced Remote Sensing, Universität Salzburg (Dozentin: Zahra Dabiri).",
  "The analysis suggests Bogotá could be stuck in a traditional, centralized urban model: jobs and services concentrated in the historic centre while the periphery keeps expanding. Metro planning should be aligned with a more sustainable and equitable city.": "Die Analyse legt nahe, dass Bogotá in einem traditionellen, zentralisierten Stadtmodell verharren könnte: Arbeitsplätze und Dienstleistungen konzentrieren sich im historischen Zentrum, während die Peripherie weiter wächst. Die Metroplanung sollte sich an einer nachhaltigeren und gerechteren Stadt ausrichten.",
