@@ -377,7 +377,9 @@
       link: { url: 'https://repositorio.uniandes.edu.co/entities/publication/55386fa2-6e2c-45a9-a184-c25669739efc', label: { en: 'Read the thesis', es: 'Leer la tesis' } }
     },
     {
-      id: 'espesor-cortical', tag: 'seis', year: '2023',
+      id: 'espesor-cortical', tag: 'seis', year: 'Aug 2024',
+      authors: b("With the members of the SINERGIA SEISMOS seedbed (Universidad de los Andes): Juan Jiménez-Vergara, Esteban Ballen, Catalina Guatibonza, Valentina Pérez, Alejandro Pérez, Ángel Devia, Julián Gómez, Hugo Perlaza and Esteban Poveda.", "Junto a los miembros del semillero SINERGIA SEISMOS (Universidad de los Andes): Juan Jiménez-Vergara, Esteban Ballen, Catalina Guatibonza, Valentina Pérez, Alejandro Pérez, Ángel Devia, Julián Gómez, Hugo Perlaza y Esteban Poveda."),
+      reflect: b("I learned the potential of teleseisms for mapping and understanding what does not outcrop at the surface, such as the Earth's crust. Exploring different 3D visualization tools gave me insights into how to communicate this kind of information.", "Aprendí sobre el potencial de los telesismos para el mapeo y la comprensión de aquello que no aflora a la superficie, como la corteza terrestre. Explorar distintas herramientas de visualización 3D me dio ideas sobre cómo divulgar este tipo de información."),
       title: { en: 'Estimation of Crustal Thickness and Anisotropy in the Colombian Andes using Receiver Function', es: 'Estimation of Crustal Thickness and Anisotropy in the Colombian Andes using Receiver Function' },
       venue: { en: 'SINERGIA SEISMOS · XVI Technical Week of Geology, Uniandes', es: 'SINERGIA SEISMOS · XVI Semana Técnica de Geología, Uniandes' },
       blurb: {
