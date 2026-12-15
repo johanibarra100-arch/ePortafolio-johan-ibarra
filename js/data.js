@@ -95,7 +95,7 @@
       { id: 'cartografia-historica', title: b('Historic cartography, georeferenced', 'Cartografía histórica georreferenciada'), tool: 'ArcGIS',
         text: b('Historic maps digitized and georeferenced for new spatial analyses.', 'Mapas históricos digitalizados y georreferenciados para nuevos análisis espaciales.') },
       { id: 'delfos-dashboard', title: b('Delfos: spatial analysis of high-impact crime', 'Delfos: análisis espacial de delitos de alto impacto'), tool: 'ArcGIS Dashboards', embed: 'https://uecinvestigacion.maps.arcgis.com/apps/dashboards/52a646ef2a524cf89ffb58f5d2d37728',
-        text: b('Dashboard of National Police data on homicides and other high-impact crimes.', 'Tablero con datos de la Policía Nacional sobre homicidios y otros delitos de alto impacto.'), link: 'https://uecinvestigacion.maps.arcgis.com/apps/dashboards/390bbab0018540ea9b5e485e3fc4c541' },
+        text: b('Dashboard of National Police data on homicides and other high-impact crimes.', 'Tablero con datos de la Policía Nacional sobre homicidios y otros delitos de alto impacto.'), link: 'https://uecinvestigacion.maps.arcgis.com/apps/dashboards/52a646ef2a524cf89ffb58f5d2d37728' },
       { id: 'experience-builder-ai', title: b('ArcGIS Experience Builder for Developers: Creating AI Widgets', 'ArcGIS Experience Builder for Developers: creación de widgets con IA'), tool: 'Experience Builder · Gemini AI', embed: 'https://geoapps.esri.co/GeminiAI/',
         text: b('Custom Experience Builder widgets that bring generative AI into a web GIS app.', 'Widgets personalizados de Experience Builder que llevan la IA generativa a una aplicación web SIG.'), link: 'https://geoapps.esri.co/GeminiAI/' },
     ],
