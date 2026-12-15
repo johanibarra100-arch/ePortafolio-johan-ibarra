@@ -346,7 +346,7 @@
 
   projects: [
     {
-      tag: 'rs', year: '2024',
+      id: 'ginebra-hidrogeno', tag: 'rs', year: '2024',
       title: { en: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex', es: 'Remote Sensing using ArcGIS for White Hydrogen Reservoir Detection: Case Study of the Ginebra Ophiolitic Complex' },
       venue: { en: 'UNAL Energetic Transition Week · EAGE GET 2024', es: 'Semana de la Transición Energética UNAL · EAGE GET 2024' },
       blurb: {
@@ -357,7 +357,7 @@
       embed: { url: 'https://geoapps.esri.co/portal/apps/storymaps/stories/a8d1235af2ce41c7a073a6324b96a4cf', title: 'White hydrogen story map' }
     },
     {
-      tag: 'rs', year: '2024',
+      id: 'soc-dona-juana', cover: 'assets/sig/soc-1.jpg', tag: 'rs', year: '2024',
       title: { en: 'Evaluation of the Use of Remote Sensing and Machine Learning in the Estimation of Soil Organic Carbon in the Doña Juana Volcanic Complex', es: 'Evaluation of the Use of Remote Sensing and Machine Learning in the Estimation of Soil Organic Carbon in the Doña Juana Volcanic Complex' },
       venue: { en: 'Geosciences undergraduate thesis · Universidad de los Andes', es: 'Tesis de pregrado en Geociencias · Universidad de los Andes' },
       blurb: {
@@ -367,7 +367,7 @@
       link: { url: 'https://repositorio.uniandes.edu.co/entities/publication/55386fa2-6e2c-45a9-a184-c25669739efc', label: { en: 'Read the thesis', es: 'Leer la tesis' } }
     },
     {
-      tag: 'seis', year: '2023',
+      id: 'espesor-cortical', tag: 'seis', year: '2023',
       title: { en: 'Estimation of Crustal Thickness and Anisotropy in the Colombian Andes using Receiver Function', es: 'Estimation of Crustal Thickness and Anisotropy in the Colombian Andes using Receiver Function' },
       venue: { en: 'SINERGIA SEISMOS · XVI Technical Week of Geology, Uniandes', es: 'SINERGIA SEISMOS · XVI Semana Técnica de Geología, Uniandes' },
       blurb: {
@@ -376,7 +376,7 @@
       }
     },
     {
-      tag: 'seis', year: '2023',
+      id: 'estructura-cortical', tag: 'seis', year: '2023',
       title: { en: 'Exploration of the Crustal Structure in Colombia: Application of Passive Seismic Techniques in the Colombian Territory', es: 'Exploration of the Crustal Structure in Colombia: Application of Passive Seismic Techniques in the Colombian Territory' },
       venue: { en: 'SINERGIA SEISMOS · XVI Technical Week of Geology, Uniandes', es: 'SINERGIA SEISMOS · XVI Semana Técnica de Geología, Uniandes' },
       blurb: {
@@ -385,7 +385,7 @@
       }
     },
     {
-      tag: 'gis', year: '',
+      id: 'experience-builder-ai', tag: 'gis', year: '',
       title: { en: 'ArcGIS Experience Builder for Developers: Creating AI Widgets', es: 'ArcGIS Experience Builder for Developers: Creating AI Widgets' },
       venue: { en: 'CUE Esri Colombia', es: 'CUE Esri Colombia' },
       embed: { url: 'https://geoapps.esri.co/GeminiAI/', title: 'AI widget' },
@@ -395,7 +395,7 @@
       }
     },
     {
-      tag: 'gis', year: '',
+      id: 'delfos', tag: 'gis', year: '',
       title: { en: 'Delfos – Data Analyst Center', es: 'Delfos – Centro de Análisis de Datos' },
       venue: { en: 'Data analysis center \u00b7 Spatial analysis', es: 'Centro de an\u00e1lisis de datos \u00b7 An\u00e1lisis espacial' },
       blurb: {
@@ -406,7 +406,7 @@
       embed: { url: 'https://uecinvestigacion.maps.arcgis.com/apps/dashboards/390bbab0018540ea9b5e485e3fc4c541', title: 'Delfos dashboard' }
     },
     {
-      tag: 'gis', year: '',
+      id: 'nara-fuentes', tag: 'gis', year: '',
       title: { en: 'Nara Fuentes – Historic Cartography', es: 'Nara Fuentes – Cartografía Histórica' },
       venue: { en: 'Digital cartography · ArcGIS', es: 'Cartografía digital · ArcGIS' },
       blurb: {
@@ -415,7 +415,7 @@
       }
     },
     {
-      tag: 'out', year: '2024',
+      id: 'rio-san-francisco', tag: 'out', year: '2024',
       title: { en: 'San Francisco River – Spotify Divulgation Project', es: 'Río San Francisco – Proyecto de divulgación en Spotify' },
       venue: { en: 'Minor in Scientific Narrative · Universidad de los Andes', es: 'Minor en Narrativa Científica · Universidad de los Andes' },
       blurb: {
@@ -425,7 +425,7 @@
       link: { url: 'https://open.spotify.com/show/3N7Cjv4DAF8ht6m9iAs9BT?si=4c85d22de96840c4&nd=1&dlsi=9274c22c29d74245', label: { en: 'Listen on Spotify', es: 'Escuchar en Spotify' } }
     },
     {
-      tag: 'dev', year: '', dev: true,
+      id: 'balanze', tag: 'dev', year: '', dev: true,
       title: { en: 'Balanze', es: 'Balanze' },
       venue: { en: '', es: '' },
       blurb: {

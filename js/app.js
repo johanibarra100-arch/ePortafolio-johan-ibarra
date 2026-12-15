@@ -180,8 +180,11 @@
     }).join('') + '</div><div class="sheet" id="sheet" aria-live="polite"></div><p class="shelf-hint label">' + esc(T('shelf_hint')) + '</p>';
 
     $$('#shelf .cover').forEach(function (c, i) {
-      var th = Terrain.thumb($('canvas', c), D.projects.indexOf(shelf[i]) + 3, palName);
+      var p = shelf[i], th = Terrain.thumb($('canvas', c), D.projects.indexOf(p) + 3, palName);
       thumbs.push(th);
+      var im = new Image(); im.alt = ''; im.decoding = 'async';
+      im.onload = function () { var art = $('.cover-art', c); art.innerHTML = ''; art.appendChild(im); c.classList.add('has-img'); };
+      if (p.cover) im.src = p.cover; else if (p.id) loadAny(im, 'assets/projects/' + p.id);
     });
     requestAnimationFrame(function () { thumbs.forEach(function (t) { t.redraw(); }); });
     selectCover(0, false);

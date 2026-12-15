@@ -80,3 +80,6 @@ Todas en `assets/` (sube los archivos a GitHub con la misma ruta; si falta algun
 
 ## SIG course maps (Maps screen)
 Images live in `assets/sig/e<exercise>-<NN>.jpg`; captions and descriptions are in `js/data.js` (`sig.sets`). Add a map by dropping a JPG there and adding one entry to the matching set.
+
+## Project covers (Projects screen)
+Drop `assets/projects/<id>.jpg` (or png/jpeg/webp). Without a file the cover shows the animated contour tile. Ids: ginebra-hidrogeno, soc-dona-juana (uses the first SOC map), espesor-cortical, estructura-cortical, experience-builder-ai, delfos, nara-fuentes, rio-san-francisco, balanze. Portrait 3:4 crops best.
