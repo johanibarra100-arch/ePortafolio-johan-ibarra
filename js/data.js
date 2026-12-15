@@ -448,7 +448,7 @@
       embed: { url: 'https://geoapps.esri.co/portal/apps/experiencebuilder/experience/?id=9b9edc3bf6524ec8a770cbd9fcbb2557', title: "Comisión Corográfica Routes – Interactive App" }
     },
     {
-      id: 'rio-san-francisco', tag: 'out', year: '2024',
+      id: 'rio-san-francisco', tag: 'out', year: '2023–Jun 2024',
       title: { en: 'San Francisco River – Spotify Divulgation Project', es: 'Río San Francisco – Proyecto de divulgación en Spotify' },
       venue: { en: 'Minor in Scientific Narrative · Universidad de los Andes', es: 'Minor en Narrativa Científica · Universidad de los Andes' },
       authors: b("Soundscape: Johan Alejandro Ibarra, with Charlotte De Beauvoir. Shortcast: edited by me, with the full support of the Source to Sink seedbed (Universidad de los Andes).", "Paisaje sonoro: Johan Alejandro Ibarra, con la compañía de Charlotte De Beauvoir. Shortcast: editado por mí, con todo el apoyo del semillero Source to Sink (Universidad de los Andes)."),
