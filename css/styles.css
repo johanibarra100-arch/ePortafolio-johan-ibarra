@@ -789,3 +789,20 @@ body:not([data-palette="paper"]) .org-logo[data-k="salzburg"] { filter: brightne
 @media (min-width: 901px) { #projects .cover { width: clamp(88px, 11.5vh, 140px); } #projects .shelf { padding-top: 32px; padding-bottom: 6px; } #projects .sheet-main { max-height: 30vh; } #projects .shelf-hint { display: none; } #projects .sheet { align-items: center; } }
 @media (min-width: 901px) { #projects .sheet-main { max-height: 41vh; } #projects .cover { width: clamp(90px, 12vh, 144px); } }
 @media (min-width: 901px) { #projects .sheet-main { max-height: 44vh; } #projects .sheet .blurb { font-size: clamp(11.5px, 1.5vh, 13px); line-height: 1.5; } #projects .sheet h3 { font-size: clamp(18px, 2.6vh, 26px); margin-bottom: 4px; } }
+
+/* ---- project covers: legible text on any image ---- */
+.cover { opacity: .85; filter: saturate(.85); }
+.cover::after { background: linear-gradient(180deg, rgba(0,0,0,.25) 0, transparent 22%, transparent 45%, rgba(0,0,0,.55) 100%); }
+.cover-top { font-size: 12px; letter-spacing: .06em; padding: 6px 8px; }
+.cover-top b { text-overflow: clip; }
+.cover-flag { top: 27px; font-size: 9px; padding: 2px 7px; background: rgba(6,10,18,.88); color: #fff; }
+.cover-title { background: rgba(6,10,18,.9); color: #fff; padding: 8px 9px 9px; font-size: 11px; line-height: 1.25; -webkit-line-clamp: 3; text-shadow: none; border-top: 2px solid var(--a); }
+@media (min-width: 901px) {
+  #projects .cover { width: clamp(112px, 14.5vh, 156px); aspect-ratio: 4 / 5; }
+  #projects .cover-title { font-size: 11.5px; }
+}
+.cover-top i { display: none; }
+.cover-top { font-size: 11.5px; letter-spacing: .04em; }
+.cover-flag { top: 25px; }
+.cover-title { -webkit-line-clamp: 4; font-size: 10.5px; }
+@media (min-width: 901px) { #projects .cover { aspect-ratio: 3 / 4; } #projects .cover-title { font-size: 10.5px; } }
