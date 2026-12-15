@@ -1,5 +1,9 @@
 /* German translations: English source string -> German. Used by app.js to add a `de` field to every {en, es} item. */
 window.DE = {
+ "Comisión Corográfica Routes – Interactive App": "Routen der Comisión Corográfica – Interaktive App",
+ "GEOGEEKS Geography Innovation Seedbed · ArcGIS Experience Builder": "Innovationsgruppe Geografie GEOGEEKS · ArcGIS Experience Builder",
+ "From the Geography Innovation Seedbed (GEOGEEKS) I designed an interactive application to explore the routes of the Chorographic Commission (1850–1859), based on the Agustín Codazzi documentary collection. It lets users see the origin and destination of each route and tell apart its relevant points. It was developed with Esri Colombia and Prof. Stefania Gallini's team, and shown in the exhibition “CODAZZI, cartographies of a global archive” (Universidad Nacional de Colombia, 2024).": "Aus der Innovationsgruppe Geografie (GEOGEEKS) heraus habe ich eine interaktive Anwendung zur Erkundung der Routen der Chorographischen Kommission (1850–1859) entworfen, basierend auf der Dokumentensammlung von Agustín Codazzi. Sie zeigt Start und Ziel jeder Route und unterscheidet ihre wichtigen Punkte. Entwickelt mit Esri Colombia und dem Team von Prof. Stefania Gallini und gezeigt in der Ausstellung „CODAZZI, Kartografien eines globalen Archivs“ (Universidad Nacional de Colombia, 2024).",
+
  "The Bogotá Crime Spatial Analysis": "Räumliche Analyse der Kriminalität in Bogotá",
  "Is theft in Bogotá an isolated event, or does it follow spatial patterns?": "Sind Diebstähle in Bogotá Einzelfälle oder folgen sie räumlichen Mustern?",
  "World Water Day: Water for Peace": "Weltwassertag: Wasser für den Frieden",

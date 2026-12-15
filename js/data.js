@@ -422,6 +422,16 @@
       embed: { url: 'https://geoapps.esri.co/portal/apps/experiencebuilder/experience/?id=dda35b2d11fd49e28058bbd026be85d4', title: 'Nara Fuentes – Historic Cartography' }
     },
     {
+      id: 'comision-corografica', tag: 'gis', year: '2024',
+      title: { en: "Comisión Corográfica Routes – Interactive App", es: "Rutas de la Comisión Corográfica – Aplicativo interactivo" },
+      venue: { en: "GEOGEEKS Geography Innovation Seedbed · ArcGIS Experience Builder", es: "Semillero de Innovación Geografía GEOGEEKS · ArcGIS Experience Builder" },
+      blurb: {
+        en: "From the Geography Innovation Seedbed (GEOGEEKS) I designed an interactive application to explore the routes of the Chorographic Commission (1850–1859), based on the Agustín Codazzi documentary collection. It lets users see the origin and destination of each route and tell apart its relevant points. It was developed with Esri Colombia and Prof. Stefania Gallini's team, and shown in the exhibition “CODAZZI, cartographies of a global archive” (Universidad Nacional de Colombia, 2024).",
+        es: "Desde el Semillero de Innovación Geografía (GEOGEEKS) diseñé un aplicativo interactivo para consultar las rutas de la Comisión Corográfica (1850–1859), a partir de la colección documental de Agustín Codazzi. Permite conocer el origen y destino de cada ruta y diferenciar sus puntos relevantes. Se desarrolló junto con Esri Colombia y el equipo de la profesora Stefania Gallini, y se presentó en la exposición “CODAZZI, cartografías de un archivo global” (Universidad Nacional de Colombia, 2024)."
+      },
+      embed: { url: 'https://geoapps.esri.co/portal/apps/experiencebuilder/experience/?id=9b9edc3bf6524ec8a770cbd9fcbb2557', title: "Comisión Corográfica Routes – Interactive App" }
+    },
+    {
       id: 'rio-san-francisco', tag: 'out', year: '2024',
       title: { en: 'San Francisco River – Spotify Divulgation Project', es: 'Río San Francisco – Proyecto de divulgación en Spotify' },
       venue: { en: 'Minor in Scientific Narrative · Universidad de los Andes', es: 'Minor en Narrativa Científica · Universidad de los Andes' },
