@@ -24,7 +24,7 @@
       poster: 'Poster', talk: 'Talk', workshop: 'Workshop', open: 'View post',
       skip: 'Skip to content',
       launch: 'Launch live', live: 'live demo', open_tab: 'Open in new tab', loading: 'Loading… if nothing appears, open it in a new tab.',
-      sec_path: 'Path', d_more: 'See details', sig_jump: 'GIS course maps', sig_open: 'Enlarge', sig_prev: 'Previous map', sig_next: 'Next map', d_cert: 'opens certificate on Coursera', shelf_hint: '← → browse · ↑ ↓ change category · Enter launch', d_miles: 'Milestones', d_path: 'Study path', d_events: 'Events held', m_open: 'Open the project', m_enlarge: 'Enlarge', d_courses: 'courses', sec_honours: 'Honours & awards', sec_reflect: 'Reflection', sec_funding: 'Funding, partners & credits', fund_short: 'Co-funded by the European Union · Erasmus Mundus CDE', g_short: 'Short-term goal', g_long: 'Long-term goal', f_partners: 'Consortium partners', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
+      sec_path: 'Path', d_more: 'See details', sig_jump: 'Course maps', sig_open: 'Enlarge', sig_prev: 'Previous map', sig_next: 'Next map', d_cert: 'opens certificate on Coursera', shelf_hint: '← → browse · ↑ ↓ change category · Enter launch', d_miles: 'Milestones', d_path: 'Study path', d_events: 'Events held', m_open: 'Open the project', m_enlarge: 'Enlarge', d_courses: 'courses', sec_honours: 'Honours & awards', sec_reflect: 'Reflection', sec_funding: 'Funding, partners & credits', fund_short: 'Co-funded by the European Union · Erasmus Mundus CDE', g_short: 'Short-term goal', g_long: 'Long-term goal', f_partners: 'Consortium partners', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
       sec_target: 'Career target', keywords: 'Keywords', sec_skills: 'Skills map',
       sk_know: 'Knowledge', sk_tech: 'Technical skills', sk_trans: 'Transversal skills', cv_dl: 'Download CV',
       f_title: 'Send me a message', f_name: 'Name', f_email: 'Email', f_msg: 'Message', f_send: 'Send message', f_sending: 'Sending…',
@@ -44,7 +44,7 @@
       poster: 'Póster', talk: 'Charla', workshop: 'Taller', open: 'Ver publicación',
       skip: 'Ir al contenido',
       launch: 'Ver en vivo', live: 'demo en vivo', open_tab: 'Abrir en pestaña nueva', loading: 'Cargando… si no aparece nada, ábrelo en una pestaña nueva.',
-      sec_path: 'Trayectoria', d_more: 'Ver detalle', sig_jump: 'Mapas del curso de SIG', sig_open: 'Ampliar', sig_prev: 'Mapa anterior', sig_next: 'Mapa siguiente', d_cert: 'abre el certificado en Coursera', shelf_hint: '← → explorar · ↑ ↓ cambiar categoría · Enter abrir', d_miles: 'Hitos', d_path: 'Ruta de estudio', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', m_enlarge: 'Ampliar', d_courses: 'cursos', sec_honours: 'Reconocimientos', sec_reflect: 'Reflexión', sec_funding: 'Financiación, socios y créditos', fund_short: 'Cofinanciado por la Unión Europea · Erasmus Mundus CDE', g_short: 'Meta a corto plazo', g_long: 'Meta a largo plazo', f_partners: 'Socios del consorcio', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
+      sec_path: 'Trayectoria', d_more: 'Ver detalle', sig_jump: 'Mapas de cursos', sig_open: 'Ampliar', sig_prev: 'Mapa anterior', sig_next: 'Mapa siguiente', d_cert: 'abre el certificado en Coursera', shelf_hint: '← → explorar · ↑ ↓ cambiar categoría · Enter abrir', d_miles: 'Hitos', d_path: 'Ruta de estudio', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', m_enlarge: 'Ampliar', d_courses: 'cursos', sec_honours: 'Reconocimientos', sec_reflect: 'Reflexión', sec_funding: 'Financiación, socios y créditos', fund_short: 'Cofinanciado por la Unión Europea · Erasmus Mundus CDE', g_short: 'Meta a corto plazo', g_long: 'Meta a largo plazo', f_partners: 'Socios del consorcio', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
       sec_target: 'Objetivo profesional', keywords: 'Palabras clave', sec_skills: 'Mapa de habilidades',
       sk_know: 'Conocimientos', sk_tech: 'Habilidades técnicas', sk_trans: 'Habilidades transversales', cv_dl: 'Descargar CV',
       f_title: 'Envíame un mensaje', f_name: 'Nombre', f_email: 'Correo', f_msg: 'Mensaje', f_send: 'Enviar mensaje', f_sending: 'Enviando…',
@@ -528,10 +528,13 @@
     var S = D.sig; if (!S) return;
     $('#sig-title').textContent = L(S.title); $('#sig-intro').textContent = L(S.intro);
     $('#sig-jump').innerHTML = esc(T('sig_jump')) + ' <b>' + S.sets.length + '</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    var num = 0;
     $('#sig-sets').innerHTML = S.sets.map(function (s, i) {
-      var n = s.maps.length;
-      return '<article class="sigset" data-set="' + i + '" aria-labelledby="sg' + i + '">' +
-        '<div class="sig-copy"><span class="sig-n" aria-hidden="true">' + pad2(i + 1) + '</span><h4 id="sg' + i + '">' + esc(L(s.title)) + '</h4>' +
+      var n = s.maps.length, hd = '';
+      if (s.head) { num = 0; hd = '<div class="sig-head"><h3 class="sec">' + esc(L(s.head.title)) + '</h3><p class="sig-intro">' + esc(L(s.head.intro)) + '</p></div>'; }
+      num++;
+      return hd + '<article class="sigset" data-set="' + i + '" aria-labelledby="sg' + i + '">' +
+        '<div class="sig-copy"><span class="sig-n" aria-hidden="true">' + pad2(num) + '</span><h4 id="sg' + i + '">' + esc(L(s.title)) + '</h4>' +
         '<p class="label">' + esc(L(s.when)) + (s.tool ? ' · ' + esc(s.tool) : '') + ' · ' + n + ' maps</p><p class="sig-text">' + esc(L(s.text)) + '</p></div>' +
         '<div class="car" role="group" aria-roledescription="carousel" aria-label="' + esc(L(s.title)) + '">' +
         '<div class="car-track" tabindex="0">' + s.maps.map(function (m, k) {

@@ -88,14 +88,12 @@
         text: b('Vegetation indices and structural lineaments from DEM and hillshade to flag disturbed soils.', 'Índices de vegetación y lineamientos estructurales a partir de DEM y sombreado para señalar suelos alterados.'), link: 'https://geoapps.esri.co/portal/apps/storymaps/stories/a8d1235af2ce41c7a073a6324b96a4cf' },
       { id: 'soc-dona-juana', title: b('Soil organic carbon, Doña Juana Volcanic Complex', 'Carbono orgánico del suelo, Complejo Volcánico Doña Juana'), tool: 'Python · Remote Sensing',
         text: b('Machine-learning prediction of SOC from vegetation indices and a DEM.', 'Predicción de COS con machine learning a partir de índices de vegetación y un DEM.'), link: 'https://repositorio.uniandes.edu.co/entities/publication/55386fa2-6e2c-45a9-a184-c25669739efc' },
-      { id: 'corteza-3d-andes', title: b('3D crustal thickness model, Colombian Andes', 'Modelo 3D del espesor cortical, Andes colombianos'), tool: 'ArcGIS Pro · Python',
-        text: b('Receiver-function crustal thickness mapped in 3D along the Andes.', 'Espesor cortical por funciones del receptor cartografiado en 3D a lo largo de los Andes.') },
       { id: 'cartografia-historica', title: b('Historic cartography, georeferenced', 'Cartografía histórica georreferenciada'), tool: 'ArcGIS',
         text: b('Historic maps digitized and georeferenced for new spatial analyses.', 'Mapas históricos digitalizados y georreferenciados para nuevos análisis espaciales.') },
-      { id: 'delfos-dashboard', title: b('Delfos: spatial analysis of high-impact crime', 'Delfos: análisis espacial de delitos de alto impacto'), tool: 'ArcGIS Dashboards',
+      { id: 'delfos-dashboard', title: b('Delfos: spatial analysis of high-impact crime', 'Delfos: análisis espacial de delitos de alto impacto'), tool: 'ArcGIS Dashboards', embed: 'https://uecinvestigacion.maps.arcgis.com/apps/dashboards/52a646ef2a524cf89ffb58f5d2d37728',
         text: b('Dashboard of National Police data on homicides and other high-impact crimes.', 'Tablero con datos de la Policía Nacional sobre homicidios y otros delitos de alto impacto.'), link: 'https://uecinvestigacion.maps.arcgis.com/apps/dashboards/390bbab0018540ea9b5e485e3fc4c541' },
-      { id: 'rio-san-francisco', title: b('The San Francisco River beneath Bogotá', 'El río San Francisco bajo Bogotá'), tool: 'QGIS · ArcGIS',
-        text: b('Physical and social setting of the buried river.', 'Entorno físico y social del río canalizado.') }
+      { id: 'experience-builder-ai', title: b('ArcGIS Experience Builder for Developers: Creating AI Widgets', 'ArcGIS Experience Builder for Developers: creación de widgets con IA'), tool: 'Experience Builder · Gemini AI', embed: 'https://geoapps.esri.co/GeminiAI/',
+        text: b('Custom Experience Builder widgets that bring generative AI into a web GIS app.', 'Widgets personalizados de Experience Builder que llevan la IA generativa a una aplicación web SIG.'), link: 'https://geoapps.esri.co/GeminiAI/' },
     ],
 
     /* Detail panels opened from Profile > Path (items with `detail`) */
@@ -270,6 +268,20 @@
         { src: 'assets/sig/e9-02.jpg', w: 1036, h: 1600, cap: b("Density points of multidimensional poverty in rural areas", "Puntos de densidad de la pobreza multidimensional en zonas rurales") },
         { src: 'assets/sig/e9-03.jpg', w: 1036, h: 1600, cap: b("Density points of multidimensional poverty in rural and urban areas", "Puntos de densidad de la pobreza multidimensional en zonas rurales y urbanas") },
         { src: 'assets/sig/e9-04.jpg', w: 1036, h: 1600, cap: b("Close-up of areas of interest of poverty density points, rural and urban", "Acercamiento a zonas de interés de los puntos de densidad de pobreza, rural y urbana") }
+      ] },
+      { id: 'rs1', head: { title: b("Advanced Remote Sensing", "Teledetección avanzada"), intro: b("Two assignments from the Advanced Remote Sensing course, University of Salzburg (Geoinformatics Department, 2026): image segmentation and Sentinel-1 radar flood mapping.", "Dos trabajos del curso Advanced Remote Sensing, Universidad de Salzburgo (Departamento de Geoinformática, 2026): segmentación de imágenes y cartografía de inundaciones con radar Sentinel-1.") }, when: b("2026", "2026"), tool: "eCognition · ArcGIS Pro · Sentinel-2", title: b("Image segmentation: eCognition vs. ArcGIS Pro", "Segmentación de imágenes: eCognition vs. ArcGIS Pro"), text: b("Visual comparison of Multiresolution Segmentation (eCognition) and Segment Mean Shift (ArcGIS Pro) on a Sentinel-2 scene: parcels, urban areas and a lake.", "Comparación visual de Multiresolution Segmentation (eCognition) y Segment Mean Shift (ArcGIS Pro) sobre una escena Sentinel-2: parcelas, zonas urbanas y un lago."), maps: [
+        { src: 'assets/sig/r1-01.jpg', w: 1181, h: 664, cap: b("Multiresolution Segmentation in eCognition over a Sentinel-2 colour-infrared composite, with three areas of interest", "Multiresolution Segmentation en eCognition sobre una composición infrarrojo color de Sentinel-2, con tres zonas de interés") },
+        { src: 'assets/sig/r1-02.jpg', w: 1163, h: 704, cap: b("Segment Mean Shift in ArcGIS Pro over the same Sentinel-2 composite, with the same three areas of interest", "Segment Mean Shift en ArcGIS Pro sobre la misma composición Sentinel-2, con las mismas tres zonas de interés") }
+      ] },
+      { id: 'rs2', when: b("2026", "2026"), tool: "SNAP · ArcGIS Pro · Sentinel-1", title: b("Flood mapping with Sentinel-1 radar, Córdoba", "Mapeo de inundaciones con radar Sentinel-1, Córdoba"), text: b("Pre- and post-event Sentinel-1 GRD images (21 Jan and 2 Feb 2026) processed in SNAP and mapped in ArcGIS Pro: Sigma0 backscatter, before/after ratio and a water mask for the Sinú River floods.", "Imágenes Sentinel-1 GRD antes y después del evento (21 ene y 2 feb 2026) procesadas en SNAP y cartografiadas en ArcGIS Pro: retrodispersión Sigma0, razón antes/después y máscara de agua de las inundaciones del río Sinú."), maps: [
+        { src: 'assets/sig/r2-01.jpg', w: 1299, h: 919, cap: b("Context map of the study area: the Sinú River in Córdoba, Colombia", "Mapa de contexto de la zona de estudio: río Sinú en Córdoba, Colombia") },
+        { src: 'assets/sig/r2-02.jpg', w: 1367, h: 882, cap: b("Area of interest (green) over the full Sentinel-1 image", "Área de interés (verde) sobre la imagen completa de Sentinel-1") },
+        { src: 'assets/sig/r2-03.jpg', w: 548, h: 775, cap: b("Sigma0 VH, 21/01/2026 (pre-event)", "Sigma0 VH, 21/01/2026 (antes del evento)") },
+        { src: 'assets/sig/r2-04.jpg', w: 553, h: 782, cap: b("Sigma0 VH, 02/02/2026 (post-event)", "Sigma0 VH, 02/02/2026 (después del evento)") },
+        { src: 'assets/sig/r2-05.jpg', w: 562, h: 795, cap: b("Sigma0 VV, 21/01/2026 (pre-event)", "Sigma0 VV, 21/01/2026 (antes del evento)") },
+        { src: 'assets/sig/r2-06.jpg', w: 564, h: 799, cap: b("Sigma0 VV, 02/02/2026 (post-event)", "Sigma0 VV, 02/02/2026 (después del evento)") },
+        { src: 'assets/sig/r2-07.jpg', w: 922, h: 1014, cap: b("Colour ramp of the VV ratio between pre- and post-event images", "Rampa de color de la razón VV entre las imágenes previa y posterior al evento") },
+        { src: 'assets/sig/r2-08.jpg', w: 913, h: 1004, cap: b("Flooded areas on 02/02/2026 (ratio threshold 0.47)", "Áreas inundadas el 02/02/2026 (umbral de razón 0.47)") }
       ] }
       ]
     },
