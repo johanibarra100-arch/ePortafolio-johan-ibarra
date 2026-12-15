@@ -97,6 +97,12 @@
         text: b('Dashboard of National Police data on homicides and other high-impact crimes.', 'Tablero con datos de la Policía Nacional sobre homicidios y otros delitos de alto impacto.'), link: 'https://uecinvestigacion.maps.arcgis.com/apps/dashboards/52a646ef2a524cf89ffb58f5d2d37728' },
       { id: 'experience-builder-ai', title: b('ArcGIS Experience Builder for Developers: Creating AI Widgets', 'ArcGIS Experience Builder for Developers: creación de widgets con IA'), tool: 'Experience Builder · Gemini AI', embed: 'https://geoapps.esri.co/GeminiAI/',
         text: b('Custom Experience Builder widgets that bring generative AI into a web GIS app.', 'Widgets personalizados de Experience Builder que llevan la IA generativa a una aplicación web SIG.'), link: 'https://geoapps.esri.co/GeminiAI/' },
+      { id: 'bogota-crime', title: b("The Bogotá Crime Spatial Analysis", "Análisis espacial del crimen en Bogotá"), tool: 'ArcGIS StoryMaps', embed: 'https://geoapps.esri.co/portal/apps/storymaps/stories/1b6c032b85714619aa25b7297cd21a39',
+        text: b("Is theft in Bogotá an isolated event, or does it follow spatial patterns?", "¿Es el hurto en Bogotá un hecho aislado o tiene patrones espaciales?"), link: 'https://geoapps.esri.co/portal/apps/storymaps/stories/1b6c032b85714619aa25b7297cd21a39' },
+      { id: 'dia-mundial-agua', title: b("World Water Day: Water for Peace", "Día Mundial del Agua: agua para la paz"), tool: 'ArcGIS StoryMaps', embed: 'https://geoapps.esri.co/portal/apps/storymaps/stories/7fcf58365c0f41a48f23076db940c2c2',
+        text: b("A story map for World Water Day on water as a path to peace.", "Un story map para el Día Mundial del Agua sobre el agua como camino hacia la paz."), link: 'https://geoapps.esri.co/portal/apps/storymaps/stories/7fcf58365c0f41a48f23076db940c2c2' },
+      { id: 'cartografia-historico-digital', title: b("Historic/digital cartography of Colombia, Ecuador and Panama", "Cartografía histórico/digital de Colombia, Ecuador y Panamá"), tool: 'ArcGIS StoryMaps', embed: 'https://geoapps.esri.co/portal/apps/storymaps/stories/e15d9160a71d40dfb9df1e9517bfe02d',
+        text: b("Past and present of a fascinating craft.", "Pasado y presente de un oficio fascinante."), link: 'https://geoapps.esri.co/portal/apps/storymaps/stories/e15d9160a71d40dfb9df1e9517bfe02d' },
     ],
 
     /* Detail panels opened from Profile > Path (items with `detail`) */

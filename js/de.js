@@ -1,5 +1,12 @@
 /* German translations: English source string -> German. Used by app.js to add a `de` field to every {en, es} item. */
 window.DE = {
+ "The Bogotá Crime Spatial Analysis": "Räumliche Analyse der Kriminalität in Bogotá",
+ "Is theft in Bogotá an isolated event, or does it follow spatial patterns?": "Sind Diebstähle in Bogotá Einzelfälle oder folgen sie räumlichen Mustern?",
+ "World Water Day: Water for Peace": "Weltwassertag: Wasser für den Frieden",
+ "A story map for World Water Day on water as a path to peace.": "Eine Story Map zum Weltwassertag über Wasser als Weg zum Frieden.",
+ "Historic/digital cartography of Colombia, Ecuador and Panama": "Historisch-digitale Kartografie von Kolumbien, Ecuador und Panama",
+ "Past and present of a fascinating craft.": "Vergangenheit und Gegenwart eines faszinierenden Handwerks.",
+
  "Nationality": "Nationalität",
  "Colombia": "Kolumbien",
  "A productivity app focused on building healthy habits. Created as my first experiment in mobile development together with generative AI tools.": "Eine Produktivitäts-App, die auf den Aufbau gesunder Gewohnheiten ausgerichtet ist. Entstanden als mein erstes Experiment mit Mobile-Entwicklung und generativen KI-Werkzeugen.",
