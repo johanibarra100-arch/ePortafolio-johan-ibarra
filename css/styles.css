@@ -716,7 +716,7 @@ body[data-palette="paper"] .brand img, body[data-palette="paper"] .brand svg { f
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- GIS course maps: sections with carousels ---------- */
-#maps .atlas { flex: 0 0 auto; height: max(560px, calc(100dvh - 230px)); min-height: 0; }
+
 .sig-jump { align-self: center; margin: 22px auto 0; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; transition: background .15s, color .15s; }
 .sig-jump b { font-family: var(--display); font-weight: 400; font-size: 18px; letter-spacing: .04em; color: var(--a); }
 .sig-jump svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.6s ease-in-out infinite; }
@@ -755,3 +755,13 @@ body[data-palette="paper"] .brand img, body[data-palette="paper"] .brand svg { f
 @media (max-width: 900px) { .mapsheet-frame.is-live { height: 58vh; } }
 
 .sig-head { margin: 64px 0 0; }
+
+.mapsheet-frame.is-car { cursor: default; }
+.mapsheet-frame.is-car .car-track { position: absolute; inset: 0; border: 0; }
+.mapsheet-frame.is-car .car-slide { height: 100%; }
+.mapsheet-frame.is-car .pcar-btn { top: calc(50% - 22px); }
+.mapsheet-block .car-foot { padding-top: 8px; }
+.mapsheet-frame.is-car .car-slide img { position: static; width: 100%; height: 100%; object-fit: contain; }
+.mapsheet-frame.is-car .car-slide button { cursor: zoom-in; }
+.mapsheet-frame.is-car { max-height: 41vh; aspect-ratio: auto; height: 41vh; }
+@media (max-width: 900px) { .mapsheet-frame.is-car { height: 52vh; max-height: none; } }

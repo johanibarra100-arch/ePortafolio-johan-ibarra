@@ -144,7 +144,7 @@
 
     renderProjects(currentFilter);
     renderTalks();
-    renderMaps(); renderSig();
+    renderMaps();
     updateHint();
   }
 
@@ -246,13 +246,32 @@
     return '';
   }
 
+  /* course maps (D.sig.sets) join the gallery as entries with `slides` */
+  if (D.sig && !D._sigMerged) {
+    D._sigMerged = true;
+    D.sig.sets.forEach(function (s, i) {
+      D.maps.push({ id: s.id, title: s.title, tool: s.tool || (i < 9 ? 'ArcGIS Pro · SIG · Uniandes' : ''), text: s.text, slides: s.maps });
+    });
+  }
   var mSel = 0, mImg = [];
+  function slideIdx() { var t = $('#atlas-stage .car-track'); return t ? Math.round(t.scrollLeft / (t.clientWidth || 1)) : 0; }
+  function carGo(k) {
+    var t = $('#atlas-stage .car-track'); if (!t) return;
+    var n = t.children.length; k = (k + n) % n; t.scrollTo({ left: k * t.clientWidth, behavior: 'smooth' });
+  }
+  function carUpd() {
+    var m = D.maps[mSel], st = $('#atlas-stage'); if (!m.slides) return;
+    var k = Math.min(slideIdx(), m.slides.length - 1), c = $('.car-cap', st);
+    if (c) c.textContent = (k + 1) + '/' + m.slides.length + ' · ' + L(m.slides[k].cap);
+    $$('.car-dots button', st).forEach(function (d, j) { d.setAttribute('aria-current', j === k); });
+  }
   function renderMaps() {
     $('#map-grid').innerHTML = '<ul class="atlas-list" id="atlas-list" role="listbox" aria-label="' + esc(T('m_maps')) + '">' + D.maps.map(function (m, i) {
       return '<li><button type="button" role="option" data-map="' + i + '" aria-selected="false"><b>' + esc(L(m.title)) + '</b><i>' + esc(m.tool || '') + '</i></button></li>';
     }).join('') + '</ul><div class="atlas-stage" id="atlas-stage"></div>';
     mImg = [];
     D.maps.forEach(function (m, i) {
+      if (m.slides) return;
       var img = new Image(); img.alt = L(m.title); img.decoding = 'async';
       img.onload = function () { mImg[i] = img; if (i === mSel) selectMap(mSel, false); };
       if (m.src) img.src = m.src; else loadAny(img, 'assets/maps/' + m.id);
@@ -267,23 +286,32 @@
     if (scroll !== false) { var cur = $('#atlas-list .is-sel'); if (cur) cur.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     var m = D.maps[mSel], st = $('#atlas-stage');
     if (stageThumb) stageThumb.stop();
-    var live = !!m.embed;
+    var live = !!m.embed, car = !!m.slides;
     st.innerHTML = '<figure class="mapsheet">' + (live
       ? '<div class="mapsheet-frame is-live"><iframe src="' + esc(m.embed) + '" title="' + esc(L(m.title)) + '" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
+      : car ? '<div class="mapsheet-frame is-car" role="group" aria-roledescription="carousel" aria-label="' + esc(L(m.title)) + '"><div class="car-track" tabindex="0">' + m.slides.map(function (sl, k) {
+          return '<figure class="car-slide"><button type="button" data-copen="' + k + '" aria-label="' + esc(T('sig_open') + ': ' + L(sl.cap)) + '"><img src="' + esc(sl.src) + '" width="' + sl.w + '" height="' + sl.h + '" alt="' + esc(L(sl.cap)) + '" ' + (k ? 'loading="lazy" ' : '') + 'decoding="async"></button></figure>'; }).join('') + '</div>' +
+          (m.slides.length > 1 ? '<button type="button" class="pcar-btn prev" data-cprev aria-label="' + esc(T('sig_prev')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pcar-btn next" data-cnext aria-label="' + esc(T('sig_next')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' : '') + '</div>'
       : '<button type="button" class="mapsheet-frame" data-mapopen="' + mSel + '" aria-label="' + esc(L(m.title)) + '"><canvas aria-hidden="true"></canvas>' +
       '<i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>' +
       '<svg class="north" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2l7 22-7-5-7 5z"/><text x="12" y="31" text-anchor="middle">N</text></svg></button>') +
-      '<figcaption class="mapsheet-block"><div><p class="label">' + esc(m.tool || '') + ' · ' + (mSel + 1) + '/' + n + '</p><h3>' + esc(L(m.title)) + '</h3><p>' + esc(L(m.text || {})) + '</p></div>' +
-      '<div class="sheet-actions">' + (mImg[mSel] && !live ? '<button type="button" class="btn btn-ghost" data-mapopen="' + mSel + '"><span>' + esc(T('m_enlarge')) + '</span>' + ARROW + '</button>' : '') +
+      '<figcaption class="mapsheet-block"><div><p class="label">' + esc(m.tool || '') + ' · ' + (mSel + 1) + '/' + n + '</p><h3>' + esc(L(m.title)) + '</h3><p>' + esc(L(m.text || {})) + '</p>' + (car ? '<div class="car-foot"><p class="car-cap" aria-live="polite"></p>' + (m.slides.length > 1 ? '<div class="car-dots">' + m.slides.map(function (x, k) { return '<button type="button" data-cdot="' + k + '" aria-label="' + (k + 1) + ' / ' + m.slides.length + '"></button>'; }).join('') + '</div>' : '') + '</div>' : '') + '</div>' +
+      '<div class="sheet-actions">' + (mImg[mSel] && !live && !car ? '<button type="button" class="btn btn-ghost" data-mapopen="' + mSel + '"><span>' + esc(T('m_enlarge')) + '</span>' + ARROW + '</button>' : '') +
       (m.link ? '<a class="btn" href="' + esc(m.link) + '" target="_blank" rel="noopener"><span>' + esc(T('m_open')) + '</span>' + ARROW + '</a>' : '') + '</div></figcaption></figure>';
     var frame = $('.mapsheet-frame', st), cv = $('canvas', frame);
     if (live) { stageThumb = null; return; }
+    if (car) { stageThumb = null; var tr = $('.car-track', st); tr.addEventListener('scroll', carUpd, { passive: true }); carUpd(); return; }
     if (mImg[mSel]) { cv.remove(); var im = mImg[mSel].cloneNode(); frame.insertBefore(im, frame.firstChild); stageThumb = null; }
     else { stageThumb = Terrain.thumb(cv, 70 + mSel, palName); requestAnimationFrame(function () { stageThumb.redraw(); stageThumb.start(); }); }
   }
-  function openMap(i) {
+  function openMap(i, k) {
     var m = D.maps[i], img = mImg[i];
     $('#detail-title').textContent = L(m.title);
+    if (m.slides) {
+      var sl = m.slides[k || 0];
+      $('#detail-body').innerHTML = '<figure class="sig-big"><img src="' + esc(sl.src) + '" alt="' + esc(L(sl.cap)) + '"><figcaption>' + ((k || 0) + 1) + '/' + m.slides.length + ' · ' + esc(L(sl.cap)) + '</figcaption></figure>';
+      $('#detail-body').scrollTop = 0; ddlg.showModal(); return;
+    }
     var h = img ? '<figure class="map-big"><img src="' + esc(img.src) + '" alt="' + esc(L(m.title)) + '"></figure>' : '';
     h += '<p class="detail-intro">' + (m.tool ? '<b>' + esc(m.tool) + '</b> · ' : '') + esc(L(m.text || {})) + '</p>';
     if (m.link) h += '<a class="btn btn-sm btn-ghost" href="' + esc(m.link) + '" target="_blank" rel="noopener"><span>' + esc(T('m_open')) + '</span>' + ARROW + '</a>';
@@ -418,10 +446,12 @@
       return;
     }
     if (screen === 'maps') {
-      if ($('#maps .screen-body').scrollTop > 80) return;
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); selectMap(mSel + 1); }
+      var hasCar = !!D.maps[mSel].slides;
+      if (e.key === 'ArrowRight' && hasCar) { e.preventDefault(); carGo(slideIdx() + 1); }
+      else if (e.key === 'ArrowLeft' && hasCar) { e.preventDefault(); carGo(slideIdx() - 1); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); selectMap(mSel + 1); }
       else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); selectMap(mSel - 1); }
-      else if (e.key === 'Enter' && document.activeElement === document.body && mImg[mSel]) { openMap(mSel); }
+      else if (e.key === 'Enter' && document.activeElement === document.body && (mImg[mSel] || hasCar)) { openMap(mSel, hasCar ? slideIdx() : 0); }
       return;
     }
     if (screen === 'projects') {
@@ -522,60 +552,13 @@
   ddlg.addEventListener('click', function (e) { if (e.target === ddlg) ddlg.close(); });
   $('#detail-close').addEventListener('click', function () { ddlg.close(); });
 
-  /* ---------- GIS course maps: one section per exercise, each with a carousel ---------- */
-  function pad2(n) { return (n < 10 ? '0' : '') + n; }
-  function renderSig() {
-    var S = D.sig; if (!S) return;
-    $('#sig-title').textContent = L(S.title); $('#sig-intro').textContent = L(S.intro);
-    $('#sig-jump').innerHTML = esc(T('sig_jump')) + ' <b>' + S.sets.length + '</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-    var num = 0;
-    $('#sig-sets').innerHTML = S.sets.map(function (s, i) {
-      var n = s.maps.length, hd = '';
-      if (s.head) { num = 0; hd = '<div class="sig-head"><h3 class="sec">' + esc(L(s.head.title)) + '</h3><p class="sig-intro">' + esc(L(s.head.intro)) + '</p></div>'; }
-      num++;
-      return hd + '<article class="sigset" data-set="' + i + '" aria-labelledby="sg' + i + '">' +
-        '<div class="sig-copy"><span class="sig-n" aria-hidden="true">' + pad2(num) + '</span><h4 id="sg' + i + '">' + esc(L(s.title)) + '</h4>' +
-        '<p class="label">' + esc(L(s.when)) + (s.tool ? ' · ' + esc(s.tool) : '') + ' · ' + n + ' maps</p><p class="sig-text">' + esc(L(s.text)) + '</p></div>' +
-        '<div class="car" role="group" aria-roledescription="carousel" aria-label="' + esc(L(s.title)) + '">' +
-        '<div class="car-track" tabindex="0">' + s.maps.map(function (m, k) {
-          return '<figure class="car-slide"><button type="button" data-sigopen="' + i + ',' + k + '" aria-label="' + esc(T('sig_open') + ': ' + L(m.cap)) + '"><img src="' + esc(m.src) + '" width="' + m.w + '" height="' + m.h + '" alt="' + esc(L(m.cap)) + '" loading="lazy" decoding="async"></button></figure>';
-        }).join('') + '</div>' +
-        (n > 1 ? '<button type="button" class="pcar-btn prev" data-sigprev="' + i + '" aria-label="' + esc(T('sig_prev')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
-          '<button type="button" class="pcar-btn next" data-signext="' + i + '" aria-label="' + esc(T('sig_next')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' : '') +
-        '<div class="car-foot"><p class="car-cap" aria-live="polite"></p>' + (n > 1 ? '<div class="car-dots">' + s.maps.map(function (m, k) { return '<button type="button" data-sigdot="' + i + ',' + k + '" aria-label="' + (k + 1) + ' / ' + n + '"></button>'; }).join('') + '</div>' : '') + '</div></div></article>';
-    }).join('');
-    $$('.sigset').forEach(function (art) {
-      var tr = $('.car-track', art), i = +art.getAttribute('data-set');
-      function upd() {
-        var k = Math.round(tr.scrollLeft / (tr.clientWidth || 1)), m = D.sig.sets[i].maps[k]; if (!m) return;
-        $('.car-cap', art).textContent = (k + 1) + '/' + D.sig.sets[i].maps.length + ' · ' + L(m.cap);
-        $$('.car-dots button', art).forEach(function (d, j) { d.setAttribute('aria-current', j === k); });
-      }
-      tr.addEventListener('scroll', upd, { passive: true }); upd();
-      tr.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); sigGo(i, Math.round(tr.scrollLeft / tr.clientWidth) + (e.key === 'ArrowRight' ? 1 : -1)); }
-      });
-    });
-  }
-  function sigGo(i, k) {
-    var art = $('.sigset[data-set="' + i + '"]'), tr = $('.car-track', art), n = D.sig.sets[i].maps.length;
-    k = (k + n) % n; tr.scrollTo({ left: k * tr.clientWidth, behavior: 'smooth' });
-  }
-  function sigOpen(i, k) {
-    var m = D.sig.sets[i].maps[k];
-    $('#detail-title').textContent = L(D.sig.sets[i].title);
-    $('#detail-body').innerHTML = '<figure class="sig-big"><img src="' + esc(m.src) + '" alt="' + esc(L(m.cap)) + '"><figcaption>' + (k + 1) + '/' + D.sig.sets[i].maps.length + ' · ' + esc(L(m.cap)) + '</figcaption></figure>';
-    $('#detail-body').scrollTop = 0; ddlg.showModal();
-  }
-
   /* ---------- delegated UI events ---------- */
   document.addEventListener('click', function (e) {
-    var sp = e.target.closest('[data-sigprev]'), sn = e.target.closest('[data-signext]'), sd = e.target.closest('[data-sigdot]'), so = e.target.closest('[data-sigopen]');
-    if (sp) { var pi = +sp.getAttribute('data-sigprev'), pt = $('.sigset[data-set="' + pi + '"] .car-track'); sigGo(pi, Math.round(pt.scrollLeft / pt.clientWidth) - 1); return; }
-    if (sn) { var ni = +sn.getAttribute('data-signext'), nt = $('.sigset[data-set="' + ni + '"] .car-track'); sigGo(ni, Math.round(nt.scrollLeft / nt.clientWidth) + 1); return; }
-    if (sd) { var dd = sd.getAttribute('data-sigdot').split(','); sigGo(+dd[0], +dd[1]); return; }
-    if (so) { var oo = so.getAttribute('data-sigopen').split(','); sigOpen(+oo[0], +oo[1]); return; }
-    if (e.target.closest('#sig-jump')) { $('#sig').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    var cp = e.target.closest('[data-cprev]'), cn = e.target.closest('[data-cnext]'), cd = e.target.closest('[data-cdot]'), co = e.target.closest('[data-copen]');
+    if (cp) { carGo(slideIdx() - 1); return; }
+    if (cn) { carGo(slideIdx() + 1); return; }
+    if (cd) { carGo(+cd.getAttribute('data-cdot')); return; }
+    if (co) { openMap(mSel, +co.getAttribute('data-copen')); return; }
     var f = e.target.closest('[data-filter]');
     if (f) { renderProjects(f.getAttribute('data-filter')); return; }
 
