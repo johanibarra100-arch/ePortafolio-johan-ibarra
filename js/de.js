@@ -1,5 +1,8 @@
 /* German translations: English source string -> German. Used by app.js to add a `de` field to every {en, es} item. */
 window.DE = {
+ "Co-author with the other members of SINERGIA SEISMOS (Universidad de los Andes): L. M. Sánchez, L. V. Pérez, D. A. Novoa, J. E. Gómez, J. E. Ballén, J. M. Jiménez, R. L. Jaimes and E. Poveda.": "Mitautor gemeinsam mit den übrigen Mitgliedern von SINERGIA SEISMOS (Universidad de los Andes): L. M. Sánchez, L. V. Pérez, D. A. Novoa, J. E. Gómez, J. E. Ballén, J. M. Jiménez, R. L. Jaimes und E. Poveda.",
+ "I learned about the great potential of using earthquake energy to map the Earth's crust.": "Ich habe das große Potenzial kennengelernt, die Erdkruste mithilfe der Energie von Erdbeben zu kartieren.",
+
  "With the members of the SINERGIA SEISMOS seedbed (Universidad de los Andes): Juan Jiménez-Vergara, Esteban Ballen, Catalina Guatibonza, Valentina Pérez, Alejandro Pérez, Ángel Devia, Julián Gómez, Hugo Perlaza and Esteban Poveda.": "Mit den Mitgliedern der Gruppe SINERGIA SEISMOS (Universidad de los Andes): Juan Jiménez-Vergara, Esteban Ballen, Catalina Guatibonza, Valentina Pérez, Alejandro Pérez, Ángel Devia, Julián Gómez, Hugo Perlaza und Esteban Poveda.",
  "I learned the potential of teleseisms for mapping and understanding what does not outcrop at the surface, such as the Earth's crust. Exploring different 3D visualization tools gave me insights into how to communicate this kind of information.": "Ich habe das Potenzial von Teleseismen kennengelernt, um zu kartieren und zu verstehen, was an der Oberfläche nicht zutage tritt, wie die Erdkruste. Die Erkundung verschiedener 3D-Visualisierungswerkzeuge gab mir Ideen, wie man solche Informationen vermitteln kann.",
 

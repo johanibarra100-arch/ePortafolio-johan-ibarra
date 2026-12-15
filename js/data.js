@@ -388,7 +388,9 @@
       }
     },
     {
-      id: 'estructura-cortical', tag: 'seis', year: '2023',
+      id: 'estructura-cortical', tag: 'seis', year: 'Nov 2023',
+      authors: b("Co-author with the other members of SINERGIA SEISMOS (Universidad de los Andes): L. M. Sánchez, L. V. Pérez, D. A. Novoa, J. E. Gómez, J. E. Ballén, J. M. Jiménez, R. L. Jaimes and E. Poveda.", "Coautor junto con los demás miembros de SINERGIA SEISMOS (Universidad de los Andes): L. M. Sánchez, L. V. Pérez, D. A. Novoa, J. E. Gómez, J. E. Ballén, J. M. Jiménez, R. L. Jaimes y E. Poveda."),
+      reflect: b("I learned about the great potential of using earthquake energy to map the Earth's crust.", "Aprendí sobre el gran potencial de mapear la corteza usando la energía de los sismos."),
       title: { en: 'Exploration of the Crustal Structure in Colombia: Application of Passive Seismic Techniques in the Colombian Territory', es: 'Exploration of the Crustal Structure in Colombia: Application of Passive Seismic Techniques in the Colombian Territory' },
       venue: { en: 'SINERGIA SEISMOS · XVI Technical Week of Geology, Uniandes', es: 'SINERGIA SEISMOS · XVI Semana Técnica de Geología, Uniandes' },
       blurb: {
