@@ -1,5 +1,6 @@
 /* German translations: English source string -> German. Used by app.js to add a `de` field to every {en, es} item. */
 window.DE = {
+ "A productivity app focused on building healthy habits. Created as my first experiment in mobile development together with generative AI tools.": "Eine Produktivitäts-App, die auf den Aufbau gesunder Gewohnheiten ausgerichtet ist. Entstanden als mein erstes Experiment mit Mobile-Entwicklung und generativen KI-Werkzeugen.",
  "Predicted soil organic carbon, 2022 (SOC_Predictions_2022)": "Vorhergesagter organischer Bodenkohlenstoff, 2022",
  "Predicted soil organic carbon, 2024 (SOC_Predictions_2024)": "Vorhergesagter organischer Bodenkohlenstoff, 2024",
  "Change in soil organic carbon, 2022–2024 (clouds masked)": "Veränderung des organischen Bodenkohlenstoffs, 2022–2024 (Wolken maskiert)",

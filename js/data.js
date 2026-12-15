@@ -428,8 +428,8 @@
       title: { en: 'Balanze', es: 'Balanze' },
       venue: { en: '', es: '' },
       blurb: {
-        en: 'An app I’m currently building. More details coming soon.',
-        es: 'Una aplicación que estoy construyendo actualmente. Pronto más detalles.'
+        en: "A productivity app focused on building healthy habits. Created as my first experiment in mobile development together with generative AI tools.",
+        es: "Una app de productividad enfocada en el desarrollo de hábitos saludables. Creada como mi primer experimento en explorar el desarrollo móvil junto con herramientas de IA generativa."
       }
     }
   ],
