@@ -24,7 +24,7 @@
       poster: 'Poster', talk: 'Talk', workshop: 'Workshop', open: 'View post',
       skip: 'Skip to content',
       launch: 'Launch live', live: 'live demo', open_tab: 'Open in new tab', loading: 'Loading… if nothing appears, open it in a new tab.',
-      sec_path: 'Path', d_more: 'See details', d_cert: 'opens certificate on Coursera', shelf_hint: '← → browse · ↑ ↓ change category · Enter launch', d_miles: 'Milestones', d_path: 'Study path', d_events: 'Events held', m_open: 'Open the project', m_enlarge: 'Enlarge', d_courses: 'courses', sec_honours: 'Honours & awards', sec_reflect: 'Reflection', sec_funding: 'Funding, partners & credits', fund_short: 'Co-funded by the European Union · Erasmus Mundus CDE', g_short: 'Short-term goal', g_long: 'Long-term goal', f_partners: 'Consortium partners', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
+      sec_path: 'Path', d_more: 'See details', sig_jump: 'GIS course maps', sig_open: 'Enlarge', sig_prev: 'Previous map', sig_next: 'Next map', d_cert: 'opens certificate on Coursera', shelf_hint: '← → browse · ↑ ↓ change category · Enter launch', d_miles: 'Milestones', d_path: 'Study path', d_events: 'Events held', m_open: 'Open the project', m_enlarge: 'Enlarge', d_courses: 'courses', sec_honours: 'Honours & awards', sec_reflect: 'Reflection', sec_funding: 'Funding, partners & credits', fund_short: 'Co-funded by the European Union · Erasmus Mundus CDE', g_short: 'Short-term goal', g_long: 'Long-term goal', f_partners: 'Consortium partners', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
       sec_target: 'Career target', keywords: 'Keywords', sec_skills: 'Skills map',
       sk_know: 'Knowledge', sk_tech: 'Technical skills', sk_trans: 'Transversal skills', cv_dl: 'Download CV',
       f_title: 'Send me a message', f_name: 'Name', f_email: 'Email', f_msg: 'Message', f_send: 'Send message', f_sending: 'Sending…',
@@ -44,7 +44,7 @@
       poster: 'Póster', talk: 'Charla', workshop: 'Taller', open: 'Ver publicación',
       skip: 'Ir al contenido',
       launch: 'Ver en vivo', live: 'demo en vivo', open_tab: 'Abrir en pestaña nueva', loading: 'Cargando… si no aparece nada, ábrelo en una pestaña nueva.',
-      sec_path: 'Trayectoria', d_more: 'Ver detalle', d_cert: 'abre el certificado en Coursera', shelf_hint: '← → explorar · ↑ ↓ cambiar categoría · Enter abrir', d_miles: 'Hitos', d_path: 'Ruta de estudio', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', m_enlarge: 'Ampliar', d_courses: 'cursos', sec_honours: 'Reconocimientos', sec_reflect: 'Reflexión', sec_funding: 'Financiación, socios y créditos', fund_short: 'Cofinanciado por la Unión Europea · Erasmus Mundus CDE', g_short: 'Meta a corto plazo', g_long: 'Meta a largo plazo', f_partners: 'Socios del consorcio', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
+      sec_path: 'Trayectoria', d_more: 'Ver detalle', sig_jump: 'Mapas del curso de SIG', sig_open: 'Ampliar', sig_prev: 'Mapa anterior', sig_next: 'Mapa siguiente', d_cert: 'abre el certificado en Coursera', shelf_hint: '← → explorar · ↑ ↓ cambiar categoría · Enter abrir', d_miles: 'Hitos', d_path: 'Ruta de estudio', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', m_enlarge: 'Ampliar', d_courses: 'cursos', sec_honours: 'Reconocimientos', sec_reflect: 'Reflexión', sec_funding: 'Financiación, socios y créditos', fund_short: 'Cofinanciado por la Unión Europea · Erasmus Mundus CDE', g_short: 'Meta a corto plazo', g_long: 'Meta a largo plazo', f_partners: 'Socios del consorcio', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
       sec_target: 'Objetivo profesional', keywords: 'Palabras clave', sec_skills: 'Mapa de habilidades',
       sk_know: 'Conocimientos', sk_tech: 'Habilidades técnicas', sk_trans: 'Habilidades transversales', cv_dl: 'Descargar CV',
       f_title: 'Envíame un mensaje', f_name: 'Nombre', f_email: 'Correo', f_msg: 'Mensaje', f_send: 'Enviar mensaje', f_sending: 'Enviando…',
@@ -144,7 +144,7 @@
 
     renderProjects(currentFilter);
     renderTalks();
-    renderMaps();
+    renderMaps(); renderSig();
     updateHint();
   }
 
@@ -414,6 +414,7 @@
       return;
     }
     if (screen === 'maps') {
+      if ($('#maps .screen-body').scrollTop > 80) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); selectMap(mSel + 1); }
       else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); selectMap(mSel - 1); }
       else if (e.key === 'Enter' && document.activeElement === document.body && mImg[mSel]) { openMap(mSel); }
@@ -517,8 +518,57 @@
   ddlg.addEventListener('click', function (e) { if (e.target === ddlg) ddlg.close(); });
   $('#detail-close').addEventListener('click', function () { ddlg.close(); });
 
+  /* ---------- GIS course maps: one section per exercise, each with a carousel ---------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function renderSig() {
+    var S = D.sig; if (!S) return;
+    $('#sig-title').textContent = L(S.title); $('#sig-intro').textContent = L(S.intro);
+    $('#sig-jump').innerHTML = esc(T('sig_jump')) + ' <b>' + S.sets.length + '</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    $('#sig-sets').innerHTML = S.sets.map(function (s, i) {
+      var n = s.maps.length;
+      return '<article class="sigset" data-set="' + i + '" aria-labelledby="sg' + i + '">' +
+        '<div class="sig-copy"><span class="sig-n" aria-hidden="true">' + pad2(i + 1) + '</span><h4 id="sg' + i + '">' + esc(L(s.title)) + '</h4>' +
+        '<p class="label">' + esc(L(s.when)) + (s.tool ? ' · ' + esc(s.tool) : '') + ' · ' + n + ' maps</p><p class="sig-text">' + esc(L(s.text)) + '</p></div>' +
+        '<div class="car" role="group" aria-roledescription="carousel" aria-label="' + esc(L(s.title)) + '">' +
+        '<div class="car-track" tabindex="0">' + s.maps.map(function (m, k) {
+          return '<figure class="car-slide"><button type="button" data-sigopen="' + i + ',' + k + '" aria-label="' + esc(T('sig_open') + ': ' + L(m.cap)) + '"><img src="' + esc(m.src) + '" width="' + m.w + '" height="' + m.h + '" alt="' + esc(L(m.cap)) + '" loading="lazy" decoding="async"></button></figure>';
+        }).join('') + '</div>' +
+        (n > 1 ? '<button type="button" class="pcar-btn prev" data-sigprev="' + i + '" aria-label="' + esc(T('sig_prev')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+          '<button type="button" class="pcar-btn next" data-signext="' + i + '" aria-label="' + esc(T('sig_next')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' : '') +
+        '<div class="car-foot"><p class="car-cap" aria-live="polite"></p>' + (n > 1 ? '<div class="car-dots">' + s.maps.map(function (m, k) { return '<button type="button" data-sigdot="' + i + ',' + k + '" aria-label="' + (k + 1) + ' / ' + n + '"></button>'; }).join('') + '</div>' : '') + '</div></div></article>';
+    }).join('');
+    $$('.sigset').forEach(function (art) {
+      var tr = $('.car-track', art), i = +art.getAttribute('data-set');
+      function upd() {
+        var k = Math.round(tr.scrollLeft / (tr.clientWidth || 1)), m = D.sig.sets[i].maps[k]; if (!m) return;
+        $('.car-cap', art).textContent = (k + 1) + '/' + D.sig.sets[i].maps.length + ' · ' + L(m.cap);
+        $$('.car-dots button', art).forEach(function (d, j) { d.setAttribute('aria-current', j === k); });
+      }
+      tr.addEventListener('scroll', upd, { passive: true }); upd();
+      tr.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); sigGo(i, Math.round(tr.scrollLeft / tr.clientWidth) + (e.key === 'ArrowRight' ? 1 : -1)); }
+      });
+    });
+  }
+  function sigGo(i, k) {
+    var art = $('.sigset[data-set="' + i + '"]'), tr = $('.car-track', art), n = D.sig.sets[i].maps.length;
+    k = (k + n) % n; tr.scrollTo({ left: k * tr.clientWidth, behavior: 'smooth' });
+  }
+  function sigOpen(i, k) {
+    var m = D.sig.sets[i].maps[k];
+    $('#detail-title').textContent = L(D.sig.sets[i].title);
+    $('#detail-body').innerHTML = '<figure class="sig-big"><img src="' + esc(m.src) + '" alt="' + esc(L(m.cap)) + '"><figcaption>' + (k + 1) + '/' + D.sig.sets[i].maps.length + ' · ' + esc(L(m.cap)) + '</figcaption></figure>';
+    $('#detail-body').scrollTop = 0; ddlg.showModal();
+  }
+
   /* ---------- delegated UI events ---------- */
   document.addEventListener('click', function (e) {
+    var sp = e.target.closest('[data-sigprev]'), sn = e.target.closest('[data-signext]'), sd = e.target.closest('[data-sigdot]'), so = e.target.closest('[data-sigopen]');
+    if (sp) { var pi = +sp.getAttribute('data-sigprev'), pt = $('.sigset[data-set="' + pi + '"] .car-track'); sigGo(pi, Math.round(pt.scrollLeft / pt.clientWidth) - 1); return; }
+    if (sn) { var ni = +sn.getAttribute('data-signext'), nt = $('.sigset[data-set="' + ni + '"] .car-track'); sigGo(ni, Math.round(nt.scrollLeft / nt.clientWidth) + 1); return; }
+    if (sd) { var dd = sd.getAttribute('data-sigdot').split(','); sigGo(+dd[0], +dd[1]); return; }
+    if (so) { var oo = so.getAttribute('data-sigopen').split(','); sigOpen(+oo[0], +oo[1]); return; }
+    if (e.target.closest('#sig-jump')) { $('#sig').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     var f = e.target.closest('[data-filter]');
     if (f) { renderProjects(f.getAttribute('data-filter')); return; }
 

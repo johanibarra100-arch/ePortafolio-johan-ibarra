@@ -192,6 +192,87 @@
     },
 
 
+    sig: {
+      title: b('GIS course maps', 'Mapas del curso de SIG'),
+      intro: b('Nine exercises from the Geographic Information Systems (SIG) course, Department of Geosciences, Universidad de los Andes (2023, instructor José Mario Mayorga Henao). Mostly urban analysis of Bogotá with ArcGIS Pro.',
+               'Nueve ejercicios del curso de Sistemas de Información Geográfica (SIG), Departamento de Geociencias, Universidad de los Andes (2023, docente José Mario Mayorga Henao). Sobre todo análisis urbano de Bogotá con ArcGIS Pro.'),
+      sets: [
+      { id: 'ex1', when: b("14 Sep 2023", "14 Sep 2023"), title: b("Population density in Bogotá", "Densidad poblacional de Bogotá"), text: b("Population density by block, spatial clustering (Moran’s I) and employment density, related to the TransMilenio trunk lines and the first metro line project.", "Densidad poblacional por manzanas, agrupamiento espacial (I de Moran) y densidad de empleo, relacionadas con las troncales de TransMilenio y el proyecto de la primera línea del metro."), maps: [
+        { src: 'assets/sig/e1-01.jpg', w: 1036, h: 1600, cap: b("Population density by block in Bogotá", "Densidad poblacional por manzanas en Bogotá") },
+        { src: 'assets/sig/e1-02.jpg', w: 1036, h: 1600, cap: b("Population-density hot spots (Moran analysis) with TransMilenio trunk lines", "Puntos calientes de densidad poblacional (análisis de Moran) con las troncales de TransMilenio") },
+        { src: 'assets/sig/e1-03.jpg', w: 1034, h: 1600, cap: b("Population density relative to surrounding points", "Densidad poblacional respecto a los puntos circundantes") },
+        { src: 'assets/sig/e1-04.jpg', w: 1035, h: 1600, cap: b("Employment density in Bogotá", "Densidad de empleo en Bogotá") },
+        { src: 'assets/sig/e1-05.jpg', w: 999, h: 1543, cap: b("Employment density, population hot spots and the first metro line", "Densidad de empleo, puntos calientes de población y primera línea del metro") }
+      ] },
+      { id: 'ex2', when: b("14 Sep 2023", "14 Sep 2023"), title: b("Land value and employment density", "Valor del suelo y densidad de empleo"), text: b("Hot-spot analysis of land value and jobs by Zonal Planning Unit (UPZ) to test whether employment concentrates where land is most valuable.", "Análisis de puntos calientes del valor del suelo y del empleo por Unidad de Planeamiento Zonal (UPZ) para probar si el empleo se concentra donde el suelo vale más."), maps: [
+        { src: 'assets/sig/e2-01.jpg', w: 1036, h: 1600, cap: b("UPZ by land value in Bogotá", "UPZ por valor del suelo en Bogotá") },
+        { src: 'assets/sig/e2-02.jpg', w: 1036, h: 1600, cap: b("Land-value hot spots in Bogotá", "Hot spots del valor del suelo en Bogotá") },
+        { src: 'assets/sig/e2-03.jpg', w: 1036, h: 1600, cap: b("Jobs per UPZ", "Empleos por UPZ") },
+        { src: 'assets/sig/e2-04.jpg', w: 1036, h: 1600, cap: b("Employment hot spots by UPZ in Bogotá", "Puntos calientes de empleo por UPZ en Bogotá") },
+        { src: 'assets/sig/e2-05.jpg', w: 1036, h: 1600, cap: b("Standard deviation of the employment vs. land value relation", "Desviación estándar de la relación empleo vs. suelo") }
+      ] },
+      { id: 'ex3', when: b("18 Sep 2023", "18 Sep 2023"), title: b("Critical zones in Bogotá", "Zonas críticas de Bogotá"), text: b("Density analysis of six types of crime, weighted and combined into a single standardized map of the city’s most critical areas.", "Análisis de densidad de seis tipos de delito, ponderados y combinados en un único mapa estandarizado de las zonas más críticas de la ciudad."), maps: [
+        { src: 'assets/sig/e3-01.jpg', w: 1035, h: 1600, cap: b("Density of prostitution establishments per hectare", "Densidad de establecimientos de prostitución por hectárea") },
+        { src: 'assets/sig/e3-02.jpg', w: 1036, h: 1600, cap: b("Density of makeshift camps (cambuches) per hectare", "Densidad de cambuches por hectárea") },
+        { src: 'assets/sig/e3-03.jpg', w: 1036, h: 1600, cap: b("Density of mobile-phone thefts per hectare", "Densidad de hurtos de celulares por hectárea") },
+        { src: 'assets/sig/e3-04.jpg', w: 1036, h: 1600, cap: b("Density of bicycle thefts per hectare", "Densidad de hurtos de bicicleta por hectárea") },
+        { src: 'assets/sig/e3-05.jpg', w: 1035, h: 1600, cap: b("Density of personal injuries per hectare", "Densidad de lesiones personales por hectárea") },
+        { src: 'assets/sig/e3-06.jpg', w: 1036, h: 1600, cap: b("Density of homicides per hectare", "Densidad de homicidios por hectárea") },
+        { src: 'assets/sig/e3-07.jpg', w: 1035, h: 1600, cap: b("Phone-theft density with TransMilenio trunk lines", "Densidad de hurtos de celulares junto a las troncales de TransMilenio") },
+        { src: 'assets/sig/e3-08.jpg', w: 1035, h: 1600, cap: b("Personal injuries and homicides density together", "Densidad de lesiones personales junto a la de homicidios") },
+        { src: 'assets/sig/e3-09.jpg', w: 1035, h: 1600, cap: b("Weighted total of critical zones (6–30)", "Ponderado total de zonas críticas (6–30)") },
+        { src: 'assets/sig/e3-10.jpg', w: 1036, h: 1600, cap: b("Critical zones of Bogotá", "Zonas críticas de Bogotá") },
+        { src: 'assets/sig/e3-11.jpg', w: 1036, h: 1600, cap: b("Critical zones with TransMilenio trunk lines", "Zonas críticas junto a las troncales de TransMilenio") }
+      ] },
+      { id: 'ex4', when: b("Oct 2023", "Oct 2023"), title: b("Social housing (VIS) and land value", "Vivienda de interés social (VIS) y valor del suelo"), text: b("How land value changed between 2012 and 2019 and how it relates to social-interest housing projects, using Moran clusters and a geographically weighted regression (GWR).", "Cómo cambió el valor del suelo entre 2012 y 2019 y su relación con los proyectos de vivienda de interés social, con clusters de Moran y una regresión geográficamente ponderada (GWR)."), maps: [
+        { src: 'assets/sig/e4-01.jpg', w: 1036, h: 1600, cap: b("Land value in Bogotá, 2012", "Valor del suelo en Bogotá en 2012") },
+        { src: 'assets/sig/e4-02.jpg', w: 1036, h: 1600, cap: b("Land value in Bogotá, 2019", "Valor del suelo en Bogotá en 2019") },
+        { src: 'assets/sig/e4-03.jpg', w: 1036, h: 1600, cap: b("Change in land value between 2012 and 2019", "Cambio del valor del suelo entre 2012 y 2019") },
+        { src: 'assets/sig/e4-04.jpg', w: 1036, h: 1600, cap: b("VIS projects by UPZ", "Proyectos de VIS por UPZ") },
+        { src: 'assets/sig/e4-05.jpg', w: 1036, h: 1600, cap: b("Difference in land value change by UPZ", "Diferencia del cambio del valor del suelo por UPZ") },
+        { src: 'assets/sig/e4-06.jpg', w: 1036, h: 1600, cap: b("Clusters of land value change", "Clusters de cambio de valor del suelo") },
+        { src: 'assets/sig/e4-07.jpg', w: 1036, h: 1600, cap: b("Clusters of VIS projects in Bogotá", "Clusters de VIS en Bogotá") },
+        { src: 'assets/sig/e4-08.jpg', w: 1036, h: 1600, cap: b("Prediction model for new VIS projects in Bogotá (GWR)", "Modelo de predicción de nuevos proyectos VIS en Bogotá (GWR)") }
+      ] },
+      { id: 'ex5', when: b("10 Nov 2023", "10 Nov 2023"), tool: "ArcGIS Pro", title: b("Georeferencing the CAN in Bogotá", "Georreferenciación del CAN en Bogotá"), text: b("Historical aerial images (1939–2014) georeferenced in ArcGIS Pro to follow the evolution of the Centro Administrativo Nacional, plus the renewal master plan and the El Campín stadium.", "Imágenes aéreas históricas (1939–2014) georreferenciadas en ArcGIS Pro para seguir la evolución del Centro Administrativo Nacional, más el plan parcial de renovación y el estadio El Campín."), maps: [
+        { src: 'assets/sig/e5-01.jpg', w: 1070, h: 551, cap: b("Georeferenced image of the CAN, 1939", "Imagen del CAN georreferenciada, 1939") },
+        { src: 'assets/sig/e5-02.jpg', w: 1070, h: 551, cap: b("Georeferenced image of the CAN, 1948", "Imagen del CAN georreferenciada, 1948") },
+        { src: 'assets/sig/e5-03.jpg', w: 1070, h: 551, cap: b("Georeferenced image of the CAN, 1969", "Imagen del CAN georreferenciada, 1969") },
+        { src: 'assets/sig/e5-04.jpg', w: 1070, h: 551, cap: b("Georeferenced image of the CAN, 1981", "Imagen del CAN georreferenciada, 1981") },
+        { src: 'assets/sig/e5-05.jpg', w: 1070, h: 551, cap: b("Georeferenced image of the CAN, 1991", "Imagen del CAN georreferenciada, 1991") },
+        { src: 'assets/sig/e5-06.jpg', w: 1070, h: 551, cap: b("Georeferenced image of the CAN, 1998", "Imagen del CAN georreferenciada, 1998") },
+        { src: 'assets/sig/e5-07.jpg', w: 1070, h: 551, cap: b("Georeferenced image of the CAN, 2004", "Imagen del CAN georreferenciada, 2004") },
+        { src: 'assets/sig/e5-08.jpg', w: 1070, h: 551, cap: b("Georeferenced image of the CAN, 2014", "Imagen del CAN georreferenciada, 2014") },
+        { src: 'assets/sig/e5-09.jpg', w: 1070, h: 551, cap: b("Georeferenced CAN renewal master plan", "Plan parcial de renovación del CAN georreferenciado") },
+        { src: 'assets/sig/e5-10.jpg', w: 1073, h: 549, cap: b("Georeferenced image of El Campín", "Imagen de El Campín georreferenciada") },
+        { src: 'assets/sig/e5-11.jpg', w: 1070, h: 551, cap: b("El Campín georeferenced image with transparency", "Imagen de El Campín georreferenciada con transparencia") }
+      ] },
+      { id: 'ex6', when: b("2023", "2023"), tool: "Landsat 8/9 · USGS", title: b("Urban footprint of Tuluá", "Huella urbana de Tuluá"), text: b("Supervised classification of Landsat 8 and 9 images (2013 vs 2023) to detect changes in the urban footprint of Tuluá, Valle del Cauca.", "Clasificación supervisada de imágenes Landsat 8 y 9 (2013 vs 2023) para detectar cambios en la huella urbana de Tuluá, Valle del Cauca."), maps: [
+        { src: 'assets/sig/e6-01.jpg', w: 1299, h: 840, cap: b("Raster of the Tuluá area", "Raster de la zona de Tuluá") },
+        { src: 'assets/sig/e6-02.jpg', w: 1299, h: 840, cap: b("Close-up of the urban area of Tuluá", "Acercamiento al casco urbano de Tuluá") },
+        { src: 'assets/sig/e6-03.jpg', w: 1299, h: 840, cap: b("Supervised classification, Tuluá 2013", "Clasificación supervisada, Tuluá 2013") },
+        { src: 'assets/sig/e6-04.jpg', w: 1299, h: 840, cap: b("Supervised classification, Tuluá 2023", "Clasificación supervisada, Tuluá 2023") }
+      ] },
+      { id: 'ex7', when: b("20 Nov 2023", "20 Nov 2023"), title: b("Accessibility analysis in Bogotá", "Análisis de accesibilidad en Bogotá"), text: b("Network-based accessibility to education, transport and health using the pedestrian network and population by block: which schools to prioritize and who each service reaches.", "Accesibilidad con redes a educación, transporte y salud usando la red peatonal y la población por manzanas: qué colegios priorizar y a quién llega cada servicio."), maps: [
+        { src: 'assets/sig/e7-01.jpg', w: 1011, h: 1563, cap: b("Schools with a construction index below 1 where most people would benefit", "Colegios con un índice de construcción menor a 1 donde más personas se beneficiarían") },
+        { src: 'assets/sig/e7-02.jpg', w: 1036, h: 1600, cap: b("Zoom on the selected schools, mostly in Bosa and Kennedy", "Zoom a la ubicación de los colegios, la mayoría en Bosa y Kennedy") },
+        { src: 'assets/sig/e7-03.jpg', w: 1036, h: 1600, cap: b("Euclidean and non-Euclidean location of population groups served by TransMilenio stations", "Ubicación euclidiana y no euclidiana de grupos poblacionales donde las estaciones de TransMilenio son relevantes") },
+        { src: 'assets/sig/e7-04.jpg', w: 1036, h: 1600, cap: b("Manhattan-distance location of population groups served by TransMilenio stations", "Ubicación Manhattan de grupos poblacionales donde las estaciones de TransMilenio son relevantes") },
+        { src: 'assets/sig/e7-05.jpg', w: 1035, h: 1600, cap: b("Euclidean-distance location of population groups served by TransMilenio stations", "Ubicación euclidiana de grupos poblacionales donde las estaciones de TransMilenio son relevantes") },
+        { src: 'assets/sig/e7-06.jpg', w: 1036, h: 1600, cap: b("Public-health catchment areas at 5, 10 and 15 minutes with population served", "Área de influencia de salud pública a 5, 10 y 15 minutos, con población atendida") }
+      ] },
+      { id: 'ex8', when: b("20 Nov 2023", "20 Nov 2023"), title: b("Accessibility indices with origin–destination matrices", "Índices de accesibilidad con matrices origen-destino"), text: b("Accessibility of Bogotá’s neighbourhoods to health (15 min by road) and cultural services (30 min by public transport), weighting supply, people and travel time.", "Accesibilidad de los barrios de Bogotá a servicios de salud (15 min por vía) y culturales (30 min en transporte público), ponderando oferta, personas y tiempo de viaje."), maps: [
+        { src: 'assets/sig/e8-01.jpg', w: 1033, h: 1600, cap: b("Accessibility index to culture for Bogotá’s neighbourhoods", "Índice de accesibilidad a cultura para los barrios de Bogotá") },
+        { src: 'assets/sig/e8-02.jpg', w: 1036, h: 1600, cap: b("Accessibility index to health for Bogotá’s neighbourhoods", "Índice de accesibilidad a salud para los barrios de Bogotá") }
+      ] },
+      { id: 'ex9', when: b("11 Dec 2023", "11 Dic 2023"), tool: "ArcGIS Pro · Kernel Density", title: b("Multidimensional poverty analysis", "Análisis de pobreza multidimensional"), text: b("Kernel density of multidimensional poverty (DANE, 2018) in Valle del Cauca, first for rural areas and then adding urban data, to see where the poverty is concentrated.", "Densidad kernel de la pobreza multidimensional (DANE, 2018) en el Valle del Cauca, primero en zonas rurales y luego sumando datos urbanos, para ver dónde se concentra."), maps: [
+        { src: 'assets/sig/e9-01.jpg', w: 1035, h: 1600, cap: b("Multidimensional Poverty Index by rural area in Valle del Cauca", "Índice de pobreza multidimensional por zona rural en el Valle del Cauca") },
+        { src: 'assets/sig/e9-02.jpg', w: 1036, h: 1600, cap: b("Density points of multidimensional poverty in rural areas", "Puntos de densidad de la pobreza multidimensional en zonas rurales") },
+        { src: 'assets/sig/e9-03.jpg', w: 1036, h: 1600, cap: b("Density points of multidimensional poverty in rural and urban areas", "Puntos de densidad de la pobreza multidimensional en zonas rurales y urbanas") },
+        { src: 'assets/sig/e9-04.jpg', w: 1036, h: 1600, cap: b("Close-up of areas of interest of poverty density points, rural and urban", "Acercamiento a zonas de interés de los puntos de densidad de pobreza, rural y urbana") }
+      ] }
+      ]
+    },
     reflection: {
       paras: [
         b('I came into geospatial work from the geosciences, and most of the questions I cared about turned out to be spatial. At Esri Colombia, supporting clients on ArcGIS taught me to diagnose problems and explain tools clearly; at HappyRobot, building voice and text automation workflows taught me to deliver data and logic reliably.',

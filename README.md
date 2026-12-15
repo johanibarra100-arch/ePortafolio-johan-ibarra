@@ -77,3 +77,6 @@ Todas en `assets/` (sube los archivos a GitHub con la misma ruta; si falta algun
 | Mapas de la galería | `assets/maps/<id>.jpg` (ids en `maps` de `js/data.js`) |
 | Fotos de eventos SINERGIA / representación | `assets/sinergia/<nombre>.jpg`; luego añade `photo: 'assets/sinergia/<nombre>.jpg'` al evento en `js/data.js` |
 | Logos de instituciones | `assets/logos/<clave>.svg` o `.png` con clave = `salzburg`, `ubs`, `uniandes`, `esri`, `toronto`, `esap`, `eage`, `aapg`, `bogota`, `happyrobot` |
+
+## SIG course maps (Maps screen)
+Images live in `assets/sig/e<exercise>-<NN>.jpg`; captions and descriptions are in `js/data.js` (`sig.sets`). Add a map by dropping a JPG there and adding one entry to the matching set.
