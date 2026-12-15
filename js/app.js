@@ -218,7 +218,7 @@
   }
 
   /* institution logos: drop assets/logos/<key>.svg (or .png); items without a file simply show no logo */
-  var LOGOS = [[/happyrobot/i, 'happyrobot'], [/esri/i, 'esri'], [/andes/i, 'uniandes'], [/salzburg/i, 'salzburg'], [/bretagne|\\bubs\\b/i, 'ubs'], [/michigan/i, 'michigan'], [/coursera/i, 'coursera'], [/toronto/i, 'toronto'], [/esap/i, 'esap'], [/eage/i, 'eage'], [/aapg/i, 'aapg'], [/alcald|mayor/i, 'bogota']];
+  var LOGOS = [[/happyrobot/i, 'happyrobot'], [/esri/i, 'esri'], [/andes/i, 'uniandes'], [/salzburg/i, 'salzburg'], [/bretagne|\\bubs\\b/i, 'ubs'], [/michigan/i, 'michigan'], [/toronto/i, 'toronto'], [/coursera/i, 'coursera'], [/esap/i, 'esap'], [/eage/i, 'eage'], [/aapg/i, 'aapg'], [/alcald|mayor/i, 'bogota']];
   // Remote logo URLs (same hotlinked images the old Esri-hosted portfolio used).
   // Order: local assets/logos/<key>.svg -> .png -> remote URL -> remove.
   var LOGO_URL = {
@@ -248,8 +248,8 @@
     var s = L(org) || '';
     for (var i = 0; i < LOGOS.length; i++) if (LOGOS[i][0].test(s)) {
       var k = LOGOS[i][1];
-      var PAIR = { salzburg: 'ubs', michigan: 'coursera' }, k2 = PAIR[k];
-      if (k2 && LOGOS[i + 1][1] === k2 && LOGOS[i + 1][0].test(s)) return '<span class="org-logos">' + logoImg(k) + logoImg(k2) + '</span>';
+      var PAIR = { salzburg: 'ubs', michigan: 'coursera', toronto: 'coursera' }, k2 = PAIR[k];
+      if (k2 && LOGOS.some(function (x) { return x[1] === k2 && x[0].test(s); })) return '<span class="org-logos">' + logoImg(k) + logoImg(k2) + '</span>';
       if (k === 'salzburg' && /bretagne|\bubs\b/i.test(s)) return '<span class="org-logos">' + logoImg('salzburg') + logoImg('ubs') + '</span>';
       return logoImg(k);
     }
