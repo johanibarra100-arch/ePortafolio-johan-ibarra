@@ -255,7 +255,7 @@
   if (D.sig && !D._sigMerged) {
     D._sigMerged = true;
     D.sig.sets.forEach(function (s, i) {
-      D.maps.push({ id: s.id, title: s.title, tool: s.tool || (i < 9 ? 'ArcGIS Pro · SIG · Uniandes' : ''), text: s.text, slides: s.maps });
+      D.maps.push({ id: s.id, title: s.title, tool: s.tool || (i < 9 ? 'ArcGIS Pro · SIG · Uniandes' : ''), text: s.text, slides: s.maps, when: s.when, authors: s.authors, reflect: s.reflect });
     });
   }
   var mSel = 0, mImg = [];
@@ -284,8 +284,9 @@
     selectMap(Math.min(mSel, D.maps.length - 1), false);
   }
   var stageThumb = null;
-  function projMeta(id) {
-    var p = id && D.projects.filter(function (x) { return x.id === id; })[0]; if (!p) return '';
+  function projMeta(src) {
+    var o = (src && typeof src === 'object') ? src : null, id = o ? o.project : src;
+    var p = o && (o.authors || o.reflect) ? o : (id && D.projects.filter(function (x) { return x.id === id; })[0]); if (!p) return '';
     return '<div class="proj-meta">' + (p.authors ? '<p><b>' + esc(T('by')) + '</b> ' + esc(L(p.authors)) + '</p>' : '') + (p.reflect ? '<p><b>' + esc(T('refl')) + '</b> ' + esc(L(p.reflect)) + '</p>' : '') + '</div>';
   }
   function selectMap(i, scroll) {
@@ -304,7 +305,7 @@
       : '<button type="button" class="mapsheet-frame" data-mapopen="' + mSel + '" aria-label="' + esc(L(m.title)) + '"><canvas aria-hidden="true"></canvas>' +
       '<i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>' +
       '<svg class="north" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2l7 22-7-5-7 5z"/><text x="12" y="31" text-anchor="middle">N</text></svg></button>') +
-      '<figcaption class="mapsheet-block"><div><p class="label">' + esc(m.tool || '') + ' · ' + (mSel + 1) + '/' + n + '</p><h3>' + esc(L(m.title)) + '</h3><p>' + esc(L(m.text || {})) + '</p>' + projMeta(m.project) + (car ? '<div class="car-foot"><p class="car-cap" aria-live="polite"></p>' + (m.slides.length > 1 ? '<div class="car-dots">' + m.slides.map(function (x, k) { return '<button type="button" data-cdot="' + k + '" aria-label="' + (k + 1) + ' / ' + m.slides.length + '"></button>'; }).join('') + '</div>' : '') + '</div>' : '') + '</div>' +
+      '<figcaption class="mapsheet-block"><div><p class="label">' + esc((m.tool || '') + (m.when ? (m.tool ? ' · ' : '') + L(m.when) : '')) + ' · ' + (mSel + 1) + '/' + n + '</p><h3>' + esc(L(m.title)) + '</h3><p>' + esc(L(m.text || {})) + '</p>' + projMeta(m) + (car ? '<div class="car-foot"><p class="car-cap" aria-live="polite"></p>' + (m.slides.length > 1 ? '<div class="car-dots">' + m.slides.map(function (x, k) { return '<button type="button" data-cdot="' + k + '" aria-label="' + (k + 1) + ' / ' + m.slides.length + '"></button>'; }).join('') + '</div>' : '') + '</div>' : '') + '</div>' +
       '<div class="sheet-actions">' + (mImg[mSel] && !live && !car ? '<button type="button" class="btn btn-ghost" data-mapopen="' + mSel + '"><span>' + esc(T('m_enlarge')) + '</span>' + ARROW + '</button>' : '') +
       (m.link ? '<a class="btn" href="' + esc(m.link) + '" target="_blank" rel="noopener"><span>' + esc(T('m_open')) + '</span>' + ARROW + '</a>' : '') + '</div></figcaption></figure>';
     var frame = $('.mapsheet-frame', st), cv = $('canvas', frame);
