@@ -424,7 +424,9 @@
       embed: { url: 'https://uecinvestigacion.maps.arcgis.com/apps/dashboards/390bbab0018540ea9b5e485e3fc4c541', title: 'Delfos dashboard' }
     },
     {
-      id: 'nara-fuentes', tag: 'gis', year: '',
+      id: 'nara-fuentes', tag: 'gis', year: '2024',
+      authors: b("With Nara Fuentes and the GEOGEEKS seedbed (Esri Colombia); I helped create the maps.", "Junto a Nara Fuentes y el semillero GEOGEEKS (Esri Colombia); ayudé a crear los mapas."),
+      reflect: b("I explored different tools for presenting and working with digital maps: not everything is about printed maps.", "Exploré distintas herramientas para presentar y trabajar con mapas digitales: no todo es sobre mapas impresos."),
       title: { en: 'Nara Fuentes – Historic Cartography', es: 'Nara Fuentes – Cartografía Histórica' },
       venue: { en: 'Digital cartography · ArcGIS', es: 'Cartografía digital · ArcGIS' },
       blurb: {

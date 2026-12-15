@@ -1,5 +1,8 @@
 /* German translations: English source string -> German. Used by app.js to add a `de` field to every {en, es} item. */
 window.DE = {
+ "With Nara Fuentes and the GEOGEEKS seedbed (Esri Colombia); I helped create the maps.": "Mit Nara Fuentes und der Gruppe GEOGEEKS (Esri Colombia); ich habe geholfen, die Karten zu erstellen.",
+ "I explored different tools for presenting and working with digital maps: not everything is about printed maps.": "Ich habe verschiedene Werkzeuge erkundet, um digitale Karten zu präsentieren und mit ihnen zu arbeiten: Es geht nicht nur um gedruckte Karten.",
+
  "Worked throughout 2024 with the GEOGEEKS seedbed (Esri Colombia) research team: Andrés López (lead), Duvan Felipe Rodríguez (coordinator), Marlon Ramos, Anngilys Rico and César Padilla, with Hernán David Torres. Report by Andrés González Díaz and Diego Rodríguez Pinzón, Centro de Paz y Seguridad, Universidad Externado de Colombia.": "Ich habe das ganze Jahr 2024 mit dem Forschungsteam der Gruppe GEOGEEKS (Esri Colombia) gearbeitet: Andrés López (Leitung), Duvan Felipe Rodríguez (Koordination), Marlon Ramos, Anngilys Rico und César Padilla, mit Hernán David Torres. Bericht von Andrés González Díaz und Diego Rodríguez Pinzón, Centro de Paz y Seguridad, Universidad Externado de Colombia.",
  "Maps are not only about layers but also about statistics, and any kind of phenomenon can be shown on a map. That adds a further dimension to understanding the different causes of a phenomenon.": "Bei Karten geht es nicht nur um Ebenen, sondern auch um Statistik, und jedes Phänomen lässt sich auf einer Karte darstellen. Das gibt dem Verständnis der verschiedenen Ursachen eines Phänomens eine zusätzliche Dimension.",
 
