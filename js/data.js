@@ -399,9 +399,11 @@
       }
     },
     {
-      id: 'experience-builder-ai', tag: 'gis', year: '',
+      id: 'experience-builder-ai', tag: 'gis', year: 'Oct 2024',
+      authors: b("With Christian Garrido, as a product of the Esri Colombia Geographic Innovation Seedbed (GEOGEEKS).", "Junto a Christian Garrido, como producto del Semillero de Innovación Geográfica de Esri Colombia (GEOGEEKS)."),
+      reflect: b("This was the first time I used generative AI for digital experiences on maps, and I saw great potential. With today’s more powerful models, much greater accessibility possibilities can now be explored.", "Fue la primera vez que usé IA generativa para experiencias digitales en mapas, y vi un gran potencial. Con los modelos más potentes de hoy se pueden explorar posibilidades de accesibilidad mucho mayores."),
       title: { en: 'ArcGIS Experience Builder for Developers: Creating AI Widgets', es: 'ArcGIS Experience Builder for Developers: Creating AI Widgets' },
-      venue: { en: 'CUE Esri Colombia', es: 'CUE Esri Colombia' },
+      venue: { en: 'CUE Esri Colombia 2024', es: 'CUE Esri Colombia 2024' },
       embed: { url: 'https://geoapps.esri.co/GeminiAI/', title: 'AI widget' },
       blurb: {
         en: 'With my team, we designed an AI-powered widget in ArcGIS Experience Builder to filter and manage layers using natural language — showing how geospatial applications can integrate artificial intelligence for richer interactivity.',

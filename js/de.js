@@ -1,5 +1,8 @@
 /* German translations: English source string -> German. Used by app.js to add a `de` field to every {en, es} item. */
 window.DE = {
+ "With Christian Garrido, as a product of the Esri Colombia Geographic Innovation Seedbed (GEOGEEKS).": "Mit Christian Garrido, als Produkt der Innovationsgruppe für Geografie von Esri Colombia (GEOGEEKS).",
+ "This was the first time I used generative AI for digital experiences on maps, and I saw great potential. With today’s more powerful models, much greater accessibility possibilities can now be explored.": "Es war das erste Mal, dass ich generative KI für digitale Karten-Erlebnisse eingesetzt habe, und ich sah großes Potenzial. Mit den heutigen leistungsfähigeren Modellen lassen sich deutlich größere Möglichkeiten für Barrierefreiheit erkunden.",
+
  "Co-author with the other members of SINERGIA SEISMOS (Universidad de los Andes): L. M. Sánchez, L. V. Pérez, D. A. Novoa, J. E. Gómez, J. E. Ballén, J. M. Jiménez, R. L. Jaimes and E. Poveda.": "Mitautor gemeinsam mit den übrigen Mitgliedern von SINERGIA SEISMOS (Universidad de los Andes): L. M. Sánchez, L. V. Pérez, D. A. Novoa, J. E. Gómez, J. E. Ballén, J. M. Jiménez, R. L. Jaimes und E. Poveda.",
  "I learned about the great potential of using earthquake energy to map the Earth's crust.": "Ich habe das große Potenzial kennengelernt, die Erdkruste mithilfe der Energie von Erdbeben zu kartieren.",
 
