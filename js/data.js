@@ -411,7 +411,9 @@
       }
     },
     {
-      id: 'delfos', tag: 'gis', year: '',
+      id: 'delfos', tag: 'gis', year: '2024',
+      authors: b("Worked throughout 2024 with the GEOGEEKS seedbed (Esri Colombia) research team: Andrés López (lead), Duvan Felipe Rodríguez (coordinator), Marlon Ramos, Anngilys Rico and César Padilla, with Hernán David Torres. Report by Andrés González Díaz and Diego Rodríguez Pinzón, Centro de Paz y Seguridad, Universidad Externado de Colombia.", "Trabajé durante todo 2024 con el equipo de investigación del semillero GEOGEEKS (Esri Colombia): Andrés López (líder), Duvan Felipe Rodríguez (coordinador), Marlon Ramos, Anngilys Rico y César Padilla, con Hernán David Torres. Informe de Andrés González Díaz y Diego Rodríguez Pinzón, Centro de Paz y Seguridad, Universidad Externado de Colombia."),
+      reflect: b("Maps are not only about layers but also about statistics, and any kind of phenomenon can be shown on a map. That adds a further dimension to understanding the different causes of a phenomenon.", "Los mapas no son solo sobre las capas, también sobre las estadísticas, y todo tipo de fenómeno puede plasmarse en un mapa. Eso añade una dimensión adicional al entendimiento de las distintas causas de un fenómeno."),
       title: { en: 'Delfos – Data Analyst Center', es: 'Delfos – Centro de Análisis de Datos' },
       venue: { en: 'Data analysis center \u00b7 Spatial analysis', es: 'Centro de an\u00e1lisis de datos \u00b7 An\u00e1lisis espacial' },
       blurb: {
