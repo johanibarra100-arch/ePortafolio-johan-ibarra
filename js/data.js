@@ -449,6 +449,7 @@
     },
     {
       id: 'rio-san-francisco', tag: 'out', year: '2023–Jun 2024',
+      reflect: b("It was my first time making science-communication products for everyday people, and it was an interesting experience. And a thought that stays with me: is a soundscape a map? Maybe it is. It charts a place not with lines but with sound, and lets you walk a river you cannot see, still flowing beneath the city.", "Fue la primera vez que generé productos de divulgación para personas del común, y fue una experiencia interesante. Y me queda una pregunta: ¿un paisaje sonoro es un mapa? Quizás sí. Traza un lugar no con líneas sino con sonido, y te deja caminar un río que no ves, aún corriendo bajo la ciudad."),
       title: { en: 'San Francisco River – Spotify Divulgation Project', es: 'Río San Francisco – Proyecto de divulgación en Spotify' },
       venue: { en: 'Minor in Scientific Narrative · Universidad de los Andes', es: 'Minor en Narrativa Científica · Universidad de los Andes' },
       authors: b("Soundscape: Johan Alejandro Ibarra, with Charlotte De Beauvoir. Shortcast: edited by me, with the full support of the Source to Sink seedbed (Universidad de los Andes).", "Paisaje sonoro: Johan Alejandro Ibarra, con la compañía de Charlotte De Beauvoir. Shortcast: editado por mí, con todo el apoyo del semillero Source to Sink (Universidad de los Andes)."),
