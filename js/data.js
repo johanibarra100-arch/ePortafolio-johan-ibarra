@@ -124,7 +124,7 @@
         timeline: [
           { when: b('22 Feb 2023', '22 Feb 2023'), title: b('Energy industry: present, future and how to design your professional career', 'Industria energética: presente, futuro y cómo diseñas tu carrera profesional'), text: b('Conference', 'Conferencia') },
           { when: b('10 Mar 2023', '10 Mar 2023'), title: b('Women in Geosciences', 'Mujeres en Geociencias'), text: b('Conference', 'Conferencia') },
-          { when: b('11 Mar 2023', '11 Mar 2023'), title: b('Visit to the Uniandes observatory', 'Salida al observatorio de Uniandes'), text: b('Field trip', 'Salida') },
+          { when: b('11 Mar 2023', '11 Mar 2023'), title: b('Visit to the Universidad de los Andes observatory', 'Salida al observatorio de Uniandes'), text: b('Field trip', 'Salida') },
           { when: b('31 Mar 2023', '31 Mar 2023'), title: b('Geoconservation and geological heritage', 'Geoconservación y patrimonio geológico'), text: b('Conference', 'Conferencia') },
           { when: b('19 Apr 2023', '19 Abr 2023'), title: b('What comes after university?', '¿Qué sigue después de la U?'), text: b('Event', 'Evento') },
           { when: b('20 Apr 2023', '20 Abr 2023'), title: b('Dialogue on the importance of geosciences in every territory', 'Diálogo sobre la importancia de las geociencias en todos los territorios'), text: b('Discussion panel', 'Conversatorio') },
@@ -143,11 +143,11 @@
       },
       cde: {
         title: b('Copernicus Master in Digital Earth', 'Copernicus Master in Digital Earth'),
-        intro: b('A two-year, full-time Erasmus Mundus Joint Master (4 semesters, 120 ECTS, double degree) in Earth observation and geoinformatics. It prepares people to translate Copernicus satellite services and geospatial data into management decisions, within a broader Digital Earth vision, through shared foundations in year one, a specialisation in year two and a joint Master’s thesis.',
+        intro: b('A two-year, full-time Erasmus Mundus Joint Master (4 semesters, 120 ECTS, double degree) in Earth observation and geoinformatics. It prepares people to translate Copernicus satellite services and geospatial data into management decisions, within a broader Digital Earth vision, through shared foundations in year one, a specialization in year two and a joint Master’s thesis.',
                  'Un máster conjunto Erasmus Mundus de dos años y dedicación completa (4 semestres, 120 ECTS, doble titulación) en observación de la Tierra y geoinformática. Prepara para traducir los servicios satelitales de Copernicus y los datos geoespaciales en decisiones de gestión, dentro de una visión más amplia de Tierra Digital, con bases comunes en el primer año, una especialización en el segundo y una tesis de máster conjunta.'),
         stages: [
           { logo: 'salzburg', when: b('2026 · Year 1', '2026 · Año 1'), title: b('University of Salzburg (Austria)', 'Universidad de Salzburgo (Austria)'), text: b('Foundations in Earth observation and geoinformatics, shared by the whole cohort.', 'Bases en observación de la Tierra y geoinformática, comunes a toda la cohorte.') },
-          { logo: 'ubs', when: b('2027 · Year 2', '2027 · Año 2'), title: b('Université Bretagne Sud (France)', 'Université Bretagne Sud (Francia)'), text: b('GeoData Science specialisation with an AI focus, leading to the joint Master’s thesis.', 'Especialización en GeoData Science con enfoque en IA, que conduce a la tesis de máster conjunta.') }
+          { logo: 'ubs', when: b('2027 · Year 2', '2027 · Año 2'), title: b('Université Bretagne Sud (France)', 'Université Bretagne Sud (Francia)'), text: b('GeoData Science specialization with an AI focus, leading to the joint Master’s thesis.', 'Especialización en GeoData Science con enfoque en IA, que conduce a la tesis de máster conjunta.') }
         ],
         milesLabel: b('What it is about', 'De qué trata'),
         milestones: [
@@ -310,8 +310,8 @@
               'Cofinanciado por la Unión Europea. Erasmus Mundus Joint Master (EMJM) “Copernicus Master in Digital Earth”. Las opiniones expresadas son solo las del autor y no reflejan necesariamente las de la Unión Europea ni las de la Agencia Ejecutiva Europea de Educación y Cultura (EACEA); ninguna de ellas puede ser considerada responsable.'),
       url: 'https://www.master-cde.eu',
       partners: ['University of Salzburg (Department of Geoinformatics)', 'Université Bretagne Sud (Computer Science Department)', 'Palacký University Olomouc (Department of Geoinformatics)'],
-      credits: b('Institution logos belong to their owners and are shown only to identify them. Maps, texts and graphics are my own work unless a source is given. Talk summaries are my own words; any third-party material is excerpted and cited.',
-                 'Los logos de las instituciones pertenecen a sus propietarios y se muestran solo para identificarlas. Mapas, textos y gráficos son de mi autoría salvo que se indique una fuente. Los resúmenes de las charlas están en mis propias palabras; todo material de terceros se presenta en extractos y con cita.')
+      credits: b("Institution logos belong to their owners and are shown only to identify them. Maps, texts and graphics are my own work or co-authored as indicated in each entry, unless a source is given. Talk summaries are my own words; any third-party material is excerpted and cited.",
+                 "Los logotipos de las instituciones pertenecen a sus titulares y se muestran solo para identificarlas. Los mapas, textos y gráficos son de mi autoría o de coautoría, según se indica en cada ficha, salvo que se cite una fuente. Los resúmenes de las charlas están en mis propias palabras; todo material de terceros se extracta y se cita.")
     },
 
     skills: {
@@ -437,7 +437,7 @@
     },
     {
       id: 'comision-corografica', tag: 'gis', year: 'Apr–Aug 2024',
-      authors: b("GEOGEEKS, & Ibarra Cuellar, J. A.", "GEOGEEKS y Ibarra Cuellar, J. A."), ctx: b("GEOGEEKS seedbed and Esri Colombia, with Prof. Stefania Gallini’s team. I helped create the maps from April to August 2024, the month before and during the exhibition.", "Semillero GEOGEEKS y Esri Colombia, con el equipo de la profesora Stefania Gallini. Ayudé a crear los mapas de abril a agosto de 2024, el mes previo y durante la exposición."),
+      authors: b("Gallini, S., GEOGEEKS, & Ibarra Cuellar, J. A.", "Gallini, S., GEOGEEKS y Ibarra Cuellar, J. A."), ctx: b("GEOGEEKS seedbed and Esri Colombia, with Prof. Stefania Gallini’s team. I helped create the maps from April to August 2024, the month before and during the exhibition.", "Semillero GEOGEEKS y Esri Colombia, con el equipo de la profesora Stefania Gallini. Ayudé a crear los mapas de abril a agosto de 2024, el mes previo y durante la exposición."),
       reflect: b("I explored different tools for presenting and working with digital maps: not everything is about printed maps.", "Exploré distintas herramientas para presentar y trabajar con mapas digitales: no todo es sobre mapas impresos."),
       title: { en: "Comisión Corográfica Routes – Interactive App", es: "Rutas de la Comisión Corográfica – Aplicativo interactivo" },
       venue: { en: "GEOGEEKS Geographic Innovation Seedbed · ArcGIS Experience Builder", es: "Semillero de Innovación Geográfica GEOGEEKS · ArcGIS Experience Builder" },
