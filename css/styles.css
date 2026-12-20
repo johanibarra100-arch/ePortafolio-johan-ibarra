@@ -846,3 +846,28 @@ body:not([data-palette="paper"]) .org-logo[data-k="salzburg"] { filter: brightne
 .tk-group li.tk-logo.on { z-index: 6; }
 .tk-group li.tk-logo.on .tk-name, .tk-group li.tk-logo:focus-visible .tk-name { opacity: 1; transform: translate(-50%, 0); }
 .tk-group ul { align-items: center; }
+/* profile snapshot: nacionalidad · idiomas · objetivo */
+.snap { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 44px; }
+.snap-card { position: relative; overflow: hidden; padding: 20px 22px 22px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 78%, transparent); display: flex; flex-direction: column; gap: 12px; min-height: 190px; transition: border-color .2s, transform .2s; }
+.snap-card:hover { border-color: var(--a); transform: translateY(-3px); }
+.snap-card::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(var(--w), .05) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--w), .05) 1px, transparent 1px); background-size: 24px 24px; pointer-events: none; }
+.snap-card > * { position: relative; }
+.snap-k { font-family: var(--aux); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--a); font-weight: 700; }
+.snap-big { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 34px; letter-spacing: .03em; line-height: 1.05; }
+.snap-coord { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: var(--mute); letter-spacing: .05em; }
+.flag { display: flex; flex-direction: column; width: 84px; height: 56px; box-shadow: 0 0 0 1px rgba(var(--w), .25); }
+.flag i:nth-child(1) { flex: 2; background: #FCD116; } .flag i:nth-child(2) { flex: 1; background: #003893; } .flag i:nth-child(3) { flex: 1; background: #CE1126; }
+.snap-nat .snap-big { margin-top: auto; }
+.lg-row { display: grid; grid-template-columns: 70px 1fr; grid-template-rows: auto auto; column-gap: 12px; row-gap: 4px; align-items: center; }
+.lg-row b { font-size: 14px; grid-row: 1; } .lg-row .lg-bar { grid-row: 1; } .lg-row em { grid-column: 2; font-style: normal; font-size: 11px; color: var(--mute); font-family: var(--aux); }
+.lg-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.lg-bar i { height: 10px; background: rgba(var(--w), .12); } .lg-bar i.on { background: var(--a); box-shadow: 0 0 8px color-mix(in srgb, var(--a) 60%, transparent); }
+.lg-scale { display: grid; grid-template-columns: 70px 1fr; margin-top: auto; }
+.lg-scale { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-left: 82px; font-size: 9px; color: var(--mute); font-family: ui-monospace, Menlo, monospace; text-align: center; }
+.snap-aim .tgt { position: absolute; right: -14px; top: 6px; width: 130px; height: 130px; fill: none; stroke: var(--a); stroke-width: .8; opacity: .55; }
+.snap-aim .tgt .dot { fill: var(--a); stroke: none; animation: tgtPulse 2.4s ease-in-out infinite; transform-origin: 50px 50px; }
+@keyframes tgtPulse { 50% { transform: scale(1.8); opacity: .4; } }
+.snap-aim .snap-big { margin-top: auto; max-width: 14ch; }
+.snap-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.snap-tags li { font-size: 11px; font-weight: 700; padding: 4px 9px; border: 1px solid var(--line); letter-spacing: .03em; }
+@media (prefers-reduced-motion: reduce) { .snap-aim .tgt .dot { animation: none; } }

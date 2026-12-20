@@ -103,7 +103,20 @@
 
     $('#about').innerHTML = D.about[lang].map(function (p, i) { return '<p' + (i === 0 ? ' class="lead"' : '') + '>' + esc(p) + '</p>'; }).join('');
     $('#hero-actions').innerHTML = D.cvFile ? '<a class="btn" href="' + esc(D.cvFile) + '" download><span>' + esc(T('cv_dl')) + '</span>' + ARROW + '</a>' : '';
-    $('#dossier').innerHTML = D.dossier.map(function (r) { return '<div><dt>' + esc(L(r.k)) + '</dt><dd>' + esc(L(r.v)) + '</dd></div>'; }).join('');
+    (function () {
+      var s = D.dossier, seg = function (n, max) { var h = ''; for (var i = 1; i <= max; i++) h += '<i' + (i <= n ? ' class="on"' : '') + '></i>'; return h; };
+      $('#dossier').innerHTML =
+        '<article class="snap-card snap-nat"><span class="snap-k">' + esc(L(s.nat.k)) + '</span>' +
+          '<div class="flag" role="img" aria-label="' + esc(L(s.nat.v)) + '"><i></i><i></i><i></i></div>' +
+          '<strong class="snap-big">' + esc(L(s.nat.v)) + '</strong><span class="snap-coord">' + esc(s.nat.c) + '</span></article>' +
+        '<article class="snap-card snap-lang"><span class="snap-k">' + esc(L(s.lang.k)) + '</span>' +
+          s.lang.items.map(function (it) { return '<div class="lg-row"><b>' + esc(L(it.n)) + '</b><span class="lg-bar">' + seg(it.lv, 6) + '</span><em>' + esc(L(it.tag)) + '</em></div>'; }).join('') +
+          '<div class="lg-scale">' + s.lang.levels.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div></article>' +
+        '<article class="snap-card snap-aim"><span class="snap-k">' + esc(L(s.aim.k)) + '</span>' +
+          '<svg class="tgt" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="16"/><path d="M50 2v26M50 72v26M2 50h26M72 50h26"/><circle class="dot" cx="50" cy="50" r="4"/></svg>' +
+          '<strong class="snap-big">' + esc(L(s.aim.v)) + '</strong>' +
+          '<ul class="snap-tags">' + s.aim.sub.map(function (x) { return '<li>' + esc(L(x)) + '</li>'; }).join('') + '</ul></article>';
+    })();
 
     // path (CV merged into profile)
     var cols = [['path_exp', 'experience'], ['path_edu', 'education'], ['path_lead', 'leadership']];

@@ -1,5 +1,12 @@
 /* German translations: English source string -> German. Used by app.js to add a `de` field to every {en, es} item. */
 window.DE = {
+ "Spanish": "Spanisch",
+ "English": "Englisch",
+ "Native": "Muttersprache",
+ "C1 · IELTS 7.0": "C1 · IELTS 7.0",
+ "Earth observation": "Erdbeobachtung",
+ "Spatial analysis": "Raumanalyse",
+ "Machine learning & AI": "Maschinelles Lernen & KI",
  "Montería flood event: Sentinel-1 vs Sentinel-2": "Hochwasserereignis in Montería: Sentinel-1 vs. Sentinel-2",
  "Google Earth Engine app comparing two Sentinel-1 (SAR) and two Sentinel-2 (optical) images from before and after the Montería flooding event, with swipe comparisons of S1 vs S2 and of before vs after.": "Google-Earth-Engine-App, die je zwei Sentinel-1-Aufnahmen (SAR) und zwei Sentinel-2-Aufnahmen (optisch) von vor und nach dem Hochwasser in Montería vergleicht, mit Schieberegler-Vergleichen von S1 vs. S2 und vorher vs. nachher.",
  "Coursework, Big Earth Data Concepts, University of Salzburg.": "Kursarbeit in Big Earth Data Concepts, Universität Salzburg.",

@@ -38,14 +38,13 @@
       ]
     },
 
-    dossier: [
-      { k: b('Nationality', 'Nacionalidad'), v: b('Colombia', 'Colombia') },
-      { k: b('Studying', 'Estudiando'), v: b('Copernicus Master in Digital Earth — GeoData Science track, University of Salzburg', 'Copernicus Master in Digital Earth — especialidad GeoData Science, Universidad de Salzburgo') },
-      { k: b('Previously', 'Antes'), v: b('Customer Support Specialist, HappyRobot · Support Analyst, Esri Colombia', 'Customer Support Specialist, HappyRobot · Analista de Soporte, Esri Colombia') },
-      { k: b('Education', 'Formación'), v: b('BSc Geosciences, Universidad de los Andes (EQF 6)', 'Geociencias (BSc), Universidad de los Andes (EQF 6)') },
-      { k: b('Aiming for', 'Objetivo'), v: b('Geospatial Data Scientist · GeoAI', 'Geospatial Data Scientist · GeoAI') },
-      { k: b('Languages', 'Idiomas'), v: b('Spanish (native) · English C1 (IELTS 7.0)', 'Español (nativo) · Inglés C1 (IELTS 7.0)') }
-    ],
+    dossier: {
+      nat:  { k: b('Nationality', 'Nacionalidad'), v: b('Colombia', 'Colombia'), c: '4.57° N · 74.30° W' },
+      lang: { k: b('Languages', 'Idiomas'), levels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
+              items: [ { n: b('Spanish', 'Español'), lv: 6, tag: b('Native', 'Nativo') },
+                       { n: b('English', 'Inglés'), lv: 5, tag: b('C1 · IELTS 7.0', 'C1 · IELTS 7.0') } ] },
+      aim:  { k: b('Aiming for', 'Objetivo'), v: b('Geospatial Data Scientist · GeoAI', 'Geospatial Data Scientist · GeoAI'), sub: [b('Earth observation', 'Observación de la Tierra'), b('Spatial analysis', 'Análisis espacial'), b('Machine learning & AI', 'Machine learning e IA')] }
+    },
 
     /* Experience / education / leadership — the old CV tab, merged into Profile */
     path: {
