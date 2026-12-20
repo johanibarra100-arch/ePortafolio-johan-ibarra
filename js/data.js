@@ -339,7 +339,7 @@
     },
 
     toolkit: [
-      { t: b('GIS & Remote Sensing', 'SIG y Percepción Remota'), main: true, items: ['ArcGIS Pro', 'ArcGIS Online', 'ArcGIS Enterprise', 'ArcGIS Dashboards', 'Experience Builder', 'Survey123 · Field Maps', 'ArcGIS API for Python', 'QGIS', 'SNAP', 'Google Earth Engine', 'PostGIS'] },
+      { t: b('GIS & Remote Sensing', 'SIG y Percepción Remota'), main: true, items: ['ArcGIS Pro', 'ArcGIS Online', 'ArcGIS Enterprise', 'ArcGIS Dashboards', 'Experience Builder', 'Survey123 · Field Maps', 'ArcGIS API for Python', { n: 'QGIS', logo: 'assets/toolkit/qgis.svg' }, 'SNAP', { n: 'Google Earth Engine', logo: 'assets/toolkit/google-earth-engine.svg' }, 'PostGIS'] },
       { t: b('Data & code', 'Datos y código'), items: ['Python', 'SQL', 'Arcade', 'Linux', 'HTML · CSS · JS'] },
       { t: b('Geophysics', 'Geofísica'), items: ['SEISAN', 'Seismic Unix', 'Oasis Montaj', 'Ftectonics', 'tNavigator'] },
       { t: b('Other', 'Otras'), items: ['Excel', 'Salesforce', 'Adobe Creative Suite'] }

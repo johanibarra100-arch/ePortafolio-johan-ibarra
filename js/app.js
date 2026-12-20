@@ -122,7 +122,7 @@
     renderSkills();
     $('#toolkit').innerHTML = D.toolkit.map(function (g) {
       return '<section class="tk-group' + (g.main ? ' tk-main' : '') + '"><h4>' + esc(L(g.t)) + '</h4><ul>' +
-        g.items.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></section>';
+        g.items.map(function (n) { return typeof n === 'string' ? '<li>' + esc(n) + '</li>' : '<li class="tk-logo" title="' + esc(n.n) + '"><img src="' + esc(n.logo) + '" alt="' + esc(n.n) + '" height="26"></li>'; }).join('') + '</ul></section>';
     }).join('');
     $('#honours').innerHTML = D.honours.map(function (it) {
       var txt = L(it.text);
