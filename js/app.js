@@ -24,7 +24,7 @@
       poster: 'Poster', talk: 'Talk', workshop: 'Workshop', open: 'View post',
       skip: 'Skip to content',
       launch: 'Launch live', by: 'Authors:', ctx: 'Context:', refl: 'Reflection:', live: 'live demo', open_tab: 'Open in new tab', loading: 'Loading… if nothing appears, open it in a new tab.',
-      sec_path: 'Path', d_more: 'See details', sig_jump: 'Course maps', sig_open: 'Enlarge', sig_prev: 'Previous map', sig_next: 'Next map', d_cert: 'opens certificate on Coursera', shelf_hint: '← → browse · ↑ ↓ change category · Enter launch', d_miles: 'Milestones', d_path: 'Study path', d_events: 'Events held', m_open: 'Open the project', m_enlarge: 'Enlarge', d_courses: 'courses', sec_honours: 'Honours & awards', sec_reflect: 'My motivation', sec_funding: 'Funding, partners & credits', fund_short: 'Co-funded by the European Union · Erasmus Mundus CDE', g_short: 'Short-term goal', g_long: 'Long-term goal', f_partners: 'Consortium partners', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
+      sec_path: 'Path', d_more: 'See details', sig_jump: 'Course maps', sig_open: 'Enlarge', sig_prev: 'Previous map', sig_next: 'Next map', d_cert: 'opens certificate on Coursera', shelf_hint: '← → browse · ↑ ↓ change category · Enter launch', d_certs: 'Certificates', d_certs_hint: '· click one to open the PDF', d_miles: 'Milestones', d_path: 'Study path', d_events: 'Events held', m_open: 'Open the project', m_enlarge: 'Enlarge', d_courses: 'courses', sec_honours: 'Honours & awards', sec_reflect: 'My motivation', sec_funding: 'Funding, partners & credits', fund_short: 'Co-funded by the European Union · Erasmus Mundus CDE', g_short: 'Short-term goal', g_long: 'Long-term goal', f_partners: 'Consortium partners', cv_links: 'Full CV', path_exp: 'Experience', path_edu: 'Education', path_lead: 'Leadership',
       sec_target: 'Career target', keywords: 'Keywords', sec_skills: 'Skills map',
       sk_know: 'Knowledge', sk_tech: 'Technical skills', sk_trans: 'Transversal skills', cv_dl: 'Download CV',
       f_title: 'Send me a message', f_name: 'Name', f_email: 'Email', f_msg: 'Message', f_send: 'Send message', f_sending: 'Sending…',
@@ -44,7 +44,7 @@
       poster: 'Póster', talk: 'Charla', workshop: 'Taller', open: 'Ver publicación',
       skip: 'Ir al contenido',
       launch: 'Ver en vivo', by: 'Autores:', ctx: 'Contexto:', refl: 'Reflexión:', live: 'demo en vivo', open_tab: 'Abrir en pestaña nueva', loading: 'Cargando… si no aparece nada, ábrelo en una pestaña nueva.',
-      sec_path: 'Trayectoria', d_more: 'Ver detalle', sig_jump: 'Mapas de cursos', sig_open: 'Ampliar', sig_prev: 'Mapa anterior', sig_next: 'Mapa siguiente', d_cert: 'abre el certificado en Coursera', shelf_hint: '← → explorar · ↑ ↓ cambiar categoría · Enter abrir', d_miles: 'Hitos', d_path: 'Ruta de estudio', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', m_enlarge: 'Ampliar', d_courses: 'cursos', sec_honours: 'Reconocimientos', sec_reflect: 'Mi motivación', sec_funding: 'Financiación, socios y créditos', fund_short: 'Cofinanciado por la Unión Europea · Erasmus Mundus CDE', g_short: 'Meta a corto plazo', g_long: 'Meta a largo plazo', f_partners: 'Socios del consorcio', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
+      sec_path: 'Trayectoria', d_more: 'Ver detalle', sig_jump: 'Mapas de cursos', sig_open: 'Ampliar', sig_prev: 'Mapa anterior', sig_next: 'Mapa siguiente', d_cert: 'abre el certificado en Coursera', shelf_hint: '← → explorar · ↑ ↓ cambiar categoría · Enter abrir', d_certs: 'Certificados', d_certs_hint: '· haz clic para abrir el PDF', d_miles: 'Hitos', d_path: 'Ruta de estudio', d_events: 'Eventos realizados', m_open: 'Abrir el proyecto', m_enlarge: 'Ampliar', d_courses: 'cursos', sec_honours: 'Reconocimientos', sec_reflect: 'Mi motivación', sec_funding: 'Financiación, socios y créditos', fund_short: 'Cofinanciado por la Unión Europea · Erasmus Mundus CDE', g_short: 'Meta a corto plazo', g_long: 'Meta a largo plazo', f_partners: 'Socios del consorcio', cv_links: 'CV completo', path_exp: 'Experiencia', path_edu: 'Formación', path_lead: 'Liderazgo',
       sec_target: 'Objetivo profesional', keywords: 'Palabras clave', sec_skills: 'Mapa de habilidades',
       sk_know: 'Conocimientos', sk_tech: 'Habilidades técnicas', sk_trans: 'Habilidades transversales', cv_dl: 'Descargar CV',
       f_title: 'Envíame un mensaje', f_name: 'Nombre', f_email: 'Correo', f_msg: 'Mensaje', f_send: 'Enviar mensaje', f_sending: 'Enviando…',
@@ -573,10 +573,17 @@
     var x = D.details[key]; if (!x) return;
     $('#detail-title').textContent = L(x.title);
     var h = '<p class="detail-intro">' + esc(L(x.intro)) + '</p>';
+    if (x.certs && x.certs.length) {
+      var per = 25, pages = Math.ceil(x.certs.length / per);
+      h += '<p class="label">' + esc(T('d_certs')) + ' <small>' + esc(T('d_certs_hint')) + '</small></p><div class="cert-grid" id="cert-grid" data-page="0">' + x.certs.map(function (c, i) {
+        var dt = new Date(c[2] + 'T00:00:00'), ds = dt.toLocaleDateString(lang === 'es' ? 'es-CO' : (lang === 'de' ? 'de-DE' : 'en-GB'), { month: 'short', year: 'numeric' });
+        return '<a class="cert' + (c[3] === 'cert' ? ' is-main' : '') + '" data-p="' + Math.floor(i / per) + '"' + (i >= per ? ' hidden' : '') + ' href="assets/academy/pdf/' + esc(c[1]) + '.pdf" target="_blank" rel="noopener" title="' + esc(c[0]) + '"><img src="assets/academy/thumb/' + esc(c[1]) + '.jpg" alt="' + esc(c[0]) + '" loading="lazy"><span>' + esc(c[0]) + '</span><em>' + esc(ds) + '</em></a>';
+      }).join('') + '</div>' + (pages > 1 ? '<div class="cert-pager"><button type="button" data-cp="-1" aria-label="prev">‹</button><span id="cert-pg">1 / ' + pages + '</span><button type="button" data-cp="1" aria-label="next">›</button></div>' : '');
+    }
     if (x.courses) {
       var n = x.courses.reduce(function (s, c) { return s + c.items.length; }, 0);
       h += '<p class="label">' + n + ' ' + esc(T('d_courses')) + '</p><div class="course-cols">' + x.courses.map(function (c) {
-        return '<section><h4>' + esc(c.t) + ' <i>' + c.items.length + '</i></h4><ul>' + c.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></section>';
+        return '<section><h4>' + esc(typeof c.t === 'string' ? c.t : L(c.t)) + ' <i>' + c.items.length + '</i></h4><ul>' + c.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></section>';
       }).join('') + '</div>';
     }
     if (x.stages && x.stages.length) {
@@ -604,6 +611,12 @@
     $('#detail-body').innerHTML = h; $('#detail-body').scrollTop = 0;
     ddlg.showModal();
   }
+  ddlg.addEventListener('click', function (e) {                                        // certificate gallery pager (5 × 5 per page)
+    var cp = e.target.closest && e.target.closest('[data-cp]'); if (!cp) return;
+    var g = $('#cert-grid'), tot = g.querySelectorAll('.cert[data-p]').length, pages = Math.ceil(tot / 25), pg = (+g.getAttribute('data-page') + (+cp.getAttribute('data-cp')) + pages) % pages;
+    g.setAttribute('data-page', pg); [].forEach.call(g.querySelectorAll('.cert'), function (a) { a.hidden = +a.getAttribute('data-p') !== pg; });
+    $('#cert-pg').textContent = (pg + 1) + ' / ' + pages;
+  });
   ddlg.addEventListener('click', function (e) { if (e.target === ddlg) ddlg.close(); });
   $('#detail-close').addEventListener('click', function () { ddlg.close(); });
 
