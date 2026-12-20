@@ -298,10 +298,33 @@
     if (c) c.textContent = (k + 1) + '/' + m.slides.length + ' · ' + L(m.slides[k].cap);
     $$('.car-dots button', st).forEach(function (d, j) { d.setAttribute('aria-current', j === k); });
   }
+  var MAP_GRP = { 'hidrogeno-ginebra': 'uniandes', 'soc-dona-juana': 'uniandes', 'delfos-dashboard': 'esri', 'experience-builder-ai': 'esri', 'dia-mundial-agua': 'esri', 'cartografia-historico-digital': 'esri', 'monteria-flood': 'cde', rs1: 'cde', rs2: 'cde' };
+  var MAP_TABS = [['all', null], ['uniandes', 'Uniandes'], ['esri', 'Esri'], ['cde', 'Copernicus CDE']], mFilter = 'all';
+  function mapGrp(m) { return MAP_GRP[m.id] || (/^ex\d+$/.test(m.id) ? 'uniandes' : ''); }
+  function mapVis(i) { return mFilter === 'all' || mapGrp(D.maps[i]) === mFilter; }
+  function visMaps() { var r = []; D.maps.forEach(function (m, i) { if (mapVis(i)) r.push(i); }); return r; }
+  function stepMap(d, scroll) {                                                      // next/previous map inside the active filter
+    var v = visMaps(); if (!v.length) return; var k = v.indexOf(mSel); if (k < 0) k = d > 0 ? -1 : 0;
+    selectMap(v[(k + d + v.length) % v.length], scroll);
+  }
+  function renderMapTabs() {
+    var el = $('#map-filters'); if (!el) return;
+    el.innerHTML = MAP_TABS.map(function (t) {
+      var n = t[0] === 'all' ? D.maps.length : D.maps.filter(function (m) { return mapGrp(m) === t[0]; }).length;
+      return '<button type="button" data-mfilter="' + t[0] + '" aria-pressed="' + (t[0] === mFilter) + '"><span>' + esc(t[1] || T('all')) + '</span><i>' + n + '</i></button>';
+    }).join('');
+  }
+  function setMapFilter(f) {
+    mFilter = f; renderMapTabs();
+    $$('#atlas-list li').forEach(function (li, i) { li.hidden = !mapVis(i); });
+    if (!mapVis(mSel)) { var v = visMaps(); if (v.length) { selectMap(v[0], false); var l = $('#atlas-list'); if (l) l.scrollTop = 0; return; } }
+    selectMap(mSel, true);
+  }
   function renderMaps() {
     $('#map-grid').innerHTML = '<ul class="atlas-list" id="atlas-list" role="listbox" aria-label="' + esc(T('m_maps')) + '">' + D.maps.map(function (m, i) {
-      return '<li><button type="button" role="option" data-map="' + i + '" aria-selected="false"><b>' + esc(L(m.title)) + '</b><i>' + esc(m.tool || '') + '</i></button></li>';
+      return '<li' + (mapVis(i) ? '' : ' hidden') + '><button type="button" role="option" data-map="' + i + '" aria-selected="false"><b>' + esc(L(m.title)) + '</b><i>' + esc(m.tool || '') + '</i></button></li>';
     }).join('') + '</ul><div class="atlas-stage" id="atlas-stage"></div>';
+    renderMapTabs();
     mImg = [];
     D.maps.forEach(function (m, i) {
       if (m.slides) return;
@@ -334,7 +357,7 @@
       : '<button type="button" class="mapsheet-frame" data-mapopen="' + mSel + '" aria-label="' + esc(L(m.title)) + '"><canvas aria-hidden="true"></canvas>' +
       '<i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>' +
       '<svg class="north" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2l7 22-7-5-7 5z"/><text x="12" y="31" text-anchor="middle">N</text></svg></button>') +
-      '<figcaption class="mapsheet-block"><div><p class="label">' + esc((m.tool || '') + (m.when ? (m.tool ? ' · ' : '') + L(m.when) : '')) + ' · ' + (mSel + 1) + '/' + n + '</p><h3>' + esc(L(m.title)) + '</h3><p>' + esc(L(m.text || {})) + '</p>' + projMeta(m) + (car ? '<div class="car-foot"><p class="car-cap" aria-live="polite"></p>' + (m.slides.length > 1 ? '<div class="car-dots">' + m.slides.map(function (x, k) { return '<button type="button" data-cdot="' + k + '" aria-label="' + (k + 1) + ' / ' + m.slides.length + '"></button>'; }).join('') + '</div>' : '') + '</div>' : '') + '</div>' +
+      '<figcaption class="mapsheet-block"><div><p class="label">' + esc((m.tool || '') + (m.when ? (m.tool ? ' · ' : '') + L(m.when) : '')) + ' · ' + (visMaps().indexOf(mSel) + 1) + '/' + visMaps().length + '</p><h3>' + esc(L(m.title)) + '</h3><p>' + esc(L(m.text || {})) + '</p>' + projMeta(m) + (car ? '<div class="car-foot"><p class="car-cap" aria-live="polite"></p>' + (m.slides.length > 1 ? '<div class="car-dots">' + m.slides.map(function (x, k) { return '<button type="button" data-cdot="' + k + '" aria-label="' + (k + 1) + ' / ' + m.slides.length + '"></button>'; }).join('') + '</div>' : '') + '</div>' : '') + '</div>' +
       '<div class="sheet-actions">' + (mImg[mSel] && !live && !car ? '<button type="button" class="btn btn-ghost" data-mapopen="' + mSel + '"><span>' + esc(T('m_enlarge')) + '</span>' + ARROW + '</button>' : '') +
       (m.link ? '<a class="btn" href="' + esc(m.link) + '" target="_blank" rel="noopener"><span>' + esc(T('m_open')) + '</span>' + ARROW + '</a>' : '') + '</div></figcaption></figure>';
     var frame = $('.mapsheet-frame', st), cv = $('canvas', frame);
@@ -504,8 +527,8 @@
       var hasCar = !!D.maps[mSel].slides;
       if (e.key === 'ArrowRight' && hasCar) { e.preventDefault(); carGo(slideIdx() + 1); }
       else if (e.key === 'ArrowLeft' && hasCar) { e.preventDefault(); carGo(slideIdx() - 1); }
-      else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); selectMap(mSel + 1); }
-      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); selectMap(mSel - 1); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); stepMap(1); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); stepMap(-1); }
       else if (e.key === 'Enter' && document.activeElement === document.body && (mImg[mSel] || hasCar)) { openMap(mSel, hasCar ? slideIdx() : 0); }
       return;
     }
@@ -538,7 +561,7 @@
       if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
       var screen = body.getAttribute('data-screen'), d = dx < 0 ? 1 : -1;
       if (screen === 'projects') selectCover(sel + d, true);
-      else if (screen === 'maps') selectMap(mSel + d, true);
+      else if (screen === 'maps') stepMap(d, true);
     }, { passive: true });
   })();
 
@@ -630,6 +653,7 @@
     if (cp) { carGo(slideIdx() - 1); return; }
     if (cn) { carGo(slideIdx() + 1); return; }
     if (cd) { carGo(+cd.getAttribute('data-cdot')); return; }
+    var mf = e.target.closest && e.target.closest('[data-mfilter]'); if (mf) { setMapFilter(mf.getAttribute('data-mfilter')); return; }
     if (co) { openMap(mSel, +co.getAttribute('data-copen')); return; }
     var f = e.target.closest('[data-filter]');
     if (f) { renderProjects(f.getAttribute('data-filter')); return; }

@@ -895,3 +895,5 @@ body:not([data-palette="paper"]) .org-logo[data-k="salzburg"] { filter: brightne
 .miles li h5 a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--a); }
 .miles li h5 a::after { content: ' ↗'; color: var(--a); font-size: .85em; }
 .miles li:has(h5 a):hover { border-color: var(--a); }
+.atlas-list { align-content: start; align-self: start; }
+.atlas-list li[hidden] { display: none; }
