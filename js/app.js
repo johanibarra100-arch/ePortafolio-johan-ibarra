@@ -135,7 +135,7 @@
     renderSkills();
     $('#toolkit').innerHTML = D.toolkit.map(function (g) {
       return '<section class="tk-group' + (g.main ? ' tk-main' : '') + '"><h4>' + esc(L(g.t)) + '</h4><ul>' +
-        g.items.map(function (n) { return typeof n === 'string' ? '<li>' + esc(n) + '</li>' : '<li class="tk-logo" tabindex="0" title="' + esc(n.n) + '">' + (n.logos || [n.logo]).map(function (u) { return '<img src="' + esc(u) + '" alt="' + (n.logos ? '' : esc(n.n)) + '" height="26">'; }).join('') + '<span class="tk-name">' + esc(n.n) + '</span></li>'; }).join('') + '</ul></section>';
+        g.items.map(function (n) { return typeof n === 'string' ? '<li>' + esc(n) + '</li>' : '<li class="tk-logo" tabindex="0" title="' + esc(n.n) + '">' + (n.logos || [n.logo]).map(function (u) { return '<img referrerpolicy="no-referrer" src="' + esc(u) + '" alt="' + (n.logos ? '' : esc(n.n)) + '" height="26">'; }).join('') + '<span class="tk-name">' + esc(n.n) + '</span></li>'; }).join('') + '</ul></section>';
     }).join('');
     $('#toolkit').addEventListener('click', function (e) {                       // click on a logo: show/hide the tool name
       var li = e.target.closest && e.target.closest('li.tk-logo'), open = $('#toolkit li.tk-logo.on');
