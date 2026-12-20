@@ -68,8 +68,10 @@
           text: b('Four-course specialization including the Capstone project.', 'Especialización de cuatro cursos, incluido el proyecto Capstone.') },
         { link: 'https://www.coursera.org/account/accomplishments/verify/2FNHH2HVZD3F', when: b('Certificate', 'Certificado'), title: b('Command Line in Linux', 'Command Line in Linux'), org: 'Coursera', text: b('', '') },
         { link: 'https://www.coursera.org/account/accomplishments/verify/458CSYLN7MIU', when: b('Certificate', 'Certificado'), title: b('Introduction to SQL', 'Introduction to SQL'), org: 'University of Michigan · Coursera', text: b('', '') },
-        { detail: 'academy', when: b('Esri Academy', 'Esri Academy'), title: b('99 courses · ArcGIS Pro Associate', '99 cursos · ArcGIS Pro Associate'), org: 'Esri',
-          text: b('Online courses on ArcGIS Pro, ArcGIS Online and ArcGIS Enterprise, support services and other technical topics, plus instructor-led courses. Certified ArcGIS Pro Associate 2025 (earned in 2026).', 'Cursos en línea de ArcGIS Pro, ArcGIS Online y ArcGIS Enterprise, servicios de soporte y otros temas técnicos, además de cursos presenciales. Certificación ArcGIS Pro Associate 2025 (obtenida en 2026).') },
+        { detail: 'esricol', when: b('2024', '2024'), title: b('Esri instructor-led courses (14)', 'Cursos presenciales de Esri (14)'), org: 'Esri Colombia · Esri authorized training center',
+          text: b('ArcGIS Pro, ArcGIS Online, Experience Builder, Dashboards, multiuser geodatabases, Utility Networks, field data collection and GeoAI.', 'ArcGIS Pro, ArcGIS Online, Experience Builder, Dashboards, geodatabases multiusuario, Utility Networks, recolección de datos en campo y GeoAI.') },
+        { detail: 'academy', when: b('Esri Academy', 'Esri Academy'), title: b('85 online courses · ArcGIS Pro Associate', '85 cursos en línea · ArcGIS Pro Associate'), org: 'Esri',
+          text: b('Online courses on ArcGIS Pro, ArcGIS Online and ArcGIS Enterprise, support services and other technical topics. Certified ArcGIS Pro Associate 2025 (earned in 2026).', 'Cursos en línea de ArcGIS Pro, ArcGIS Online y ArcGIS Enterprise, servicios de soporte y otros temas técnicos. Certificación ArcGIS Pro Associate 2025 (obtenida en 2026).') },
         { when: b('2023', '2023'), title: b('Diploma in Public Policy for Earth Science Professionals', 'Diplomado en Política Pública para Profesionales de las Geociencias'), org: 'ESAP Colombia', text: b('', '') }
       ],
       leadership: [
@@ -111,9 +113,8 @@
     details: {
       academy: {
         title: b('Esri Academy', 'Esri Academy'),
-        intro: b('Certificates of the courses completed on Esri Academy and in instructor-led training, by category. Also certified as ArcGIS Pro Associate 2025 (earned in 2026).', 'Certificados de los cursos completados en Esri Academy y en formación presencial, por categoría. Además, certificado ArcGIS Pro Associate 2025 (obtenido en 2026).'),
+        intro: b('Certificates of the online courses completed on Esri Academy, plus the ArcGIS Pro Associate certification.', 'Certificados de los cursos en línea completados en Esri Academy, y la certificación ArcGIS Pro Associate.'),
         certs: [
-          ["ArcGIS Pro Associate 2025", "x-arcgis-pro-associate-2025", "2026-05-26", "cert"],
           ["Introduction to ArcGIS Arcade", "introduction-to-arcgis-arcade", "2026-04-29", "web"],
           ["Support Services: Cloud Best Practices", "support-services-cloud-best-practices", "2026-03-23", "web"],
           ["Support Services: Understanding Web Traffic", "support-services-understanding-web-traffic", "2026-02-25", "web"],
@@ -179,9 +180,6 @@
           ["Technical Foundations: Computing at Scale Lab", "technical-foundations-computing-at-scale-lab", "2024-12-09", "web"],
           ["Technical Foundations: Computing at Scale", "technical-foundations-computing-at-scale", "2024-12-06", "web"],
           ["Technical Foundations: Computing Principles", "technical-foundations-computing-principles", "2024-12-06", "web"],
-          ["Preparing Data for GIS Applications", "x-preparing-data-for-gis-applications", "2024-10-25", "inst"],
-          ["Creating and Editing Data with ArcGIS Pro", "x-creating-and-editing-data-with-arcgis-pro", "2024-10-25", "inst"],
-          ["ArcGIS Pro: Essential Workflows", "x-arcgis-pro-essential-workflows", "2024-10-25", "inst"],
           ["Managing Raster Data Using ArcGIS", "managing-raster-data-using-arcgis", "2024-10-21", "web"],
           ["Building Geoprocessing Models Using ArcGIS Pro", "building-geoprocessing-models-using-arcgis-pro", "2024-10-20", "web"],
           ["Sharing Maps and Layers with ArcGIS Pro", "sharing-maps-and-layers-with-arcgis-pro", "2024-10-13", "web"],
@@ -199,11 +197,25 @@
           ["ArcGIS Notebooks Basics", "arcgis-notebooks-basics", "2024-10-12", "web"],
           ["Introduction to Spatial Data", "introduction-to-spatial-data", "2024-10-11", "web"],
           ["Introduction to Coordinate Systems", "introduction-to-coordinate-systems", "2024-10-11", "web"],
-          ["Introducción a SIG con ArcGIS", "x-introducci-n-a-sig-con-arcgis", "2024-10-11", "inst"],
           ["GIS Basics", "gis-basics", "2024-10-11", "web"],
-          ["ArcGIS: Exploring the Possibilities", "x-arcgis-exploring-the-possibilities", "2024-10-11", "inst"],
           ["ArcGIS Pro Basics", "arcgis-pro-basics", "2024-10-11", "web"],
-          ["ArcGIS Online Basics", "arcgis-online-basics", "2024-10-11", "web"],
+          ["ArcGIS Online Basics", "arcgis-online-basics", "2024-10-11", "web"]
+        ],
+        milestones: [
+          { title: b('ArcGIS Pro Associate 2025', 'ArcGIS Pro Associate 2025'), text: b('Esri technical certification, issued on 26 May 2026.', 'Certificación técnica de Esri, emitida el 26 de mayo de 2026.'),
+            img: 'assets/academy/arcgis-pro-associate-2025.png', link: 'assets/academy/pdf/x-arcgis-pro-associate-2025.pdf', verify: 'https://www.credly.com/badges/1478767d-8e7c-48e1-8d96-ee7778ad4ff2' }
+        ],
+        milesLabel: b('Certification', 'Certificación')
+      },
+      esricol: {
+        title: b('Esri Colombia training center', 'Centro de entrenamiento Esri Colombia'),
+        intro: b('Instructor-led courses and a webinar taken in 2024 with Esri Colombia, authorized Esri training center, and the Esri Public Safety Team.', 'Cursos presenciales y un webinar realizados en 2024 con Esri Colombia, centro autorizado de entrenamiento de Esri, y el Esri Public Safety Team.'),
+        certs: [
+          ["Preparing Data for GIS Applications", "x-preparing-data-for-gis-applications", "2024-10-25", "inst"],
+          ["Creating and Editing Data with ArcGIS Pro", "x-creating-and-editing-data-with-arcgis-pro", "2024-10-25", "inst"],
+          ["ArcGIS Pro: Essential Workflows", "x-arcgis-pro-essential-workflows", "2024-10-25", "inst"],
+          ["Introducción a SIG con ArcGIS", "x-introducci-n-a-sig-con-arcgis", "2024-10-11", "inst"],
+          ["ArcGIS: Exploring the Possibilities", "x-arcgis-exploring-the-possibilities", "2024-10-11", "inst"],
           ["Configurando Utility Networks en ArcGIS", "x-configurando-utility-networks-en-arcgis", "2024-08-12", "inst"],
           ["Construcción de Aplicaciones Web con ArcGIS Experience Builder", "x-construcci-n-de-aplicaciones-web-con-arcgis-experience-builder", "2024-06-25", "inst"],
           ["Implementación y manejo de Geodatabases multiusuario", "x-implementaci-n-y-manejo-de-geodatabases-multiusuario", "2024-06-24", "inst"],
@@ -213,15 +225,7 @@
           ["ArcGIS Online: Flujos de Trabajo Esenciales", "x-arcgis-online-flujos-de-trabajo-esenciales", "2024-05-15", "inst"],
           ["Iniciando con ArcGIS Dashboard", "x-iniciando-con-arcgis-dashboard", "2024-03-07", "inst"],
           ["Geospatial Artificial Intelligence (GeoAI)", "x-geospatial-artificial-intelligence-geoai", "2024-03-05", "inst"]
-        ],
-        courses: [
-        { t: "ArcGIS Pro", items: ["ArcGIS Business Analyst Pro Basics", "ArcGIS Pro Basics", "Building Geoprocessing Models Using ArcGIS Pro", "Creating Vector Tiles in ArcGIS Pro", "Creating a Map Layout", "Creating a Map Series in ArcGIS Pro", "Editing Basics in ArcGIS Pro", "GIS Basics", "Getting Started with Data Management", "Getting Started with GIS", "Getting Started with Geoprocessing", "Getting Started with Imagery and Remote Sensing", "Getting Started with the Geodatabase", "Integrating Data in ArcGIS Pro", "Introduction to 3D Visualization", "Introduction to Coordinate Systems", "Introduction to Overlay Analysis", "Introduction to Proximity Analysis", "Introduction to Spatial Data", "Managing Raster Data Using ArcGIS", "Map Design Fundamentals", "Map Layer Basics", "Querying Data Using ArcGIS Pro", "Sharing Maps and Layers with ArcGIS Pro", "Understanding Spatial Relationships"] },
-        { t: "ArcGIS Online", items: ["Administering ArcGIS Online Content", "Administering ArcGIS Online Members", "ArcGIS Online Basics", "Configuring an ArcGIS Online Organization", "Creating and Sharing GIS Content Using ArcGIS Online", "Monitoring an ArcGIS Online Organization", "Release Lab: ArcGIS Online June 2025", "Telling Stories with GIS Maps"] },
-        { t: "ArcGIS Enterprise", items: ["Release Lab: ArcGIS Enterprise 12.0", "ArcGIS Enterprise Deployment Principles", "ArcGIS Enterprise Disaster Recovery", "ArcGIS Enterprise Logs", "ArcGIS Enterprise Security and Administration", "ArcGIS Server Print Services", "Cloud Best Practices", "Deploying and Using ArcGIS Enterprise Services", "Distributed ArcGIS Enterprise Principles", "Enterprise Authentication Methods", "Enterprise Geodatabase Troubleshooting", "Enterprise Geodatabases", "Introduction to ArcGIS GeoEvent Server", "Introduction to ArcGIS Monitor Lab", "Network Communication and ArcGIS Enterprise", "Networking in ArcGIS Enterprise", "The OSI Model and ArcGIS Enterprise", "Understanding Web Traffic", "Understanding, Using, and Troubleshooting Built-In ArcGIS Enterprise Tools"] },
-        { t: "Support Services", items: ["Effective Case Management with Salesforce", "Getting to Know Salesforce", "Guest Speaker Series", "Handling Difficult Situations", "Introduction to Esri Community", "Managing Chat Interactions", "Maximizing Impact of Emails", "Responsible Use of AI in Technical Support", "Salesforce Knowledge Basics", "Survey123 for ArcGIS", "The Role of Email in Technical Support", "Writing Effective Emails"] },
-        { t: "Other Technical Courses", items: ["Accessing Data in a Portal Using ArcGIS API for Python", "Administering Content Using ArcGIS API for Python", "ArcGIS Notebooks Basics", "IT Essentials: Computer Fundamentals", "IT Essentials: Computer Networking", "IT Essentials: Network Data and Communication", "Introduction to ArcGIS API for Python", "Introduction to ArcGIS Arcade", "Introduction to My Esri Administration", "My Esri 101", "Performing Analysis Using ArcGIS API for Python", "Performing License Administration in My Esri", "Support Services: Managing Python Modules and Environments", "Support Services: Python Syntax", "Technical Foundations: Applied Web Traffic Lab", "Technical Foundations: Computing Principles", "Technical Foundations: Computing at Scale", "Technical Foundations: Computing at Scale Lab", "Technical Foundations: Configuring and Accessing Data", "Technical Foundations: Configuring and Accessing Data Lab", "Using Arcade Expressions in ArcGIS Dashboards"] },
-        { t: b('Instructor-led courses & webinars', 'Cursos presenciales y webinars'), items: ["ArcGIS Online: Flujos de Trabajo Esenciales", "ArcGIS Pro: Essential Workflows", "ArcGIS: Exploring the Possibilities", "Configurando Utility Networks en ArcGIS", "Construcción de Aplicaciones Web con ArcGIS Experience Builder", "Creating and Editing Data with ArcGIS Pro", "Deploying and Maintaining a Multiuser Geodatabase", "Geospatial Artificial Intelligence (GeoAI)", "Implementación y manejo de Geodatabases multiusuario", "Iniciando con ArcGIS Dashboard", "Introducción a SIG con ArcGIS", "Mapeo y visualización datos en ArcGIS", "Preparing Data for GIS Applications", "Recopilación y manejo de datos de campo usando ArcGIS"] }
-        ],
+        ]
       },
       sinergia: {
         title: b('SINERGIA student chapter', 'Capítulo estudiantil SINERGIA'),

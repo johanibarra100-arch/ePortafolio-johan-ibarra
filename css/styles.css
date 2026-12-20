@@ -885,3 +885,10 @@ body:not([data-palette="paper"]) .org-logo[data-k="salzburg"] { filter: brightne
 .cert-pager button { width: 34px; height: 34px; border: 1px solid var(--line); background: transparent; color: inherit; font-size: 18px; cursor: pointer; transition: border-color .15s, background .15s; }
 .cert-pager button:hover { border-color: var(--a); background: rgba(var(--w), .08); }
 @media (max-width: 720px) { .cert-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }
+.miles li.mile-img { display: flex; gap: 22px; align-items: center; }
+.miles .mile-badge { flex: 0 0 auto; transition: transform .2s ease; }
+.miles .mile-badge img { width: 130px; height: 130px; object-fit: contain; display: block; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+.miles .mile-badge:hover { transform: scale(1.08) rotate(-2deg); }
+.miles li.mile-img h5 a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--a); }
+.miles .mile-verify { font-size: 12px; color: var(--a); font-weight: 700; text-decoration: none; }
+@media (max-width: 560px) { .miles li.mile-img { flex-direction: column; text-align: center; } }
