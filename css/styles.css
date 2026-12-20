@@ -833,3 +833,6 @@ body:not([data-palette="paper"]) .org-logo[data-k="salzburg"] { filter: brightne
 .tk-group li.tk-logo { background: rgba(255,255,255,.93); border-color: transparent; padding: 5px 12px; display: grid; place-items: center; min-height: 42px; }
 .tk-group li.tk-logo:hover { background: #fff; border-color: var(--a); }
 .tk-group li.tk-logo img { height: 30px; max-width: 120px; object-fit: contain; width: auto; display: block; }
+.tk-group li.tk-logo { gap: 10px; grid-auto-flow: column; }
+.tk-group li.tk-logo img { height: 28px; }
+.tk-group .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

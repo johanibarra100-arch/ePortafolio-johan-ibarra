@@ -122,10 +122,10 @@
     renderSkills();
     $('#toolkit').innerHTML = D.toolkit.map(function (g) {
       return '<section class="tk-group' + (g.main ? ' tk-main' : '') + '"><h4>' + esc(L(g.t)) + '</h4><ul>' +
-        g.items.map(function (n) { return typeof n === 'string' ? '<li>' + esc(n) + '</li>' : '<li class="tk-logo" title="' + esc(n.n) + '"><img src="' + esc(n.logo) + '" alt="' + esc(n.n) + '" height="26"></li>'; }).join('') + '</ul></section>';
+        g.items.map(function (n) { return typeof n === 'string' ? '<li>' + esc(n) + '</li>' : '<li class="tk-logo" title="' + esc(n.n) + '">' + (n.logos || [n.logo]).map(function (u) { return '<img src="' + esc(u) + '" alt="' + (n.logos ? '' : esc(n.n)) + '" height="26">'; }).join('') + (n.logos ? '<span class="sr-only">' + esc(n.n) + '</span>' : '') + '</li>'; }).join('') + '</ul></section>';
     }).join('');
     $('#toolkit').addEventListener('error', function (e) {                       // remote logo failed: fall back to the tool name as text
-      var im = e.target, li = im.closest && im.closest('li.tk-logo'); if (!li) return; li.className = ''; li.removeAttribute('title'); li.textContent = im.alt;
+      var im = e.target, li = im.closest && im.closest('li.tk-logo'); if (!li) return; var nm = li.getAttribute('title'); li.className = ''; li.removeAttribute('title'); li.textContent = nm;
     }, true);
     $('#honours').innerHTML = D.honours.map(function (it) {
       var txt = L(it.text);
