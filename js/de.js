@@ -3,7 +3,7 @@ window.DE = {
  "Academic options (minors)": "Akademische Optionen (Minors)",
  "Academic options completed alongside the BSc in Geosciences at Universidad de los Andes. Each credential opens its verification page.": "Akademische Optionen, die neben dem BSc in Geowissenschaften an der Universidad de los Andes abgeschlossen wurden. Jede Urkunde öffnet ihre Verifizierungsseite.",
  "Credentials": "Urkunden",
- "Geography, Bioinformatics and Scientific Narrative, completed alongside the BSc in Geosciences.": "Geografie, Bioinformatik und wissenschaftliches Erzählen, neben dem BSc in Geowissenschaften abgeschlossen.",
+ "Geography, Bioinformatics, Digital Narratives and Scientific Narrative, completed alongside the BSc in Geosciences.": "Geografie, Bioinformatik, digitales Erzählen und wissenschaftliches Erzählen, neben dem BSc in Geowissenschaften abgeschlossen.",
  "Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A024": "Universidad de los Andes · Ausgestellt Apr. 2025 · Zertifikats-ID 83E84AA6A024",
  "Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A016": "Universidad de los Andes · Ausgestellt Apr. 2025 · Zertifikats-ID 83E84AA6A016",
  "Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A017": "Universidad de los Andes · Ausgestellt Apr. 2025 · Zertifikats-ID 83E84AA6A017",

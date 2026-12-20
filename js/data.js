@@ -65,7 +65,7 @@
         { when: b('2020 – 2025', '2020 – 2025'), title: b('BSc Geosciences', 'Geociencias (BSc)'), org: 'Universidad de los Andes · EQF 6',
           text: b('Thesis on remote sensing and machine learning for soil organic carbon. Minors in Geography, Bioinformatics, Digital Narratives and Scientific Narrative.', 'Tesis sobre percepción remota y machine learning para carbono orgánico del suelo. Minors en Geografía, Bioinformática, Narrativas Digitales y Narrativa Científica.') },
         { detail: 'minors', when: b('Apr 2025', 'Abr 2025'), title: b('Academic options (minors)', 'Opciones académicas (minors)'), org: 'Universidad de los Andes',
-          text: b('Geography, Bioinformatics and Scientific Narrative, completed alongside the BSc in Geosciences.', 'Geografía, Bioinformática y Narrativa Científica, completadas junto con el pregrado en Geociencias.') },
+          text: b('Geography, Bioinformatics, Digital Narratives and Scientific Narrative, completed alongside the BSc in Geosciences.', 'Geografía, Bioinformática, Narrativas Digitales y Narrativa Científica, completadas junto con el pregrado en Geociencias.') },
         { when: b('2025', '2025'), title: b('GIS, Mapping, and Spatial Analysis (specialization)', 'SIG, Mapeo y Análisis Espacial (especialización)'), org: 'University of Toronto · Coursera', link: 'https://www.coursera.org/account/accomplishments/specialization/3XLM16G3KTIA',
           text: b('Four-course specialization including the Capstone project.', 'Especialización de cuatro cursos, incluido el proyecto Capstone.') },
         { link: 'https://www.coursera.org/account/accomplishments/verify/2FNHH2HVZD3F', when: b('Certificate', 'Certificado'), title: b('Command Line in Linux', 'Command Line in Linux'), org: 'Coursera', text: b('', '') },
@@ -216,7 +216,7 @@
           { title: 'Opción Académica - Geografía', text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A024', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A024'), link: 'https://wallet.xertify.co/certificates/83E84AA6A024' },
           { title: 'Opción Académica - Bioinformática', text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A016', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A016'), link: 'https://wallet.xertify.co/certificates/83E84AA6A016' },
           { title: 'Opción Académica - Narrativa Científica', text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A017', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A017'), link: 'https://wallet.xertify.co/certificates/83E84AA6A017' },
-          { title: 'Opción Académica - Narrativa Científica', text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A015', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A015'), link: 'https://wallet.xertify.co/certificates/83E84AA6A015' }
+          { title: 'Opción Académica - Narrativas Digitales', text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A015', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A015'), link: 'https://wallet.xertify.co/certificates/83E84AA6A015' }
         ],
         milesLabel: b('Credentials', 'Credenciales')
       },
