@@ -124,6 +124,9 @@
       return '<section class="tk-group' + (g.main ? ' tk-main' : '') + '"><h4>' + esc(L(g.t)) + '</h4><ul>' +
         g.items.map(function (n) { return typeof n === 'string' ? '<li>' + esc(n) + '</li>' : '<li class="tk-logo" title="' + esc(n.n) + '"><img src="' + esc(n.logo) + '" alt="' + esc(n.n) + '" height="26"></li>'; }).join('') + '</ul></section>';
     }).join('');
+    $('#toolkit').addEventListener('error', function (e) {                       // remote logo failed: fall back to the tool name as text
+      var im = e.target, li = im.closest && im.closest('li.tk-logo'); if (!li) return; li.className = ''; li.removeAttribute('title'); li.textContent = im.alt;
+    }, true);
     $('#honours').innerHTML = D.honours.map(function (it) {
       var txt = L(it.text);
       return '<li class="path-item">' + logoFor(it.org) + '<span class="when">' + esc(L(it.when)) + '</span><h5>' + esc(L(it.title)) + '</h5><p class="org">' + esc(L(it.org)) + '</p>' + (txt ? '<p>' + esc(txt) + '</p>' : '') + '</li>';

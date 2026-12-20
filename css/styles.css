@@ -830,6 +830,6 @@ body:not([data-palette="paper"]) .org-logo[data-k="salzburg"] { filter: brightne
 .mapsheet-frame.is-car .pcar-btn:hover, .mapsheet-frame.is-car .pcar-btn:focus-visible { background: var(--a); color: #04101c; outline: none; }
 
 /* toolkit: logo tiles (brand colours kept true on a light chip) */
-.tk-group li.tk-logo { background: rgba(255,255,255,.93); border-color: transparent; padding: 5px 12px; display: grid; place-items: center; min-height: 36px; }
+.tk-group li.tk-logo { background: rgba(255,255,255,.93); border-color: transparent; padding: 5px 12px; display: grid; place-items: center; min-height: 42px; }
 .tk-group li.tk-logo:hover { background: #fff; border-color: var(--a); }
-.tk-group li.tk-logo img { height: 24px; width: auto; display: block; }
+.tk-group li.tk-logo img { height: 30px; max-width: 120px; object-fit: contain; width: auto; display: block; }
