@@ -1,5 +1,13 @@
 /* German translations: English source string -> German. Used by app.js to add a `de` field to every {en, es} item. */
 window.DE = {
+ "Academic options (minors)": "Akademische Optionen (Minors)",
+ "Academic options completed alongside the BSc in Geosciences at Universidad de los Andes. Each credential opens its verification page.": "Akademische Optionen, die neben dem BSc in Geowissenschaften an der Universidad de los Andes abgeschlossen wurden. Jede Urkunde öffnet ihre Verifizierungsseite.",
+ "Credentials": "Urkunden",
+ "Geography, Bioinformatics and Scientific Narrative, completed alongside the BSc in Geosciences.": "Geografie, Bioinformatik und wissenschaftliches Erzählen, neben dem BSc in Geowissenschaften abgeschlossen.",
+ "Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A024": "Universidad de los Andes · Ausgestellt Apr. 2025 · Zertifikats-ID 83E84AA6A024",
+ "Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A016": "Universidad de los Andes · Ausgestellt Apr. 2025 · Zertifikats-ID 83E84AA6A016",
+ "Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A017": "Universidad de los Andes · Ausgestellt Apr. 2025 · Zertifikats-ID 83E84AA6A017",
+ "Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A015": "Universidad de los Andes · Ausgestellt Apr. 2025 · Zertifikats-ID 83E84AA6A015",
  "Online courses on ArcGIS Pro, ArcGIS Online and ArcGIS Enterprise, support services and other technical topics. Certified ArcGIS Pro Associate 2025 (earned in 2026).": "Online-Kurse zu ArcGIS Pro, ArcGIS Online und ArcGIS Enterprise, Support-Services und weiteren technischen Themen. Zertifiziert als ArcGIS Pro Associate 2025 (erworben 2026).",
  "Certificates of the online courses completed on Esri Academy, plus the ArcGIS Pro Associate certification.": "Zertifikate der auf Esri Academy abgeschlossenen Online-Kurse sowie die Zertifizierung ArcGIS Pro Associate.",
  "Esri technical certification, issued on 26 May 2026.": "Technische Zertifizierung von Esri, ausgestellt am 26. Mai 2026.",

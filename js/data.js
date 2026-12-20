@@ -64,6 +64,8 @@
           text: b('Geoinformatics, Earth observation and data science with an AI focus.', 'Geoinformática, observación de la Tierra y ciencia de datos con enfoque en IA.') },
         { when: b('2020 – 2025', '2020 – 2025'), title: b('BSc Geosciences', 'Geociencias (BSc)'), org: 'Universidad de los Andes · EQF 6',
           text: b('Thesis on remote sensing and machine learning for soil organic carbon. Minors in Geography, Bioinformatics, Digital Narratives and Scientific Narrative.', 'Tesis sobre percepción remota y machine learning para carbono orgánico del suelo. Minors en Geografía, Bioinformática, Narrativas Digitales y Narrativa Científica.') },
+        { detail: 'minors', when: b('Apr 2025', 'Abr 2025'), title: b('Academic options (minors)', 'Opciones académicas (minors)'), org: 'Universidad de los Andes',
+          text: b('Geography, Bioinformatics and Scientific Narrative, completed alongside the BSc in Geosciences.', 'Geografía, Bioinformática y Narrativa Científica, completadas junto con el pregrado en Geociencias.') },
         { when: b('2025', '2025'), title: b('GIS, Mapping, and Spatial Analysis (specialization)', 'SIG, Mapeo y Análisis Espacial (especialización)'), org: 'University of Toronto · Coursera', link: 'https://www.coursera.org/account/accomplishments/specialization/3XLM16G3KTIA',
           text: b('Four-course specialization including the Capstone project.', 'Especialización de cuatro cursos, incluido el proyecto Capstone.') },
         { link: 'https://www.coursera.org/account/accomplishments/verify/2FNHH2HVZD3F', when: b('Certificate', 'Certificado'), title: b('Command Line in Linux', 'Command Line in Linux'), org: 'Coursera', text: b('', '') },
@@ -206,6 +208,17 @@
             img: 'assets/academy/arcgis-pro-associate-2025.png', link: 'assets/academy/pdf/x-arcgis-pro-associate-2025.pdf', verify: 'https://www.credly.com/badges/1478767d-8e7c-48e1-8d96-ee7778ad4ff2' }
         ],
         milesLabel: b('Certification', 'Certificación')
+      },
+      minors: {
+        title: b('Academic options (minors)', 'Opciones académicas (minors)'),
+        intro: b('Academic options completed alongside the BSc in Geosciences at Universidad de los Andes. Each credential opens its verification page.', 'Opciones académicas completadas junto con el pregrado en Geociencias de la Universidad de los Andes. Cada credencial abre su página de verificación.'),
+        milestones: [
+          { title: 'Opción Académica - Geografía', text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A024', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A024'), link: 'https://wallet.xertify.co/certificates/83E84AA6A024' },
+          { title: 'Opción Académica - Bioinformática', text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A016', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A016'), link: 'https://wallet.xertify.co/certificates/83E84AA6A016' },
+          { title: 'Opción Académica - Narrativa Científica', text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A017', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A017'), link: 'https://wallet.xertify.co/certificates/83E84AA6A017' },
+          { title: 'Opción Académica - Narrativa Científica', text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A015', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A015'), link: 'https://wallet.xertify.co/certificates/83E84AA6A015' }
+        ],
+        milesLabel: b('Credentials', 'Credenciales')
       },
       esricol: {
         title: b('Esri Colombia training center', 'Centro de entrenamiento Esri Colombia'),
