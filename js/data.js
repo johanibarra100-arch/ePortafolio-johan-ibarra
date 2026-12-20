@@ -49,11 +49,11 @@
     /* Experience / education / leadership — the old CV tab, merged into Profile */
     path: {
       experience: [
-        { when: b('May – Oct 2026', 'May – Oct 2026'), title: b('Customer Support Specialist', 'Customer Support Specialist'), org: 'HappyRobot',
+        { when: b('May – Oct 2026', 'May – Oct 2026'), title: b('Customer Support Specialist', 'Especialista de Soporte al Cliente'), org: 'HappyRobot',
           text: b('Customer support on HappyRobot’s AI-agent platform, working with voice and text automation workflows.', 'Soporte al cliente en la plataforma de agentes de IA de HappyRobot, con flujos de automatización de voz y texto.') },
         { when: b('Dec 2024 – Jun 2026', 'Dic 2024 – Jun 2026'), title: b('GIS Support Analyst, Level I', 'Analista de Soporte SIG, Nivel I'), org: 'Esri Colombia',
           text: b('260+ support cases across ArcGIS Pro, Online and Enterprise: publishing spatial data, web maps, feature services and enterprise geodatabases, plus technical documentation and integrations. Customer satisfaction above 4.7/5.', 'Más de 260 casos de soporte en ArcGIS Pro, Online y Enterprise: publicación de datos espaciales, mapas web, servicios de entidades y geodatabases empresariales, además de documentación técnica e integraciones. Satisfacción del cliente superior a 4,7/5.') },
-        { when: b('Jan – Nov 2024', 'Ene – Nov 2024'), title: b('GIS Professional, Junior', 'Profesional SIG, Junior'), org: 'Esri Colombia',
+        { when: b('Jan – Nov 2024', 'Ene – Nov 2024'), title: b('GIS Professional, Junior', 'Profesional de Semillero'), org: 'Esri Colombia',
           text: b('Built ArcGIS-based apps for interactive and digital storytelling, presented at Planeta Esri and GISDay (ANH). One app was featured in the exhibition “CODAZZI: Cartographies of a Global Archive”, and I helped build platforms that combine historical cartography with project-management tools.', 'Desarrollé aplicaciones sobre ArcGIS para narrativa interactiva y digital, presentadas en Planeta Esri y GISDay (ANH). Una app fue parte de la exposición “CODAZZI: Cartografías de un archivo global” y apoyé plataformas que integran cartografía histórica con herramientas de gestión de proyectos.') },
         { when: b('Aug 2022 – Dec 2023', 'Ago 2022 – Dic 2023'), title: b('Academic Tutor, Geosciences', 'Monitor académico, Geociencias'), org: 'Universidad de los Andes',
           text: b('Taught support sessions for Geosciences, GNSS, Endogenous Processes and “El Núcleo”, mentoring in GIS, geochemistry and geology. Student performance improved by 40% with 100% satisfaction.', 'Sesiones de apoyo en Geociencias, GNSS, Procesos Endógenos y “El Núcleo”, con mentoría en SIG, geoquímica y geología. El rendimiento estudiantil mejoró 40% con 100% de satisfacción.') },
@@ -213,10 +213,10 @@
         title: b('Academic options (minors)', 'Opciones académicas (minors)'),
         intro: b('Academic options completed alongside the BSc in Geosciences at Universidad de los Andes. Each credential opens its verification page.', 'Opciones académicas completadas junto con el pregrado en Geociencias de la Universidad de los Andes. Cada credencial abre su página de verificación.'),
         milestones: [
-          { title: 'Opción Académica - Geografía', text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A024', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A024'), link: 'https://wallet.xertify.co/certificates/83E84AA6A024' },
-          { title: 'Opción Académica - Bioinformática', text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A016', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A016'), link: 'https://wallet.xertify.co/certificates/83E84AA6A016' },
-          { title: 'Opción Académica - Narrativa Científica', text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A017', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A017'), link: 'https://wallet.xertify.co/certificates/83E84AA6A017' },
-          { title: 'Opción Académica - Narrativas Digitales', text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A015', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A015'), link: 'https://wallet.xertify.co/certificates/83E84AA6A015' }
+          { title: b('Academic Option - Geography', 'Opción Académica - Geografía'), text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A024', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A024'), link: 'https://wallet.xertify.co/certificates/83E84AA6A024' },
+          { title: b('Academic Option - Bioinformatics', 'Opción Académica - Bioinformática'), text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A016', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A016'), link: 'https://wallet.xertify.co/certificates/83E84AA6A016' },
+          { title: b('Academic Option - Scientific Narrative', 'Opción Académica - Narrativa Científica'), text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A017', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A017'), link: 'https://wallet.xertify.co/certificates/83E84AA6A017' },
+          { title: b('Academic Option - Digital Narratives', 'Opción Académica - Narrativas Digitales'), text: b('Universidad de los Andes · Issued Apr 2025 · Credential ID 83E84AA6A015', 'Universidad de los Andes · Emitido abr. 2025 · ID de credencial 83E84AA6A015'), link: 'https://wallet.xertify.co/certificates/83E84AA6A015' }
         ],
         milesLabel: b('Credentials', 'Credenciales')
       },

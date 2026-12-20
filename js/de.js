@@ -1,5 +1,9 @@
 /* German translations: English source string -> German. Used by app.js to add a `de` field to every {en, es} item. */
 window.DE = {
+ "Academic Option - Geography": "Akademische Option - Geografie",
+ "Academic Option - Bioinformatics": "Akademische Option - Bioinformatik",
+ "Academic Option - Scientific Narrative": "Akademische Option - Wissenschaftliches Erzählen",
+ "Academic Option - Digital Narratives": "Akademische Option - Digitales Erzählen",
  "Academic options (minors)": "Akademische Optionen (Minors)",
  "Academic options completed alongside the BSc in Geosciences at Universidad de los Andes. Each credential opens its verification page.": "Akademische Optionen, die neben dem BSc in Geowissenschaften an der Universidad de los Andes abgeschlossen wurden. Jede Urkunde öffnet ihre Verifizierungsseite.",
  "Credentials": "Urkunden",
