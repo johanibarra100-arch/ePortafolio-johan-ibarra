@@ -1,5 +1,9 @@
 /* German translations: English source string -> German. Used by app.js to add a `de` field to every {en, es} item. */
 window.DE = {
+  'Stadiums of the Copa América and UEFA Euro 2024': 'Stadien der Copa América und der UEFA EURO 2024',
+  'Developed within the GEOGEEKS research seedbed (Semillero de Innovación Geografía) with Marlon Ramos.': 'Entstanden im Rahmen des Forschungsnachwuchskreises GEOGEEKS (Semillero de Innovación Geografía) zusammen mit Marlon Ramos.',
+  'Experience Builder app with maps of the stadiums hosting the Copa América and the UEFA Euro 2024.': 'Experience-Builder-App mit Karten der Stadien der Copa América und der UEFA EURO 2024.',
+  'Ibarra Cuellar, J. A., & Ramos Juliao, M. A.': 'Ibarra Cuellar, J. A., & Ramos Juliao, M. A.',
  "Academic Option - Geography": "Akademische Option - Geografie",
  "Academic Option - Bioinformatics": "Akademische Option - Bioinformatik",
  "Academic Option - Scientific Narrative": "Akademische Option - Wissenschaftliches Erzählen",

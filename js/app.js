@@ -298,7 +298,7 @@
     if (c) c.textContent = (k + 1) + '/' + m.slides.length + ' · ' + L(m.slides[k].cap);
     $$('.car-dots button', st).forEach(function (d, j) { d.setAttribute('aria-current', j === k); });
   }
-  var MAP_GRP = { 'hidrogeno-ginebra': 'uniandes', 'soc-dona-juana': 'uniandes', 'delfos-dashboard': 'esri', 'experience-builder-ai': 'esri', 'dia-mundial-agua': 'esri', 'cartografia-historico-digital': 'esri', 'monteria-flood': 'cde', rs1: 'cde', rs2: 'cde' };
+  var MAP_GRP = { 'hidrogeno-ginebra': 'uniandes', 'soc-dona-juana': 'uniandes', 'delfos-dashboard': 'esri', 'experience-builder-ai': 'esri', 'estadios-copa-euro': 'esri', 'dia-mundial-agua': 'esri', 'cartografia-historico-digital': 'esri', 'monteria-flood': 'cde', rs1: 'cde', rs2: 'cde' };
   var MAP_TABS = [['all', null], ['uniandes', 'Uniandes'], ['esri', 'Esri'], ['cde', 'Copernicus CDE']], mFilter = 'all';
   function mapGrp(m) { return MAP_GRP[m.id] || (/^ex\d+$/.test(m.id) ? 'uniandes' : ''); }
   function mapVis(i) { return mFilter === 'all' || mapGrp(D.maps[i]) === mFilter; }
