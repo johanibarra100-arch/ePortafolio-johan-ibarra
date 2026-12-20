@@ -122,8 +122,15 @@
     renderSkills();
     $('#toolkit').innerHTML = D.toolkit.map(function (g) {
       return '<section class="tk-group' + (g.main ? ' tk-main' : '') + '"><h4>' + esc(L(g.t)) + '</h4><ul>' +
-        g.items.map(function (n) { return typeof n === 'string' ? '<li>' + esc(n) + '</li>' : '<li class="tk-logo" title="' + esc(n.n) + '">' + (n.logos || [n.logo]).map(function (u) { return '<img src="' + esc(u) + '" alt="' + (n.logos ? '' : esc(n.n)) + '" height="26">'; }).join('') + (n.logos ? '<span class="sr-only">' + esc(n.n) + '</span>' : '') + '</li>'; }).join('') + '</ul></section>';
+        g.items.map(function (n) { return typeof n === 'string' ? '<li>' + esc(n) + '</li>' : '<li class="tk-logo" tabindex="0" title="' + esc(n.n) + '">' + (n.logos || [n.logo]).map(function (u) { return '<img src="' + esc(u) + '" alt="' + (n.logos ? '' : esc(n.n)) + '" height="26">'; }).join('') + '<span class="tk-name">' + esc(n.n) + '</span></li>'; }).join('') + '</ul></section>';
     }).join('');
+    $('#toolkit').addEventListener('click', function (e) {                       // click on a logo: show/hide the tool name
+      var li = e.target.closest && e.target.closest('li.tk-logo'), open = $('#toolkit li.tk-logo.on');
+      if (open && open !== li) open.classList.remove('on');
+      if (li) li.classList.toggle('on');
+    });
+    document.addEventListener('click', function (e) { if (!(e.target.closest && e.target.closest('#toolkit'))) { var o = $('#toolkit li.tk-logo.on'); if (o) o.classList.remove('on'); } });
+    $('#toolkit').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('li.tk-logo')) { e.preventDefault(); e.target.click(); } });
     $('#toolkit').addEventListener('error', function (e) {                       // remote logo failed: fall back to the tool name as text
       var im = e.target, li = im.closest && im.closest('li.tk-logo'); if (!li) return; var nm = li.getAttribute('title'); li.className = ''; li.removeAttribute('title'); li.textContent = nm;
     }, true);
